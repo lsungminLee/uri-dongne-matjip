@@ -290,7 +290,8 @@ async function loadGu(){
   if(!CACHE[v.c]){$('#list').innerHTML='<div class="empty"><b>가게 목록을 불러오는 중이에요</b></div>';
     try{const r=await fetch('data/s/'+v.c+'.json');if(!r.ok)throw 0;CACHE[v.c]=await r.json()}catch(e){CACHE[v.c]={d:[],np:[]};toast('목록을 못 불러왔어요. 잠시 후 다시 해 주세요')}}
   const j=CACHE[v.c],np=new Set(j.np||[]);CURU=j.u||'';
-  CUR=j.d.map((x,i)=>({id:x[0]||('k'+i),n:x[1],c:x[2]||'음식점',r:x[3],addr:x[4],h:null,off:[],t:[],real:true,np:np.has(i)?'백년가게':null,ago:null}));
+  const fm=(n,c)=>(/한정식|코스요리/.test(c)&&!/백반/.test(c))||/한정식|경복궁/.test(n);
+  CUR=j.d.map((x,i)=>({id:x[0]||('k'+i),n:x[1],c:x[2]||'음식점',r:x[3],addr:x[4],h:null,off:[],t:fm(x[1],x[2]||'')?['상견례','비즈니스']:[],auto:fm(x[1],x[2]||''),real:true,np:np.has(i)?'백년가게':null,ago:null}));
 }
 
 function pass(x){
@@ -309,9 +310,9 @@ function card(x){
   const tg=[];
   if(x.dc&&adult())tg.push('<span class="tag dc">'+(dcNow(x)?'지금 할인 시간':'할인 시간 있음')+'</span>');
   if(x.np)tg.push('<span class="tag np">노포 · '+esc(x.np)+'</span>');
-  if((x.t||[]).includes('상견례'))tg.push('<span class="tag">상견례'+(x.room?' · 룸 있음':'')+'</span>');
+  if((x.t||[]).includes('상견례'))tg.push('<span class="tag">상견례'+(x.room?' · 룸 있음':'')+(x.auto?' · 업종 기준':'')+'</span>');
   if((x.t||[]).includes('데이트'))tg.push('<span class="tag">데이트</span>');
-  if((x.t||[]).includes('비즈니스'))tg.push('<span class="tag">비즈니스 식사</span>');
+  if((x.t||[]).includes('비즈니스'))tg.push('<span class="tag">비즈니스 식사'+(x.auto?' · 업종 기준':'')+'</span>');
   if(x.dl)tg.push('<span class="tag dl">배달 가능</span>');
   if(x.pub)tg.push('<span class="tag dl">'+esc(x.pub)+' 입점</span>');
   const ex=x.rp&&!x.real?' (예시)':'';
