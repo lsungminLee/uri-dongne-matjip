@@ -170,7 +170,7 @@ footer button{border:0;background:none;color:var(--blue);text-decoration:underli
 </div></section>
 
 <section class="view" id="v-own"><div class="pad">
-  <div class="adslot" style="margin:0 0 16px"><span class="adlbl">광고 자리 안내</span><b>목록 맨 위 '광고' 칸 · 가게 화면 '사장님 소식' 칸</b><span>동네마다 한 곳만 맨 위에 보여요. '광고' 표시를 꼭 붙이고, '지금 문 연 곳' 순서는 광고비로 바뀌지 않아요. 술 할인은 광고로 받지 않아요. 정식 출시 때 문의 창구와 가격을 안내할게요.</span></div>
+  <div class="adslot" style="margin:0 0 16px"><span class="adlbl">광고 자리 안내</span><b>목록 맨 위 '우리동네 맛집 추천' · 가게 화면 '사장님 추천 음식'</b><span>동네마다 한 곳만 맨 위에 보여요. 돈을 내고 올리는 자리라 '광고' 표시를 꼭 붙이고, '지금 문 연 곳' 순서는 광고비로 바뀌지 않아요. 술 할인은 광고로 받지 않아요. 정식 출시 때 문의 창구와 가격을 안내할게요.</span></div>
   <h2>사장님 가게 등록</h2>
   <p class="lead">무료예요. 영업시간·쉬는 시간·휴무·할인 시간을 올려 주세요. 시범 기간엔 본인 확인이 없어 이 휴대폰에만 저장되고 "확인되지 않음"으로 보여요.</p>
   <label class="f" for="oname">가게 이름</label><input class="inp" id="oname" placeholder="예) 역곡 바다횟집">
@@ -338,7 +338,7 @@ function render(){
   const all=regionShops(),qq=($('#q')&&$('#q').value||'').trim(),rs=all.filter(pass).filter(x=>!qq||(x.n+' '+x.c).includes(qq)).sort((a,b)=>order[status(a).k]-order[status(b).k]);
   const lbl=[...(st.kind?[st.kind]:[]),...[...st.ch].map(k=>CH.find(c=>c[0]===k)[1])].join(' + ')||'전체';
   $('#sumt').textContent=d+' · '+rs.length+'곳';$('#sums').textContent=lbl;
-  const AD='<div class="adslot"><span class="adlbl">광고</span><b>이 자리에 우리 가게를 알려 보세요</b><span>'+esc(d)+' 동네 손님에게 맨 위에 보여요. 지금은 시범이라 비어 있어요.</span><button class="ghost" data-v2="own" style="margin-top:8px">광고 자리 문의</button></div>';
+  const AD='<div class="adslot"><div style="display:flex;align-items:center;gap:8px"><b>우리동네 맛집 추천</b><span class="adlbl">광고</span></div><span>사장님이 직접 추천하는 음식이 여기 보여요. 지금은 시범이라 비어 있어요. ('+esc(d)+' 손님에게 맨 위에 보여요)</span><button class="ghost" data-v2="own" style="margin-top:8px">광고 자리 문의</button></div>';
   let h=AD+rs.slice(0,MORE).map(card).join('')+(rs.length>MORE?'<button class="ghost" id="more">더 보기 ('+(rs.length-MORE)+'곳 남음)</button>':'');
   if(!all.length)h=REAL?'<div class="empty"><b>아직 이 동네 정보가 적어요</b>자료가 준비되는 중이거나 아직 등록된 가게가 없어요.</div>':'<div class="empty"><b>아직 이 동네 정보가 적어요</b>시제품은 역곡역·부천역·송내역에 예시 가게가 있어요.<button class="ghost" id="goyg">역곡역 보기</button></div>';
   else if(!rs.length)h='<div class="empty"><b>조건에 맞는 가게가 없어요</b>위 버튼을 하나 꺼 보세요.</div>';
@@ -387,7 +387,7 @@ function detail(id){
      '<a href="https://search.naver.com/search.naver?ssc=tab.blog.all&query='+encodeURIComponent(x.n+' 후기')+'" target="_blank" rel="noopener">블로그 후기 보기</a>'+
      '<button data-rep="'+esc(x.id)+'">제보하기</button></div>';
   if(x.dl)h+='<div class="sub">배달</div><p class="hint" style="margin:0">전화 주문이 가장 확실해요(가게에 수수료가 없어요). 배달앱은 가게 이름을 복사해 두고 열어서 검색하세요.</p>'+(x.pub?'<div class="box">'+esc(x.pub)+'에도 있어요. 수수료가 낮은 배달앱이라 사장님께 도움이 돼요.</div>':'')+'<div class="acts">'+(x.link?'<a class="call" href="'+esc(x.link)+'" target="_blank" rel="noopener">배달앱에서 이 가게 보기</a>':'')+'<button id="cpy" data-n="'+esc(x.n)+'">가게 이름 복사</button><a href="https://www.baemin.com" target="_blank" rel="noopener">배달의민족 열기</a><a href="https://www.coupangeats.com" target="_blank" rel="noopener">쿠팡이츠 열기</a><a href="https://www.yogiyo.co.kr" target="_blank" rel="noopener">요기요 열기</a></div>';
-  h+='<div class="adslot" style="margin-top:14px"><span class="adlbl">광고</span><b>사장님 소식</b><span>오늘의 메뉴·행사를 올리는 자리예요. 아직 비어 있어요.</span><button class="ghost" data-v2="own" style="margin-top:8px">광고 자리 문의</button></div>';
+  h+='<div class="adslot" style="margin-top:14px"><div style="display:flex;align-items:center;gap:8px"><b>사장님 추천 음식</b><span class="adlbl">광고</span></div><span>사장님이 자신 있는 메뉴·오늘의 행사를 올리는 자리예요. 아직 비어 있어요.</span><button class="ghost" data-v2="own" style="margin-top:8px">광고 자리 문의</button></div>';
   h+='<div class="sub">사장님이세요?</div><p class="hint" style="margin:0">잘못된 정보나 제보는 고치거나 가려 달라고 요청할 수 있어요. 요청 창구(메일)는 정식 출시 때 안내해요.</p><button class="ghost" data-v2="own">영업시간 직접 올리기</button>';
   h+='<p class="note" style="margin:14px 0 0">'+(x.real?'출처: 소상공인시장진흥공단 상가(상권)정보'+(CURU?' ('+esc(CURU)+' 갱신)':'')+'. 실제 영업 여부는 다를 수 있어요.':x.mine?'내가 등록한 가게예요(이 휴대폰에만 저장).':'예시 가게입니다. 실제 가게·전화번호가 아니에요.')+'</p>';
   openSheet(h);$('#sheet').dataset.k='det';$('#sheet').dataset.id=x.id;
