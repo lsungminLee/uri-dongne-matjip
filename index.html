@@ -38,7 +38,7 @@ h1{font:400 30px/1.05 "Black Han Sans","Noto Sans KR",sans-serif;margin:0;letter
 .timebar{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px}
 .timebar select{background:rgba(0,0,0,.22);color:#fff;border:0;border-radius:10px;padding:6px 8px;font-size:16px;min-height:36px}
 .timebar select option{color:#000}
-.chips{display:flex;flex-direction:column;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg)}.chips .row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.chips .row .chip{margin:0;padding:10px 4px;font-size:15px;white-space:normal;word-break:keep-all;line-height:1.2;border-radius:14px;text-align:center;min-width:0}.chips .row.top,.chips .row.three{grid-template-columns:repeat(3,1fr)}.chips .row.top .chip{font-size:17px;padding:12px 4px}.adslot{display:flex;flex-direction:column;gap:4px;border:2px dashed #e0b4ae;background:#fff8f6;border-radius:16px;padding:14px 16px;margin:0 0 12px;font-size:15px;color:#555}.adslot b{font-size:17px;color:#222}.adlbl{align-self:flex-start;font-size:12px;font-weight:700;color:#b8271f;border:1px solid #b8271f;border-radius:6px;padding:1px 6px}.chips .lbl{font-size:13px;color:#888;margin:2px 0 -2px}
+.chips{display:flex;flex-direction:column;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg)}.chips .row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.chips .row .chip{margin:0;padding:10px 4px;font-size:15px;white-space:normal;word-break:keep-all;line-height:1.2;border-radius:14px;text-align:center;min-width:0}.chips .row.top,.chips .row.three{grid-template-columns:repeat(3,1fr)}.chips .row.top .chip{font-size:17px;padding:12px 4px}.adbar-on #adbar{display:flex!important}#adbar{position:fixed;left:8px;right:8px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:20;align-items:center;gap:8px;padding:10px 14px;border:2px solid #e0b4ae;background:#fff8f6;border-radius:14px;font:inherit;font-size:15px;text-align:left;box-shadow:0 4px 14px rgba(0,0,0,.12)}#adbar b{font-size:16px}.res-on header{display:none}.adslot{display:flex;flex-direction:column;gap:4px;border:2px dashed #e0b4ae;background:#fff8f6;border-radius:16px;padding:14px 16px;margin:0 0 12px;font-size:15px;color:#555}.adslot b{font-size:17px;color:#222}.adlbl{align-self:flex-start;font-size:12px;font-weight:700;color:#b8271f;border:1px solid #b8271f;border-radius:6px;padding:1px 6px}.chips .lbl{font-size:13px;color:#888;margin:2px 0 -2px}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:700;font-size:16px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -144,12 +144,18 @@ footer button{border:0;background:none;color:var(--blue);text-decoration:underli
 </header>
 
 <section class="view on" id="v-find">
-  <div class="chips" id="chips"></div>
-  <div class="sum"><b id="sumt"></b><span id="sums"></span></div>
   <form id="qf" style="padding:0 16px 8px;display:flex;gap:8px" onsubmit="return false"><input class="inp" id="q" type="search" enterkeyhint="search" placeholder="가게 이름·음식으로 찾기 (예: 국밥)" aria-label="가게 이름이나 음식으로 찾기" style="flex:1;min-width:0"><button type="submit" id="qbtn" style="flex:none;padding:0 18px;border:0;border-radius:12px;background:#b8271f;color:#fff;font-weight:700;font-size:16px">확인</button></form>
-  <p class="note" id="note">예시 가게입니다. 실제 가게·전화번호가 아니에요.</p>
-  <div class="list" id="list"></div>
+  <div class="chips" id="chips"></div>
+  <div style="padding:0 16px"><button class="big" id="gores" style="width:100%">가게 보기</button></div>
+  <div style="padding:16px 16px 0"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><b style="font-size:20px">우리동네 맛집 추천</b><span class="adlbl">광고</span></div><div id="homeads"></div></div>
 </section>
+<section class="view" id="v-res">
+  <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;position:sticky;top:0;background:var(--bg);z-index:6;border-bottom:1px solid var(--line)"><button class="ghost" id="backhome" style="margin:0;width:auto;padding:8px 14px">‹ 처음으로</button><div style="min-width:0"><b id="sumt" style="display:block"></b><span id="sums" class="cat"></span></div></div>
+  <p class="note" id="note" style="padding:8px 16px 0">예시 가게입니다. 실제 가게·전화번호가 아니에요.</p>
+  <div class="list" id="list"></div>
+  <div style="height:90px"></div>
+</section>
+<button id="adbar" style="display:none"></button>
 
 <section class="view" id="v-ad"><div class="pad" id="adpage"></div></section>
 <section class="view" id="v-faq"><div class="pad">
@@ -313,8 +319,11 @@ const kindOf=c=>{c=c||'';for(const[k,r]of KIND){if(k==='고기'&&/회|해산물/
 let ADS={'경기|부천시|역곡역':[{sid:2,menu:'순대국 · 아침 7시부터 엽니다',title:'30년 손맛 그대로, 아침 7시부터 엽니다',msg:'매일 새벽 사골을 직접 끓여요. 혼자 오셔도, 퇴근길 반주 한잔도 편하게 오세요.',
  menus:[{name:'순대국',desc:'사골 국물에 순대·머리고기 듬뿍',price:'9,000원'},{name:'모둠 순대',desc:'찹쌀순대·간·허파 (2인)',price:'15,000원'},{name:'얼큰 순대국',desc:'칼칼한 다대기 추가',price:'9,500원'}],
  deals:[{what:'오후 3~5시 순대국 1,000원 할인',time:'15:00-17:00',dk:'food'},{what:'평일 저녁 술 할인',time:'17:00-19:00',dk:'drink'}],
- extra:['주차 2대 가능','포장 돼요','단체 20명까지'],addr:'경기 부천시 역곡동 (예시 주소)',ex:true}]};
-function adFor(){const[p,g,d]=st.reg,td=new Date().toISOString().slice(0,10);const l=(ADS[p+'|'+g+'|'+d]||ADS[p+'|'+g]||[]).filter(a=>!a.until||a.until>=td);return l[0]||null}
+ extra:['주차 2대 가능','포장 돼요','단체 20명까지'],addr:'경기 부천시 역곡동 (예시 주소)',ex:true},
+ {sid:40,title:'오후 2~5시 떡볶이 할인, 혼밥 환영',msg:'1인 세트가 있어요. 학생·직장인 간식으로 좋아요.',menus:[{name:'국물 떡볶이',desc:'달지 않고 칼칼한 맛',price:'5,000원'},{name:'1인 세트',desc:'떡볶이+순대+튀김 조금씩',price:'8,000원'}],deals:[{what:'오후 한가한 시간 떡볶이 할인',time:'14:00-17:00',dk:'food'}],extra:['혼밥석 있어요','포장 돼요'],addr:'경기 부천시 역곡동 (예시 주소)',ex:true},
+ {sid:1,title:'오늘 들어온 활어로 바로 떠 드려요',msg:'단체 모임 방 있어요. 예약하면 자리 잡아 드려요.',menus:[{name:'모둠회 (중)',desc:'광어·우럭·연어 등 3~4인',price:'50,000원'},{name:'매운탕',desc:'회 드시면 서비스',price:''}],deals:[{what:'낮 시간 술 할인',time:'10:00-17:00',dk:'drink'}],extra:['단체 30명까지','주차 가능'],addr:'경기 부천시 역곡동 (예시 주소)',ex:true}]};
+function adsFor(){const[p,g,d]=st.reg,td=new Date().toISOString().slice(0,10);return (ADS[p+'|'+g+'|'+d]||[]).concat(ADS[p+'|'+g]||[]).filter(a=>!a.until||a.until>=td).slice(0,4)}
+let ADI=0,ADFROM='find';function adFor(){const l=adsFor();return l[ADI]||l[0]||null}
 function adShop(a){const b=a.sid!=null?allShops().find(x=>String(x.id)===String(a.sid))||{}:{};return Object.assign({off:[]},b,a)}
 function adSheet(){const a=adFor();if(!a)return;const x=adShop(a),s=x.h?status(x):null,q=encodeURIComponent(x.addr&&!x.ex?x.addr:x.n+' '+(x.r||st.reg[2]));
   const days=['일','월','화','수','목','금','토'];
@@ -328,9 +337,9 @@ function adSheet(){const a=adFor();if(!a)return;const x=adShop(a),s=x.h?status(x
    (a.sid!=null?'<button data-id2="'+esc(a.sid)+'">가게 정보 더 보기</button>':'')+'</div>';
   h+='<p class="note" style="margin:14px 0 0">이 칸은 사장님이 돈을 내고 올린 광고예요. 맛이나 영업을 보증하지 않아요.'+(x.ex?' (예시 광고 · 실제 가게가 아니에요)':'')+'</p>';
   openSheet(h)}
-function adPage(){const a=adFor();if(!a)return;const x=adShop(a),s=x.h?status(x):null,q=encodeURIComponent(x.addr&&!x.ex?x.addr:x.n+' '+(x.r||st.reg[2]));
+function adPage(i){if(i!=null)ADI=+i;const a=adFor();if(!a)return;const x=adShop(a),s=x.h?status(x):null,q=encodeURIComponent(x.addr&&!x.ex?x.addr:x.n+' '+(x.r||st.reg[2]));
   const days=['일','월','화','수','목','금','토'],now=nowM();
-  let h='<button class="ghost" data-v2="find" style="margin:0 0 12px">‹ 목록으로</button>';
+  let h='<button class="ghost" id="adback" style="margin:0 0 12px">‹ 뒤로</button>';
   h+='<div style="display:flex;align-items:center;gap:8px"><span class="adlbl">광고</span><span class="cat">우리동네 맛집 추천</span></div>';
   h+='<h2 style="font-size:28px;margin:8px 0 2px">'+esc(x.n)+'</h2><div class="cat">'+esc(x.c||'')+(x.r?' · '+esc(x.r):'')+'</div>';
   if(s)h+='<div class="st '+s.k+'" style="margin-top:8px">'+s.tx+(s.sb?'<small>'+s.sb+'</small>':'')+'</div>';
@@ -348,7 +357,7 @@ function adPage(){const a=adFor();if(!a)return;const x=adShop(a),s=x.h?status(x)
    '<a href="https://map.naver.com/p/search/'+q+'" target="_blank" rel="noopener">네이버 지도·길찾기</a><a href="https://map.kakao.com/?q='+q+'" target="_blank" rel="noopener">카카오맵·길찾기</a>'+
    (a.sid!=null?'<button data-id2="'+esc(a.sid)+'">손님 제보·영업 정보</button>':'')+'</div>';
   h+='<p class="note" style="margin:16px 0 0">이 화면은 사장님이 돈을 내고 올린 광고예요. 내용은 사장님이 직접 적었고, 맛이나 가격을 앱이 보증하지 않아요.'+(x.ex?' (예시 광고 · 실제 가게가 아니에요)':'')+'</p>';
-  $('#adpage').innerHTML=h;st.view='ad';document.querySelectorAll('section.view').forEach(v=>v.classList.toggle('on',v.id==='v-ad'));closeSheet();window.scrollTo(0,0)}
+  ADFROM=st.view==='ad'?ADFROM:st.view;$('#adpage').innerHTML=h;st.view='ad';document.body.classList.remove('res-on','adbar-on');document.querySelectorAll('section.view').forEach(v=>v.classList.toggle('on',v.id==='v-ad'));closeSheet();window.scrollTo(0,0)}
 function pass(x){
   if(st.kind&&kindOf(x.c)!==st.kind)return false;
   for(const c of st.ch){
@@ -390,14 +399,19 @@ function render(){
   const all=regionShops(),qq=($('#q')&&$('#q').value||'').trim(),rs=all.filter(pass).filter(x=>!qq||(x.n+' '+x.c).includes(qq)).sort((a,b)=>(st.ch.has('dc')?(dcNow(b)?1:0)-(dcNow(a)?1:0):0)||order[status(a).k]-order[status(b).k]);
   const lbl=[...(st.kind?[st.kind]:[]),...[...st.ch].map(k=>CH.find(c=>c[0]===k)[1])].join(' + ')||'전체';
   $('#sumt').textContent=d+' · '+rs.length+'곳';$('#sums').textContent=lbl;
-  const ad=adFor(),AD=ad?(x=>'<button class="adslot adfill" data-ad="1" style="text-align:left;width:100%;font:inherit;cursor:pointer"><div style="display:flex;align-items:center;gap:8px"><b>우리동네 맛집 추천</b><span class="adlbl">광고</span></div><b style="font-size:19px;margin-top:4px">'+esc(x.n)+'</b><span>'+esc(x.title||x.menu||x.c||'')+'</span>'+((x.deals||[]).some(d=>d.dk!=='drink')?'<span class="tag dc" style="align-self:flex-start;margin-top:4px">할인 있음</span>':'')+'<span style="color:#b8271f;font-weight:700;margin-top:4px">눌러서 추천 음식·할인·위치 보기 ›</span></button>')(adShop(ad)):'<div class="adslot"><div style="display:flex;align-items:center;gap:8px"><b>우리동네 맛집 추천</b><span class="adlbl">광고</span></div><span>사장님이 직접 추천하는 음식이 여기 보여요. 지금은 비어 있어요. ('+esc(d)+' 손님에게 맨 위에 보여요)</span><button class="ghost" data-v2="own" style="margin-top:8px">광고 자리 문의</button></div>';
+  const AD='';
 
   let h=AD+rs.slice(0,MORE).map(card).join('')+(rs.length>MORE?'<button class="ghost" id="more">더 보기 ('+(rs.length-MORE)+'곳 남음)</button>':'');
   if(!all.length)h=REAL?'<div class="empty"><b>아직 이 동네 정보가 적어요</b>자료가 준비되는 중이거나 아직 등록된 가게가 없어요.</div>':'<div class="empty"><b>아직 이 동네 정보가 적어요</b>시제품은 역곡역·부천역·송내역에 예시 가게가 있어요.<button class="ghost" id="goyg">역곡역 보기</button></div>';
-  else if(!rs.length)h='<div class="empty"><b>조건에 맞는 가게가 없어요</b>위 버튼을 하나 꺼 보세요.</div>';
+  else if(!rs.length)h='<div class="empty"><b>조건에 맞는 가게가 없어요</b>‹ 처음으로 가서 조건을 바꿔 보세요.</div>';
   if(st.ch.has('dc'))h+=(adult()?'<p class="drink">지나친 음주는 건강을 해칩니다. ':'<p class="drink">술 할인 가게는 만 19세 이상 확인 후 같이 보여요. <button class="ghost" id="adultlist" style="margin-top:6px">나이 확인하기</button> ')+'할인 시간은 가게·손님이 알려준 내용이며 광고가 아니에요. 바뀌었을 수 있으니 가기 전에 확인하세요.</p>';
   if(st.ch.has('np')&&rs.length)h+='<p class="drink">노포는 영업시간이 확인되지 않은 곳이 많아요. 가기 전에 전화해 보세요. 백년가게 지정은 맛을 보증하지 않아요.</p>';
   $('#list').innerHTML=h;
+  {const ads=adsFor();$('#homeads').innerHTML=ads.map((a,i)=>{const x=adShop(a);return '<button class="adslot adfill" data-ad="'+i+'" style="text-align:left;width:100%;font:inherit;cursor:pointer"><b style="font-size:19px">'+esc(x.n)+'</b><span>'+esc(x.title||x.menu||x.c||'')+'</span>'+((x.deals||[]).some(d=>d.dk!=='drink')?'<span class="tag dc" style="align-self:flex-start;margin-top:4px">할인 있음</span>':'')+'<span style="color:#b8271f;font-weight:700;margin-top:4px">눌러서 추천 음식·할인·위치 보기 ›</span></button>'}).join('')+(ads.length<4?'<div class="adslot"><b>이 자리에 우리 가게를 알려 보세요</b><span>'+esc(d)+' 손님에게 첫 화면에 보여요. (최대 4곳)</span><button class="ghost" data-v2="own" style="margin-top:8px">광고 자리 문의</button></div>':'');
+   $('#gores').textContent=(qq?'"'+qq+'" ':'')+(lbl==='전체'?'':lbl+' ')+'가게 보기 ('+rs.length+'곳) ›';
+   const a0=ads.length?adShop(ads[(Math.floor(Date.now()/60000))%ads.length]):null;
+   if(a0){const k=ads.indexOf(ads.find(z=>adShop(z).n===a0.n));$('#adbar').dataset.ad=k;$('#adbar').innerHTML='<span class="adlbl">광고</span><span style="min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><b>'+esc(a0.n)+'</b> · '+esc(a0.title||a0.menu||'')+'</span><span style="color:#b8271f;font-weight:700">›</span>'}
+   document.body.classList.toggle('adbar-on',!!a0&&st.view==='res')}
   $('#note').textContent=REAL?'가게 목록: 소상공인시장진흥공단 상가(상권)정보'+(CURU?' ('+CURU+' 갱신)':'')+'. 영업시간은 제보·사장님 등록으로 채워져요.':'예시 가게입니다. 실제 가게·전화번호가 아니에요.';
   $('#rshop').innerHTML=all.length?all.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.n)+'</option>').join(''):'<option value="">이 동네에 등록된 가게가 없어요</option>';
 }
@@ -453,11 +467,11 @@ function adultSheet(after){
 
 /* 자주 묻는 질문 8개 */
 const FQ=[
-['지금 문 연 곳 어디예요?',()=>{st.ch=new Set();go('find');toast('문 연 가게가 목록 위쪽에 먼저 나와요')}],
-['밥이랑 반주 한잔 할 곳은요?',()=>{st.ch=new Set(['밥반주']);go('find')}],
-['지금 할인하는 곳은요?',()=>{st.ch=new Set(['dc']);go('find')}],
-['오래된 맛집(노포)은요?',()=>{st.ch=new Set(['np']);go('find');toast('노포는 가기 전에 전화해 보세요')}],
-['배달되는 곳은요?',()=>{st.ch=new Set(['dl']);go('find')}],
+['지금 문 연 곳 어디예요?',()=>{st.ch=new Set();go('res');toast('문 연 가게가 목록 위쪽에 먼저 나와요')}],
+['밥이랑 반주 한잔 할 곳은요?',()=>{st.ch=new Set(['밥반주']);go('res')}],
+['지금 할인하는 곳은요?',()=>{st.ch=new Set(['dc']);go('res')}],
+['오래된 맛집(노포)은요?',()=>{st.ch=new Set(['np']);go('res');toast('노포는 가기 전에 전화해 보세요')}],
+['배달되는 곳은요?',()=>{st.ch=new Set(['dl']);go('res')}],
 ['가게가 닫혀 있었어요',()=>{st.rtype='closed';go('rep')}],
 ['영업시간 정보가 없어요',()=>ans('영업시간이 없는 가게는 카드에 "영업시간 정보 없음"과 전화 버튼이 있어요. 전화로 확인하셨다면 <b>제보하기 → 시간 바뀜</b>으로 알려 주세요. 다음 사람이 헛걸음하지 않아요.<button class="ghost" id="a-rep">시간 알려주기(제보)</button>')],
 ['사장님인데 가게 등록은요?',()=>go('own')]
@@ -468,8 +482,8 @@ $('#faq').innerHTML=FQ.map((f,i)=>'<button data-q="'+i+'">'+f[0]+'</button>').jo
 const RT=[['open','영업 중이었어요'],['closed','닫혀 있었어요'],['dc','할인 정보'],['time','시간 바뀜']];
 function renderRT(){$('#rtype').innerHTML=RT.map(([k,l])=>'<button class="opt" data-t="'+k+'" aria-pressed="'+(st.rtype===k)+'">'+l+'</button>').join('')}
 
-function go(v){st.view=v;document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
-  document.querySelectorAll('nav button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.v===v)||b.dataset.v===v&&b.setAttribute('aria-current','page'));
+function go(v){st.view=v;document.body.classList.toggle('res-on',v==='res');document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  {const nv=v==='res'?'find':v;document.querySelectorAll('nav button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.v===nv)||b.dataset.v===nv&&b.setAttribute('aria-current','page'))}
   closeSheet();if(v==='rep')renderRT();if(v==='own')renderMine();render();window.scrollTo(0,0)}
 
 function renderMine(){const ms=LS.get('mine',[]);$('#mine').innerHTML=ms.length?'<div class="sub">내가 등록한 가게</div>'+ms.map(x=>'<div class="box"><b>'+esc(x.n)+'</b> · '+esc(x.r)+' <button class="pill" style="background:var(--red);margin-left:6px" data-del="'+esc(x.id)+'">지우기</button></div>').join(''):''}
@@ -481,7 +495,10 @@ document.addEventListener('click',e=>{
   if(t.id==='fav'){let f=LS.get('fav',[]);const k=st.reg.join();f=f.some(x=>x.join()===k)?f.filter(x=>x.join()!==k):[st.reg,...f].slice(0,8);LS.set('fav',f);render();return toast(f.some(x=>x.join()===k)?'즐겨찾기에 넣었어요':'즐겨찾기에서 뺐어요')}
   if(t.id==='pv')return openSheet('<div class="shead"><h2>시제품 안내</h2><button class="x" aria-label="닫기">×</button></div><p>눌러 보며 의견을 모으는 첫 버전이에요.</p><div class="box">가게는 모두 예시예요. 제보·등록·즐겨찾기는 이 휴대폰에만 저장돼요. 다음 단계에서 카카오 가게 검색과 백년가게 공공데이터를 붙이고, 제보를 모두가 함께 보도록 바꿔요.</div><div class="box">"시간 바꿔보기"로 오후 1시 30분 같은 시간에 문 연 곳을 시험해 볼 수 있어요.</div>');
   if(t.classList.contains('x'))return closeSheet();
-  if(t.dataset.ad)return adPage();
+  if(t.dataset.ad!=null&&t.dataset.ad!=='')return adPage(t.dataset.ad);
+  if(t.id==='gores'){MORE=60;return go('res')}
+  if(t.id==='backhome')return go('find');
+  if(t.id==='adback')return go(ADFROM==='ad'?'find':ADFROM);
   if(t.id==='adultad')return adultSheet(()=>{closeSheet();adPage()});
   if(t.dataset.id2){closeSheet();return detail(t.dataset.id2)}
   if(t.dataset.kind){st.kind=st.kind===t.dataset.kind?'':t.dataset.kind;MORE=60;return render()}
@@ -532,7 +549,7 @@ if(location.hash==='#test')$('#tsel').hidden=false;
 $('#tsel').addEventListener('change',e=>{st.tm=e.target.value===''?null:+e.target.value;render()});
 setInterval(()=>{if(st.tm==null)render()},60000);
 $('#q').addEventListener('input',()=>{MORE=60;render()});
-$('#qf').addEventListener('submit',e=>{e.preventDefault();MORE=60;render();try{navigator.vibrate&&navigator.vibrate(80)}catch(_){}$('#q').blur()});
+$('#qf').addEventListener('submit',e=>{e.preventDefault();MORE=60;go('res');try{navigator.vibrate&&navigator.vibrate(80)}catch(_){}$('#q').blur()});
 (async()=>{
   try{const r=await fetch('data/regions.json');if(!r.ok)throw 0;const j=await r.json();if(!Object.keys(j).length)throw 0;R=j;REAL=true;st.ch=new Set();ADS={};try{const ra=await fetch('data/ads.json');if(ra.ok)ADS=await ra.json()}catch(_){}
     const [p,g,d]=st.reg;if(!(R[p]&&R[p][g])){const p0=R['경기']?'경기':Object.keys(R)[0],g0=Object.keys(R[p0]).find(k=>k.includes('부천'))||Object.keys(R[p0])[0];st.reg=[p0,g0,'전체']}
