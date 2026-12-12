@@ -46,7 +46,7 @@ h1{font:400 30px/1.05 "Black Han Sans","Noto Sans KR",sans-serif;margin:0;letter
 .timebar{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px}
 .timebar select{background:rgba(0,0,0,.22);color:#fff;border:0;border-radius:10px;padding:6px 8px;font-size:16px;min-height:36px}
 .timebar select option{color:#000}
-.chips{display:flex;flex-direction:column;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg)}.chips .row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.chips .row .chip{margin:0;padding:10px 4px;font-size:15px;white-space:normal;word-break:keep-all;line-height:1.2;border-radius:14px;text-align:center;min-width:0}.chips .row.top,.chips .row.three{grid-template-columns:repeat(3,1fr)}.chips .row.top .chip{font-size:17px;padding:12px 4px}.adbar-on #adbar{display:flex!important}#adbar{position:fixed;right:10px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:20;width:92px;height:92px;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px;border:2px solid #e0b4ae;background:#fff8f6;border-radius:16px;font:inherit;font-size:12px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.18);line-height:1.2}#adbar b{font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}#adbar .adlbl{font-size:10px;padding:0 4px;align-self:center}.res-on header{display:none}.adslot{display:flex;flex-direction:column;gap:4px;border:2px dashed #e0b4ae;background:#fff8f6;border-radius:16px;padding:14px 16px;margin:0 0 12px;font-size:15px;color:#555}.adslot b{font-size:17px;color:#222}.adlbl{align-self:flex-start;font-size:12px;font-weight:700;color:#b8271f;border:1px solid #b8271f;border-radius:6px;padding:1px 6px}.chips .lbl{font-size:13px;color:#888;margin:2px 0 -2px}
+.chips{display:flex;flex-direction:column;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg)}.chips .row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.chips .row .chip{margin:0;padding:10px 4px;font-size:15px;white-space:normal;word-break:keep-all;line-height:1.2;border-radius:14px;text-align:center;min-width:0}.chips .row.three{grid-template-columns:repeat(3,1fr)}.chips .row.top{grid-template-columns:repeat(4,1fr)}.chips .row.top .chip{font-size:16px;padding:11px 3px}.adbar-on #adbar{display:flex!important}#adbar{position:fixed;right:10px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:20;width:92px;height:92px;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px;border:2px solid #e0b4ae;background:#fff8f6;border-radius:16px;font:inherit;font-size:12px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.18);line-height:1.2}#adbar b{font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}#adbar .adlbl{font-size:10px;padding:0 4px;align-self:center}.res-on header{display:none}.adslot{display:flex;flex-direction:column;gap:4px;border:2px dashed #e0b4ae;background:#fff8f6;border-radius:16px;padding:14px 16px;margin:0 0 12px;font-size:15px;color:#555}.adslot b{font-size:17px;color:#222}.adlbl{align-self:flex-start;font-size:12px;font-weight:700;color:#b8271f;border:1px solid #b8271f;border-radius:6px;padding:1px 6px}.chips .lbl{font-size:13px;color:#888;margin:2px 0 -2px}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:700;font-size:16px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -244,7 +244,7 @@ const LS={get(k,d){try{const v=localStorage.getItem('wd_'+k);return v?JSON.parse
 let R={'경기':{'부천시':['역곡역','부천역','송내역']}};
 
 /* 예시 가게 (실제 가게 아님). h=영업, b=쉬는 시간, off=쉬는 요일(0=일), ago=최근 확인 몇 분 전, rp=오늘 닫혀 있었다는 제보 수 */
-const S=[
+const S0=[
 {id:1,r:'역곡역',n:'역곡 바다회센터',c:'회·해산물',tel:'032-555-0101',h:'10:00-23:00',b:null,off:[],t:['밥반주','단체'],dc:'10:00-17:00',ago:95,by:'손님'},
 {id:2,r:'역곡역',n:'할매 순대국',c:'국밥',tel:'032-555-0102',h:'07:00-21:00',b:null,off:[0],t:['밥반주','혼밥'],ago:40,by:'손님'},
 {id:3,r:'역곡역',n:'골목 김치찌개',c:'한식 백반',tel:'032-555-0103',h:'11:00-21:00',b:'14:30-17:00',off:[],t:['혼밥','밥반주'],ago:300,by:'사장님'},
@@ -277,9 +277,10 @@ const S=[
 {id:41,r:'부천역',n:'역앞 아침 커피',c:'카페',tel:'032-555-0210',h:'07:00-22:00',b:null,off:[],t:['혼밥'],dc:'07:00-10:00',dk:'food',dm:'아침 커피 할인',ago:null},
 {id:42,r:'송내역',n:'송내 김밥천국집',c:'김밥/분식',tel:'032-555-0310',h:'06:00-22:00',b:null,off:[],t:['혼밥'],dc:'20:00-22:00',dk:'food',dm:'마감 전 김밥 할인',ago:null},
 ];
+const S=S0.map(x=>(/고기구이|막창|곱창|호프|포차|회|해산물|족발|찜·탕|생선구이|와인/.test(x.c)&&!(x.t||[]).includes('술한잔')?{...x,t:[...(x.t||[]),'술한잔']}:x));
 const LOAD=Date.now();
 
-const CH=[['open','지금 문 연 곳'],['밥반주','밥+반주'],['혼밥','혼밥'],['단체','단체'],['상견례','상견례'],['데이트','데이트'],['비즈니스','비즈니스 식사'],['nobrk','쉬는 시간 없음'],['dc','할인되는 곳'],['np','노포'],['dl','배달']];
+const CH=[['open','지금 문 연 곳'],['밥반주','밥+반주'],['혼밥','혼밥'],['단체','단체'],['상견례','상견례'],['데이트','데이트'],['술한잔','친구와 술한잔'],['비즈니스','비즈니스 식사'],['nobrk','쉬는 시간 없음'],['dc','할인되는 곳'],['np','노포'],['dl','배달']];
 const st={reg:LS.get('reg',['경기','부천시','역곡역']),ch:new Set(),view:'find',tm:null,rtype:null};
 
 const m=s=>{const[a,b]=s.split(':').map(Number);return a*60+b};
@@ -323,7 +324,7 @@ async function loadGu(){
   if(!CACHE[v.c]){LOADING=true;CUR=[];try{render()}catch(_){}$('#list').innerHTML='<div class="empty"><b>가게 목록을 불러오는 중이에요</b></div>';
     try{const r=await fetch('data/s/'+v.c+'.json');if(!r.ok)throw 0;CACHE[v.c]=await r.json()}catch(e){CACHE[v.c]={d:[],np:[]};toast('목록을 못 불러왔어요. 잠시 후 다시 해 주세요')}LOADING=false}
   const j=CACHE[v.c],np=new Set(j.np||[]);CURU=j.u||'';
-  const AT=[['혼밥',/김밥|분식|국수|칼국수|국\/탕|찌개|버거|토스트|샌드위치|카레|돈가스|덮밥|일식 면|카페|빵|냉면|마라탕/],['단체',/고기|구이\/찜|곱창|뷔페|횟집|요리 주점|중국집|패밀리|족발/],['밥반주',/백반|국\/탕|찌개|고기|구이\/찜|곱창|횟집|회\/초밥|해산물|족발|전\/부침|복 요리|요리 주점/],['데이트',/파스타|스테이크|경양식|회\/초밥|카페|패밀리/]],DLR=/치킨|피자|중국집|족발|보쌈|김밥|분식|버거|마라탕|횟집|회\/초밥/;
+  const AT=[['혼밥',/김밥|분식|국수|칼국수|국\/탕|찌개|버거|토스트|샌드위치|카레|돈가스|덮밥|일식 면|카페|빵|냉면|마라탕/],['단체',/고기|구이\/찜|곱창|뷔페|횟집|요리 주점|중국집|패밀리|족발/],['밥반주',/백반|국\/탕|찌개|고기|구이\/찜|곱창|횟집|회\/초밥|해산물|족발|전\/부침|복 요리|요리 주점/],['데이트',/파스타|스테이크|경양식|회\/초밥|카페|패밀리/],['술한잔',/요리 주점|생맥주|호프|횟집|회\/초밥|곱창|돼지고기 구이|소고기 구이|닭\/오리|족발|전\/부침|해산물 구이|포차/]],DLR=/치킨|피자|중국집|족발|보쌈|김밥|분식|버거|마라탕|횟집|회\/초밥/;
   const fm=(n,c)=>(/한정식|코스요리/.test(c)&&!/백반/.test(c))||/한정식|경복궁/.test(n);
   CUR=j.d.map((x,i)=>/유흥/.test(x[2]||'')?null:({id:x[0]||('k'+i),n:x[1],c:x[2]||'음식점',r:x[3],addr:x[4],h:null,off:[],t:(fm(x[1],x[2]||'')?['상견례','비즈니스']:[]).concat(AT.filter(a=>a[1].test(x[2]||'')).map(a=>a[0])),auto:true,dla:DLR.test(x[2]||''),lat:x[5],lon:x[6],real:true,np:np.has(i)?'백년가게':null,ago:null})).filter(Boolean);{const seen=new Set();CUR=CUR.filter(x=>{const k=x.n.replace(/\s/g,'')+'|'+(x.addr||'');if(seen.has(k))return false;seen.add(k);return true})}
 }
@@ -383,7 +384,7 @@ function pass(x){
     if(c==='dc'&&!dcShow(x))return false;
     if(c==='np'&&!x.np)return false;
     if(c==='dl'&&!x.dl&&!x.dla)return false;
-    if(['밥반주','혼밥','단체','상견례','데이트','비즈니스'].includes(c)&&!(x.t||[]).includes(c))return false;
+    if(['밥반주','혼밥','단체','술한잔','상견례','데이트','비즈니스'].includes(c)&&!(x.t||[]).includes(c))return false;
   }return true}
 const order={open:0,soon:0.5,break:1,before:2,unknown:3,closed:4,off:5};
 
@@ -425,7 +426,7 @@ function render(){
   const fav=LS.get('fav',[]);$('#fav').setAttribute('aria-pressed',fav.some(f=>f.join()===st.reg.join())?'true':'false');
   const t=nowM();$('#clock').textContent=(st.tm!=null?'시험 시각 ':'지금 ')+hm(t)+' 기준';
   {const L=Object.fromEntries(CH),allR=regionShops(),has=k=>{const sv=st.ch,sk=st.kind;st.ch=new Set([k]);st.kind='';const r=allR.some(pass);st.ch=sv;st.kind=sk;return r};NOD=new Set(REAL?Object.keys(L).filter(k=>k!=='open'&&!has(k)):[]);
-  const b=k=>'<button class="chip'+(NOD.has(k)&&!st.ch.has(k)?' nodata':'')+'" data-c="'+k+'" aria-pressed="'+st.ch.has(k)+'">'+L[k]+(NOD.has(k)&&!st.ch.has(k)?'<small style="display:block;font-size:10px;font-weight:500">준비 중</small>':'')+'</button>';$('#chips').innerHTML='<div class="row top">'+['혼밥','단체','상견례','데이트','비즈니스','dl'].map(b).join('')+'</div><div class="lbl">무엇을 먹을까</div><div class="row">'+KIND.map(([k])=>'<button class="chip" data-kind="'+k+'" aria-pressed="'+(st.kind===k)+'">'+k+'</button>').join('')+'</div><div class="lbl">더 고르기</div><div class="row">'+['밥반주','nobrk','dc','np'].map(b).join('')+'</div>'}
+  const b=k=>'<button class="chip'+(NOD.has(k)&&!st.ch.has(k)?' nodata':'')+'" data-c="'+k+'" aria-pressed="'+st.ch.has(k)+'">'+L[k]+(NOD.has(k)&&!st.ch.has(k)?'<small style="display:block;font-size:10px;font-weight:500">준비 중</small>':'')+'</button>';$('#chips').innerHTML='<div class="row top">'+['혼밥','단체','술한잔','상견례','데이트','비즈니스','dl'].map(b).join('')+'</div><div class="lbl">무엇을 먹을까</div><div class="row">'+KIND.map(([k])=>'<button class="chip" data-kind="'+k+'" aria-pressed="'+(st.kind===k)+'">'+k+'</button>').join('')+'</div><div class="lbl">더 고르기</div><div class="row">'+['밥반주','nobrk','dc','np'].map(b).join('')+'</div>'}
   const all=regionShops(),qq=($('#q')&&$('#q').value||'').trim(),rs0=all.filter(pass).filter(x=>!qq||(x.n+' '+x.c).includes(qq)),rs=rs0.filter(x=>!st.known||x.h).sort((a,b)=>(st.ch.has('dc')?(dcNow(b)?1:0)-(dcNow(a)?1:0):0)||order[status(a).k]-order[status(b).k]);
   const lbl=[...(st.kind?[st.kind]:[]),...[...st.ch].map(k=>CH.find(c=>c[0]===k)[1])].join(' + ')||'전체';
   {const op=rs0.filter(x=>['open','soon'].includes(status(x).k)).length,kn=rs0.filter(x=>x.h).length;
