@@ -350,7 +350,7 @@ function render(){
   $('#regsub').textContent=p+' '+g;$('#regname').textContent=d;
   const fav=LS.get('fav',[]);$('#fav').setAttribute('aria-pressed',fav.some(f=>f.join()===st.reg.join())?'true':'false');
   const t=nowM();$('#clock').textContent=(st.tm!=null?'시험 시각 ':'지금 ')+hm(t)+' 기준';
-  {const L=Object.fromEntries(CH),b=k=>'<button class="chip" data-c="'+k+'" aria-pressed="'+st.ch.has(k)+'">'+L[k]+'</button>';$('#chips').innerHTML='<div class="row top">'+['혼밥','단체','상견례','데이트','비즈니스'].map(b).join('')+'</div><div class="lbl">무엇을 먹을까</div><div class="row">'+KIND.map(([k])=>'<button class="chip" data-kind="'+k+'" aria-pressed="'+(st.kind===k)+'">'+k+'</button>').join('')+'</div><div class="lbl">더 고르기</div><div class="row three">'+['밥반주','nobrk','dc','np','dl'].map(b).join('')+'</div>'}
+  {const L=Object.fromEntries(CH),b=k=>'<button class="chip" data-c="'+k+'" aria-pressed="'+st.ch.has(k)+'">'+L[k]+'</button>';$('#chips').innerHTML='<div class="row top">'+['혼밥','단체','상견례','데이트','비즈니스','dl'].map(b).join('')+'</div><div class="lbl">무엇을 먹을까</div><div class="row">'+KIND.map(([k])=>'<button class="chip" data-kind="'+k+'" aria-pressed="'+(st.kind===k)+'">'+k+'</button>').join('')+'</div><div class="lbl">더 고르기</div><div class="row">'+['밥반주','nobrk','dc','np'].map(b).join('')+'</div>'}
   const all=regionShops(),qq=($('#q')&&$('#q').value||'').trim(),rs=all.filter(pass).filter(x=>!qq||(x.n+' '+x.c).includes(qq)).sort((a,b)=>order[status(a).k]-order[status(b).k]);
   const lbl=[...(st.kind?[st.kind]:[]),...[...st.ch].map(k=>CH.find(c=>c[0]===k)[1])].join(' + ')||'전체';
   $('#sumt').textContent=d+' · '+rs.length+'곳';$('#sums').textContent=lbl;
