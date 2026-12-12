@@ -184,7 +184,13 @@ footer button{border:0;background:none;color:var(--blue);text-decoration:underli
   </div>
   <label class="f" for="ooff">쉬는 날</label>
   <select class="inp" id="ooff"><option value="">없음</option><option value="1">월요일</option><option value="2">화요일</option><option value="3">수요일</option><option value="4">목요일</option><option value="5">금요일</option><option value="6">토요일</option><option value="0">일요일</option></select>
-  <label class="chk"><input type="checkbox" id="odc"> 주류 할인 시간이 있어요</label>
+  <label class="chk"><input type="checkbox" id="odc"> 할인 시간이 있어요</label>
+  <div id="odcbox" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <div><label class="f" for="ods">할인 시작</label><input class="inp" type="time" id="ods" value="14:00"></div>
+    <div><label class="f" for="ode">할인 끝</label><input class="inp" type="time" id="ode" value="17:00"></div>
+    <div style="grid-column:1/3"><label class="f" for="odk">무엇을 할인하나요</label><select class="inp" id="odk"><option value="food">음식·음료</option><option value="drink">술 (만 19세 이상에게만 보여요)</option></select></div>
+    <div style="grid-column:1/3"><label class="f" for="odm">한 줄 설명 (술 가격은 적지 마세요)</label><input class="inp" id="odm" placeholder="예) 점심 지난 오후 시간 할인"></div>
+  </div>
   <label class="chk"><input type="checkbox" id="odl"> 배달(전화 주문) 돼요</label>
   <label class="f" for="olink">배달앱 가게 공유 주소 (있으면)</label><input class="inp" id="olink" inputmode="url" placeholder="배달앱에서 가게 공유 → 주소 복사 → 붙여넣기">
   <label class="chk"><input type="checkbox" id="ohb"> 밥이랑 반주 한잔 돼요</label>
@@ -248,11 +254,14 @@ const S=[
 {id:16,r:'역곡역',n:'골목 파스타',c:'양식·파스타',tel:'032-555-0116',h:'11:30-22:00',b:'15:30-17:00',off:[],t:['데이트'],ago:null},
 {id:27,r:'부천역',n:'부천 한우 정원',c:'한우·한정식',tel:'032-555-0207',h:'11:30-22:00',b:null,off:[],t:['상견례','단체','데이트','비즈니스'],room:true,ago:null},
 {id:28,r:'부천역',n:'루프탑 비스트로',c:'양식·와인',tel:'032-555-0208',h:'17:00-24:00',b:null,off:[0],t:['데이트'],ago:null},
-{id:34,r:'송내역',n:'송내 일식 코스',c:'일식 코스',tel:'032-555-0304',h:'11:30-22:00',b:'15:00-17:30',off:[],t:['상견례','데이트','비즈니스'],room:true,ago:null}
+{id:34,r:'송내역',n:'송내 일식 코스',c:'일식 코스',tel:'032-555-0304',h:'11:30-22:00',b:'15:00-17:30',off:[],t:['상견례','데이트','비즈니스'],room:true,ago:null},
+{id:40,r:'역곡역',n:'역곡 떡볶이',c:'분식',tel:'032-555-0110',h:'11:00-21:00',b:null,off:[0],t:['혼밥'],dc:'14:00-17:00',dk:'food',dm:'오후 한가한 시간 분식 할인',ago:null},
+{id:41,r:'부천역',n:'역앞 아침 커피',c:'카페',tel:'032-555-0210',h:'07:00-22:00',b:null,off:[],t:['혼밥'],dc:'07:00-10:00',dk:'food',dm:'아침 커피 할인',ago:null},
+{id:42,r:'송내역',n:'송내 김밥천국집',c:'김밥/분식',tel:'032-555-0310',h:'06:00-22:00',b:null,off:[],t:['혼밥'],dc:'20:00-22:00',dk:'food',dm:'마감 전 김밥 할인',ago:null},
 ];
 const LOAD=Date.now();
 
-const CH=[['open','지금 문 연 곳'],['밥반주','밥+반주'],['혼밥','혼밥'],['단체','단체'],['상견례','상견례'],['데이트','데이트'],['비즈니스','비즈니스 식사'],['nobrk','쉬는 시간 없음'],['dc','할인 시간'],['np','노포'],['dl','배달']];
+const CH=[['open','지금 문 연 곳'],['밥반주','밥+반주'],['혼밥','혼밥'],['단체','단체'],['상견례','상견례'],['데이트','데이트'],['비즈니스','비즈니스 식사'],['nobrk','쉬는 시간 없음'],['dc','할인되는 곳'],['np','노포'],['dl','배달']];
 const st={reg:LS.get('reg',['경기','부천시','역곡역']),ch:new Set(),view:'find',tm:null,rtype:null};
 
 const m=s=>{const[a,b]=s.split(':').map(Number);return a*60+b};
@@ -282,6 +291,8 @@ function confAgo(x){const r=reps()[x.id];const mine=r&&r.open&&r.open.length?Mat
 function agoTx(a,x){if(!a)return x&&x.mine?'내가 등록한 정보 · 확인되지 않음':x&&!x.real?'예시 가게 · 영업 확인 기록 없음':'아직 영업 확인 기록이 없어요';const n=a.m;const w=n<1?'방금':n<60?n+'분 전':n<1440?Math.floor(n/60)+'시간 전':Math.floor(n/1440)+'일 전';return w+' '+a.by+' 영업 확인(이 휴대폰 기록)'}
 const adult=()=>LS.get('adult',false);
 const dcNow=x=>x.dc&&inRange(x.dc,nowM());
+const dcShow=x=>x.dc&&(x.dk==='food'||adult());
+const dcTx=x=>(x.dk==='food'?'할인':'주류 할인')+' '+x.dc.replace('-','~').replace('24:00','24시');
 let REAL=false,CUR=[],CURU='',MORE=60;const CACHE={};
 function allShops(){return (REAL?CUR:S).concat(LS.get('mine',[]))}
 function regionShops(){const d=st.reg[2];return allShops().filter(x=>d==='전체'?(x.g===st.reg[1]||!x.mine&&REAL||x.r===d):x.r===d)}
@@ -318,7 +329,7 @@ function pass(x){
   for(const c of st.ch){
     if(c==='open'&&status(x).k!=='open')return false;
     if(c==='nobrk'&&(x.b||!x.h))return false;
-    if(c==='dc'&&!x.dc)return false;
+    if(c==='dc'&&!dcShow(x))return false;
     if(c==='np'&&!x.np)return false;
     if(c==='dl'&&!x.dl)return false;
     if(['밥반주','혼밥','단체','상견례','데이트','비즈니스'].includes(c)&&!(x.t||[]).includes(c))return false;
@@ -328,7 +339,7 @@ const order={open:0,break:1,before:2,unknown:3,closed:4,off:5};
 function card(x){
   const s=status(x),a=confAgo(x),cc=closedCount(x),stale=!!a&&a.m>60*24*7;
   const tg=[];
-  if(x.dc&&adult())tg.push('<span class="tag dc">'+(dcNow(x)?'지금 할인 시간':'할인 시간 있음')+'</span>');
+  if(dcShow(x))tg.push('<span class="tag dc">'+dcTx(x)+(dcNow(x)?' · 지금 할인 중':'')+'</span>');
   if(x.np)tg.push('<span class="tag np">노포 · '+esc(x.np)+'</span>');
   if((x.t||[]).includes('상견례'))tg.push('<span class="tag">상견례'+(x.room?' · 룸 있음':'')+(x.auto?' · 업종 기준':'')+'</span>');
   if((x.t||[]).includes('데이트'))tg.push('<span class="tag">데이트</span>');
@@ -351,7 +362,7 @@ function render(){
   const fav=LS.get('fav',[]);$('#fav').setAttribute('aria-pressed',fav.some(f=>f.join()===st.reg.join())?'true':'false');
   const t=nowM();$('#clock').textContent=(st.tm!=null?'시험 시각 ':'지금 ')+hm(t)+' 기준';
   {const L=Object.fromEntries(CH),b=k=>'<button class="chip" data-c="'+k+'" aria-pressed="'+st.ch.has(k)+'">'+L[k]+'</button>';$('#chips').innerHTML='<div class="row top">'+['혼밥','단체','상견례','데이트','비즈니스','dl'].map(b).join('')+'</div><div class="lbl">무엇을 먹을까</div><div class="row">'+KIND.map(([k])=>'<button class="chip" data-kind="'+k+'" aria-pressed="'+(st.kind===k)+'">'+k+'</button>').join('')+'</div><div class="lbl">더 고르기</div><div class="row">'+['밥반주','nobrk','dc','np'].map(b).join('')+'</div>'}
-  const all=regionShops(),qq=($('#q')&&$('#q').value||'').trim(),rs=all.filter(pass).filter(x=>!qq||(x.n+' '+x.c).includes(qq)).sort((a,b)=>order[status(a).k]-order[status(b).k]);
+  const all=regionShops(),qq=($('#q')&&$('#q').value||'').trim(),rs=all.filter(pass).filter(x=>!qq||(x.n+' '+x.c).includes(qq)).sort((a,b)=>(st.ch.has('dc')?(dcNow(b)?1:0)-(dcNow(a)?1:0):0)||order[status(a).k]-order[status(b).k]);
   const lbl=[...(st.kind?[st.kind]:[]),...[...st.ch].map(k=>CH.find(c=>c[0]===k)[1])].join(' + ')||'전체';
   $('#sumt').textContent=d+' · '+rs.length+'곳';$('#sums').textContent=lbl;
   const ad=adFor(),AD=ad?(x=>'<button class="adslot adfill" data-ad="1" style="text-align:left;width:100%;font:inherit;cursor:pointer"><div style="display:flex;align-items:center;gap:8px"><b>우리동네 맛집 추천</b><span class="adlbl">광고</span></div><b style="font-size:19px;margin-top:4px">'+esc(x.n)+'</b><span>'+esc(x.menu||x.c||'')+'</span><span style="color:#b8271f;font-weight:700;margin-top:4px">눌러서 위치·전화 보기 ›</span></button>')(adShop(ad)):'<div class="adslot"><div style="display:flex;align-items:center;gap:8px"><b>우리동네 맛집 추천</b><span class="adlbl">광고</span></div><span>사장님이 직접 추천하는 음식이 여기 보여요. 지금은 비어 있어요. ('+esc(d)+' 손님에게 맨 위에 보여요)</span><button class="ghost" data-v2="own" style="margin-top:8px">광고 자리 문의</button></div>';
@@ -359,7 +370,7 @@ function render(){
   let h=AD+rs.slice(0,MORE).map(card).join('')+(rs.length>MORE?'<button class="ghost" id="more">더 보기 ('+(rs.length-MORE)+'곳 남음)</button>':'');
   if(!all.length)h=REAL?'<div class="empty"><b>아직 이 동네 정보가 적어요</b>자료가 준비되는 중이거나 아직 등록된 가게가 없어요.</div>':'<div class="empty"><b>아직 이 동네 정보가 적어요</b>시제품은 역곡역·부천역·송내역에 예시 가게가 있어요.<button class="ghost" id="goyg">역곡역 보기</button></div>';
   else if(!rs.length)h='<div class="empty"><b>조건에 맞는 가게가 없어요</b>위 버튼을 하나 꺼 보세요.</div>';
-  if(st.ch.has('dc')&&adult()&&rs.length)h+='<p class="drink">지나친 음주는 건강을 해칩니다. 할인 정보는 가게·손님이 알려준 내용이며 광고가 아닙니다.</p>';
+  if(st.ch.has('dc'))h+=(adult()?'<p class="drink">지나친 음주는 건강을 해칩니다. ':'<p class="drink">술 할인 가게는 만 19세 이상 확인 후 같이 보여요. <button class="ghost" id="adultlist" style="margin-top:6px">나이 확인하기</button> ')+'할인 시간은 가게·손님이 알려준 내용이며 광고가 아니에요. 바뀌었을 수 있으니 가기 전에 확인하세요.</p>';
   if(st.ch.has('np')&&rs.length)h+='<p class="drink">노포는 영업시간이 확인되지 않은 곳이 많아요. 가기 전에 전화해 보세요. 백년가게 지정은 맛을 보증하지 않아요.</p>';
   $('#list').innerHTML=h;
   $('#note').textContent=REAL?'가게 목록: 소상공인시장진흥공단 상가(상권)정보'+(CURU?' ('+CURU+' 갱신)':'')+'. 영업시간은 제보·사장님 등록으로 채워져요.':'예시 가게입니다. 실제 가게·전화번호가 아니에요.';
@@ -395,7 +406,8 @@ function detail(id){
   h+='<div class="sub">영업시간</div><table class="hrs"><tr><td>영업</td><td>'+(x.h?(x.h==='00:00-24:00'?'24시간':x.h.replace('-',' ~ ')):'정보 없음')+'</td></tr>'+
      '<tr><td>쉬는 시간</td><td>'+(x.h?(x.b?x.b.replace('-',' ~ '):'없음'):'정보 없음')+'</td></tr>'+
      '<tr><td>쉬는 날</td><td>'+(x.h?(x.off.length?x.off.map(i=>days[i]+'요일').join(', '):'없음'):'정보 없음')+'</td></tr></table>';
-  if(x.dc){h+=adult()?'<div class="box"><b>할인 시간 있음</b>'+(dcNow(x)?' · 지금이 할인 시간이에요':'')+'<br><span class="drink">시범 기간에는 가격을 표시하지 않아요. 지나친 음주는 건강을 해칩니다.</span></div>':'<div class="box">주류 할인 정보는 만 19세 이상만 볼 수 있어요. <button class="ghost" id="adultbtn">나이 확인하고 보기</button></div>'}
+  if(x.dc&&dcShow(x))h+='<div class="box"><b>'+dcTx(x)+'</b>'+(dcNow(x)?' · <b style="color:#b8271f">지금 할인 중</b>':'')+(x.dm?'<br>'+esc(x.dm):'')+(x.dk==='food'?'':'<br><span class="drink">시범 기간에는 술 가격은 표시하지 않아요. 지나친 음주는 건강을 해칩니다.</span>')+'</div>';
+  else if(x.dc)h+='<div class="box">주류 할인 정보는 만 19세 이상만 볼 수 있어요. <button class="ghost" id="adultbtn">나이 확인하고 보기</button></div>';
   if(x.np)h+='<div class="box"><b>노포 · '+esc(x.np)+'</b><br>'+(x.real?'정부가 지정한 백년가게 목록에 있는 가게예요.':'오래되고 맛있다는 평이 쌓인 가게예요(예시).')+' 백년가게 지정은 맛을 보증하지 않아요. 영업시간이 바뀌었을 수 있으니 전화해 보세요.</div>';
   if(x.addr)h+='<p class="hint" style="margin:10px 0 0">'+esc(x.addr)+'</p>';
   h+='<div class="acts">'+(!x.real&&!x.mine?'<span class="call" style="display:flex;align-items:center;justify-content:center;border-radius:14px;min-height:54px;background:var(--soft);color:var(--mute);font-weight:700">예시 가게라 전화 연결이 없어요</span>':x.tel&&/\d/.test(x.tel)?'<a class="call" href="tel:'+esc(x.tel.replace(/-/g,''))+'">전화하기 '+esc(x.tel)+'</a>':'<a class="call" href="https://m.search.naver.com/search.naver?query='+encodeURIComponent(x.n+' '+(x.addr||x.r))+'" target="_blank" rel="noopener">전화번호·영업시간 찾기(네이버)</a>')+
@@ -418,7 +430,7 @@ function adultSheet(after){
 const FQ=[
 ['지금 문 연 곳 어디예요?',()=>{st.ch=new Set();go('find');toast('문 연 가게가 목록 위쪽에 먼저 나와요')}],
 ['밥이랑 반주 한잔 할 곳은요?',()=>{st.ch=new Set(['밥반주']);go('find')}],
-['지금 술값 할인하는 곳은요?',()=>{const f=()=>{st.ch=new Set(['dc']);go('find')};adult()?f():adultSheet(f)}],
+['지금 할인하는 곳은요?',()=>{st.ch=new Set(['dc']);go('find')}],
 ['오래된 맛집(노포)은요?',()=>{st.ch=new Set(['np']);go('find');toast('노포는 가기 전에 전화해 보세요')}],
 ['배달되는 곳은요?',()=>{st.ch=new Set(['dl']);go('find')}],
 ['가게가 닫혀 있었어요',()=>{st.rtype='closed';go('rep')}],
@@ -447,7 +459,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.ad)return adSheet();
   if(t.dataset.id2){closeSheet();return detail(t.dataset.id2)}
   if(t.dataset.kind){st.kind=st.kind===t.dataset.kind?'':t.dataset.kind;MORE=60;return render()}
-  if(t.dataset.c){const c=t.dataset.c;if(c==='dc'&&!st.ch.has('dc')&&!adult())return adultSheet(()=>{st.ch.add('dc');render()});st.ch.has(c)?st.ch.delete(c):st.ch.add(c);return render()}
+  if(t.dataset.c){const c=t.dataset.c;st.ch.has(c)?st.ch.delete(c):st.ch.add(c);return render()}
   if(t.classList.contains('card'))return detail(t.dataset.id);
   if(t.id==='goyg')return setReg(['경기','부천시','역곡역']);
   if(t.id==='more'){MORE+=60;return render()}
@@ -461,6 +473,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.q){$('#ans').classList.remove('on');return FQ[+t.dataset.q][1]()}
   if(t.id==='a-rep'){st.rtype='time';return go('rep')}
   if(t.id==='adultbtn'){const id=$('#sheet').dataset.id;return adultSheet(()=>detail(id))}
+  if(t.id==='adultlist')return adultSheet(()=>{closeSheet();render()});
   if(t.id==='ad-y'){LS.set('adult',true);closeSheet();const f=adultSheet.after;adultSheet.after=null;render();return f&&f()}
   if(t.id==='ad-n'){closeSheet();return toast('할인 정보는 보이지 않아요')}
   if(t.dataset.rep){const id=t.dataset.rep;go('rep');$('#rshop').value=id;return}
@@ -480,7 +493,7 @@ document.addEventListener('click',e=>{
     if(!n)return toast('가게 이름을 적어 주세요');if(!o||!c)return toast('여는 시간·닫는 시간을 적어 주세요');
     const bs=$('#obs').value,be=$('#obe').value,off=$('#ooff').value;
     const x={id:'m'+Date.now(),mine:true,g:st.reg[1],r:st.reg[2]==='전체'?'':st.reg[2],n,c:$('#ocat').value.trim()||'음식점',tel:$('#otel').value.trim()||'번호 없음',h:o+'-'+(c==='00:00'?'24:00':c),b:bs&&be?bs+'-'+be:null,off:off===''?[]:[+off],t:[['ohb','밥반주'],['osg','상견례'],['odt','데이트'],['obz','비즈니스']].filter(([i])=>$('#'+i).checked).map(([,v])=>v),dl:$('#odl').checked||/^https:\/\//.test($('#olink').value.trim()),link:/^https:\/\//.test($('#olink').value.trim())?$('#olink').value.trim():null,ago:null};
-    if($('#odc').checked)x.dc=o+'-'+(c==='00:00'?'24:00':c);
+    if($('#odc').checked){const ds=$('#ods').value,de=$('#ode').value;if(!ds||!de)return toast('할인 시작·끝 시간을 적어 주세요');x.dc=ds+'-'+(de==='00:00'?'24:00':de);x.dk=$('#odk').value;x.dm=$('#odm').value.trim().replace(/\d[\d,]*\s*원/g,'')}
     const ms=LS.get('mine',[]);ms.push(x);LS.set('mine',ms);
     ['oname','ocat','otel','obs','obe','olink'].forEach(i=>$('#'+i).value='');
     renderMine();render();return toast(st.reg[2]+'에 등록했어요')}
