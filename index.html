@@ -297,6 +297,22 @@ async function loadGu(){
 
 const KIND=[['한식',/백반|한정식|국\/탕|찌개|국밥|국수|칼국수|냉면|밀면|전\/부침|기타 한식|족발|보쌈|복 요리|한식|순대|해장|설렁|감자탕|비빔/],['고기',/고기|곱창|구이\/찜|갈비|삼겹|막창/],['회·해산물',/회|초밥|해산물|횟집|조개|아구|생선/],['중식',/중국|중식|마라|훠궈|짬뽕|짜장/],['일식',/일식|돈가스|라멘|우동|덮밥|스시/],['양식',/경양식|피자|파스타|스테이크|서양|패밀리|버거|양식/],['분식',/분식|김밥|만두|떡볶이|토스트|샌드위치|샐러드|간이/],['치킨',/치킨|통닭/],['술집',/주점|맥주|호프|포차|이자카야|술집|바$/],['카페·빵',/카페|커피|빵|도넛|베이커리|떡\/한과|아이스크림|빙수|디저트/],['기타',/./]];
 const kindOf=c=>{c=c||'';for(const[k,r]of KIND){if(k==='고기'&&/회|해산물/.test(c))continue;if(r.test(c))return k}return '기타'};
+// 광고(우리동네 맛집 추천): 시범은 예시 1개, 실제는 data/ads.json ({"시도|시군구|동" 또는 "시도|시군구": [{n,c,menu,msg,tel,addr,h,b,off,until}]})
+let ADS={'경기|부천시|역곡역':[{sid:2,menu:'순대국 · 아침 7시부터 엽니다',msg:'뜨끈한 국물에 반주 한잔 하기 좋은 집이에요.',addr:'경기 부천시 역곡동 (예시 주소)',ex:true}]};
+function adFor(){const[p,g,d]=st.reg,td=new Date().toISOString().slice(0,10);const l=(ADS[p+'|'+g+'|'+d]||ADS[p+'|'+g]||[]).filter(a=>!a.until||a.until>=td);return l[0]||null}
+function adShop(a){const b=a.sid!=null?allShops().find(x=>String(x.id)===String(a.sid))||{}:{};return Object.assign({off:[]},b,a)}
+function adSheet(){const a=adFor();if(!a)return;const x=adShop(a),s=x.h?status(x):null,q=encodeURIComponent(x.addr&&!x.ex?x.addr:x.n+' '+(x.r||st.reg[2]));
+  const days=['일','월','화','수','목','금','토'];
+  let h='<div class="shead"><div><div style="display:flex;align-items:center;gap:8px"><span class="adlbl">광고</span><span class="cat">우리동네 맛집 추천</span></div><h2>'+esc(x.n)+'</h2><div class="cat">'+esc(x.c||'')+'</div></div><button class="x" aria-label="닫기">×</button></div>';
+  if(s)h+='<div class="st '+s.k+'">'+s.tx+(s.sb?'<small>'+s.sb+'</small>':'')+'</div>';
+  if(x.menu)h+='<div class="box"><b>사장님 추천 음식</b><br>'+esc(x.menu)+(x.msg?'<br><span class="hint">'+esc(x.msg)+'</span>':'')+'</div>';
+  h+='<div class="sub">위치</div><p style="margin:0 0 8px;font-size:17px">'+esc(x.addr||'주소 정보 없음')+'</p>';
+  if(x.h)h+='<div class="sub">영업시간</div><table class="hrs"><tr><td>영업</td><td>'+(x.h==='00:00-24:00'?'24시간':x.h.replace('-',' ~ '))+'</td></tr><tr><td>쉬는 시간</td><td>'+(x.b?x.b.replace('-',' ~ '):'없음')+'</td></tr><tr><td>쉬는 날</td><td>'+((x.off||[]).length?x.off.map(i=>days[i]+'요일').join(', '):'없음')+'</td></tr></table>';
+  h+='<div class="acts">'+(x.ex?'<span class="call" style="display:flex;align-items:center;justify-content:center;border-radius:14px;min-height:54px;background:var(--soft);color:var(--mute);font-weight:700;font-size:15px">예시 광고라 전화 연결이 없어요</span>':x.tel?'<a class="call" href="tel:'+esc(x.tel.replace(/-/g,''))+'">전화하기 '+esc(x.tel)+'</a>':'')+
+   '<a href="https://map.naver.com/p/search/'+q+'" target="_blank" rel="noopener">네이버 지도·길찾기</a><a href="https://map.kakao.com/?q='+q+'" target="_blank" rel="noopener">카카오맵·길찾기</a>'+
+   (a.sid!=null?'<button data-id2="'+esc(a.sid)+'">가게 정보 더 보기</button>':'')+'</div>';
+  h+='<p class="note" style="margin:14px 0 0">이 칸은 사장님이 돈을 내고 올린 광고예요. 맛이나 영업을 보증하지 않아요.'+(x.ex?' (예시 광고 · 실제 가게가 아니에요)':'')+'</p>';
+  openSheet(h)}
 function pass(x){
   if(st.kind&&kindOf(x.c)!==st.kind)return false;
   for(const c of st.ch){
@@ -338,7 +354,8 @@ function render(){
   const all=regionShops(),qq=($('#q')&&$('#q').value||'').trim(),rs=all.filter(pass).filter(x=>!qq||(x.n+' '+x.c).includes(qq)).sort((a,b)=>order[status(a).k]-order[status(b).k]);
   const lbl=[...(st.kind?[st.kind]:[]),...[...st.ch].map(k=>CH.find(c=>c[0]===k)[1])].join(' + ')||'전체';
   $('#sumt').textContent=d+' · '+rs.length+'곳';$('#sums').textContent=lbl;
-  const AD='<div class="adslot"><div style="display:flex;align-items:center;gap:8px"><b>우리동네 맛집 추천</b><span class="adlbl">광고</span></div><span>사장님이 직접 추천하는 음식이 여기 보여요. 지금은 시범이라 비어 있어요. ('+esc(d)+' 손님에게 맨 위에 보여요)</span><button class="ghost" data-v2="own" style="margin-top:8px">광고 자리 문의</button></div>';
+  const ad=adFor(),AD=ad?(x=>'<button class="adslot adfill" data-ad="1" style="text-align:left;width:100%;font:inherit;cursor:pointer"><div style="display:flex;align-items:center;gap:8px"><b>우리동네 맛집 추천</b><span class="adlbl">광고</span></div><b style="font-size:19px;margin-top:4px">'+esc(x.n)+'</b><span>'+esc(x.menu||x.c||'')+'</span><span style="color:#b8271f;font-weight:700;margin-top:4px">눌러서 위치·전화 보기 ›</span></button>')(adShop(ad)):'<div class="adslot"><div style="display:flex;align-items:center;gap:8px"><b>우리동네 맛집 추천</b><span class="adlbl">광고</span></div><span>사장님이 직접 추천하는 음식이 여기 보여요. 지금은 비어 있어요. ('+esc(d)+' 손님에게 맨 위에 보여요)</span><button class="ghost" data-v2="own" style="margin-top:8px">광고 자리 문의</button></div>';
+
   let h=AD+rs.slice(0,MORE).map(card).join('')+(rs.length>MORE?'<button class="ghost" id="more">더 보기 ('+(rs.length-MORE)+'곳 남음)</button>':'');
   if(!all.length)h=REAL?'<div class="empty"><b>아직 이 동네 정보가 적어요</b>자료가 준비되는 중이거나 아직 등록된 가게가 없어요.</div>':'<div class="empty"><b>아직 이 동네 정보가 적어요</b>시제품은 역곡역·부천역·송내역에 예시 가게가 있어요.<button class="ghost" id="goyg">역곡역 보기</button></div>';
   else if(!rs.length)h='<div class="empty"><b>조건에 맞는 가게가 없어요</b>위 버튼을 하나 꺼 보세요.</div>';
@@ -427,6 +444,8 @@ document.addEventListener('click',e=>{
   if(t.id==='fav'){let f=LS.get('fav',[]);const k=st.reg.join();f=f.some(x=>x.join()===k)?f.filter(x=>x.join()!==k):[st.reg,...f].slice(0,8);LS.set('fav',f);render();return toast(f.some(x=>x.join()===k)?'즐겨찾기에 넣었어요':'즐겨찾기에서 뺐어요')}
   if(t.id==='pv')return openSheet('<div class="shead"><h2>시제품 안내</h2><button class="x" aria-label="닫기">×</button></div><p>눌러 보며 의견을 모으는 첫 버전이에요.</p><div class="box">가게는 모두 예시예요. 제보·등록·즐겨찾기는 이 휴대폰에만 저장돼요. 다음 단계에서 카카오 가게 검색과 백년가게 공공데이터를 붙이고, 제보를 모두가 함께 보도록 바꿔요.</div><div class="box">"시간 바꿔보기"로 오후 1시 30분 같은 시간에 문 연 곳을 시험해 볼 수 있어요.</div>');
   if(t.classList.contains('x'))return closeSheet();
+  if(t.dataset.ad)return adSheet();
+  if(t.dataset.id2){closeSheet();return detail(t.dataset.id2)}
   if(t.dataset.kind){st.kind=st.kind===t.dataset.kind?'':t.dataset.kind;MORE=60;return render()}
   if(t.dataset.c){const c=t.dataset.c;if(c==='dc'&&!st.ch.has('dc')&&!adult())return adultSheet(()=>{st.ch.add('dc');render()});st.ch.has(c)?st.ch.delete(c):st.ch.add(c);return render()}
   if(t.classList.contains('card'))return detail(t.dataset.id);
@@ -476,7 +495,7 @@ setInterval(()=>{if(st.tm==null)render()},60000);
 $('#q').addEventListener('input',()=>{MORE=60;render()});
 $('#qf').addEventListener('submit',e=>{e.preventDefault();MORE=60;render();try{navigator.vibrate&&navigator.vibrate(80)}catch(_){}$('#q').blur()});
 (async()=>{
-  try{const r=await fetch('data/regions.json');if(!r.ok)throw 0;const j=await r.json();if(!Object.keys(j).length)throw 0;R=j;REAL=true;st.ch=new Set();
+  try{const r=await fetch('data/regions.json');if(!r.ok)throw 0;const j=await r.json();if(!Object.keys(j).length)throw 0;R=j;REAL=true;st.ch=new Set();ADS={};try{const ra=await fetch('data/ads.json');if(ra.ok)ADS=await ra.json()}catch(_){}
     const [p,g,d]=st.reg;if(!(R[p]&&R[p][g])){const p0=R['경기']?'경기':Object.keys(R)[0],g0=Object.keys(R[p0]).find(k=>k.includes('부천'))||Object.keys(R[p0])[0];st.reg=[p0,g0,'전체']}
     else if(!dongsOf(p,g).includes(d))st.reg=[p,g,'전체'];
     await loadGu()}catch(e){REAL=false;if(!dongsOf(st.reg[0],st.reg[1]).includes(st.reg[2]))st.reg=['경기','부천시','역곡역']}
