@@ -22,6 +22,8 @@ SHORT = {"서울특별시": "서울", "부산광역시": "부산", "대구광역
          "강원도": "강원", "충청북도": "충북", "충청남도": "충남", "전북특별자치도": "전북", "전라북도": "전북",
          "전라남도": "전남", "경상북도": "경북", "경상남도": "경남", "제주특별자치도": "제주"}
 calls = 0
+T0 = time.time()
+TIME_LIMIT = int(os.environ.get("TIME_LIMIT", "2400"))  # 40분 넘으면 멈추고 다음 실행에서 이어받기
 
 
 class Budget(Exception):
@@ -30,7 +32,7 @@ class Budget(Exception):
 
 def api(key, lcls, page):
     global calls
-    if calls >= MAX_CALLS:
+    if calls >= MAX_CALLS or time.time() - T0 > TIME_LIMIT:
         raise Budget()
     sk = KEY if "%" in KEY else urllib.parse.quote(KEY, safe="")
     q = urllib.parse.urlencode({"divId": "ctprvnCd", "key": key, "indsLclsCd": lcls,
