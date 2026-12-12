@@ -5,7 +5,7 @@
 ## 구성
 - `index.html` : 앱 화면 (한 파일)
 - `scripts/fetch_stores.py` : 소상공인시장진흥공단 상가(상권)정보 API로 전국 음식점을 받아 `data/` 에 시군구별로 저장
-- `.github/workflows/update-data.yml` : 매일 새벽 자동 실행 (하루 호출 한도 안에서 오래된 시도부터 갱신, 30일마다 다시 받음)
+- `.github/workflows/update-data.yml` : 하루 2번(새벽 3시 17분, 오후 3시 17분) 자동 실행 (하루 호출 한도 안에서 오래된 시도부터 갱신, 30일마다 다시 받음)
 - `data/raw/` : 백년가게 CSV를 넣으면 노포 표시가 붙음
 
 ## 처음 설정

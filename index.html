@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>우리동네 맛집</title>
-<meta name="claude:search" content="휴대폰 화면용 동네 맛집 찾기 웹 시제품입니다. 지역을 골라 지금 문 연 가게, 최근 영업 확인 시각, 헛걸음 제보, 할인 시간 있는 가게, 노포, 배달 가능 가게를 버튼으로 걸러 봅니다. 먹음직스러운 한식 사진을 깐 상단과 큰 글씨 목록 카드, 아래 메뉴 4개로 된 앱 화면입니다.">
+<meta name="claude:search" content="휴대폰 화면용 동네 맛집 찾기 웹 시제품입니다. 지역을 골라 지금 문 연 가게, 영업 확인 기록, 닫힘 제보, 할인 시간 있는 가게, 노포, 배달 가능 가게를 버튼으로 걸러 봅니다. 먹음직스러운 한식 사진을 깐 상단과 큰 글씨 목록 카드, 아래 메뉴 4개로 된 앱 화면입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -121,7 +121,7 @@ footer button{border:0;background:none;color:var(--blue);text-decoration:underli
 <body>
 <div class="app">
 <header>
-  <div class="brand"><div><h1>우리동네 맛집</h1><div class="tagl">헛걸음 없는 우리 동네 가게</div></div><button class="pill" id="pv">시제품</button></div>
+  <div class="brand"><div><h1>우리동네 맛집</h1><div class="tagl">지금 문 연 동네 가게 찾기 · 시범</div></div><button class="pill" id="pv">시제품</button></div>
   <div class="reg">
     <button class="regbtn" id="regbtn" aria-label="지역 고르기">
       <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="#d9342b"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>
@@ -132,7 +132,7 @@ footer button{border:0;background:none;color:var(--blue);text-decoration:underli
     </button>
   </div>
   <div class="timebar"><span id="clock">지금</span>
-    <select id="tsel" aria-label="시간 바꿔보기(시험용)">
+    <select id="tsel" aria-label="시간 바꿔보기(시험용)" hidden>
       <option value="">실제 지금 시각</option>
       <option value="600">시험: 오전 10:00</option>
       <option value="810">시험: 오후 1:30</option>
@@ -160,21 +160,18 @@ footer button{border:0;background:none;color:var(--blue);text-decoration:underli
 
 <section class="view" id="v-rep"><div class="pad">
   <h2>제보하기</h2>
-  <p class="lead">사진 한 장, 버튼 한 번이면 끝나요. 로그인 없이 익명으로 남아요.</p>
+  <p class="lead">버튼 한 번이면 끝나요. 로그인은 필요 없어요.</p>
   <label class="f" for="rshop">어느 가게인가요?</label>
   <select class="inp" id="rshop"></select>
   <label class="f">무엇을 알려주시나요?</label>
   <div class="grid2" id="rtype"></div>
-  <label class="f" for="rphoto">사진 <span id="rneed" class="hint"></span></label>
-  <input class="inp" type="file" id="rphoto" accept="image/*">
-  <p class="hint">가게 문, 영업시간표, 안내문, 보드판만 찍어 주세요. 사람 얼굴·차 번호판은 나오지 않게 해 주세요.</p>
   <button class="big" id="rsend">제보 보내기</button>
-  <div class="box">시제품에서는 제보가 <b>이 휴대폰에만</b> 저장돼요. 같은 기기에서 하루 5번까지 보낼 수 있어요. 닫혀 있었다는 제보 1건은 "확인 중"으로만 보이고, 2명 이상일 때 경고가 떠요.</div>
+  <div class="box"><b>시범 기간 안내:</b> 제보는 <b>이 휴대폰에만</b> 저장되고 다른 사람에게 전송되지 않아요. 사진 제보와 "여러 명이 알려주면 경고" 기능은 정식 서비스에서 제공할 예정이에요.</div>
 </div></section>
 
 <section class="view" id="v-own"><div class="pad">
   <h2>사장님 가게 등록</h2>
-  <p class="lead">무료예요. 영업시간·쉬는 시간·휴무·할인 시간을 직접 올려 주세요.</p>
+  <p class="lead">무료예요. 영업시간·쉬는 시간·휴무·할인 시간을 올려 주세요. 시범 기간엔 본인 확인이 없어 이 휴대폰에만 저장되고 "확인되지 않음"으로 보여요.</p>
   <label class="f" for="oname">가게 이름</label><input class="inp" id="oname" placeholder="예) 역곡 바다횟집">
   <label class="f" for="ocat">어떤 음식</label><input class="inp" id="ocat" placeholder="예) 회·해산물">
   <label class="f" for="otel">가게 전화</label><input class="inp" id="otel" inputmode="tel" placeholder="예) 032-555-0100">
@@ -216,15 +213,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const LS={get(k,d){try{const v=localStorage.getItem('wd_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('wd_'+k,JSON.stringify(v))}catch(e){}}};
 
 /* 지역: 시·도 → 시·군·구 → 동·역 (시제품용 일부) */
-let R={
-'경기':{'부천시':['역곡역','부천역','송내역','중동','상동','소사역'],'수원시':['수원역','인계동','광교'],'성남시':['서현역','야탑역','모란역'],'고양시':['일산','화정역','행신동'],'안양시':['범계역','안양역'],'시흥시':['정왕동','배곧']},
-'서울':{'구로구':['개봉역','오류동역','구로디지털단지역'],'강남구':['강남역','역삼역','선릉역'],'마포구':['홍대입구역','합정역','망원동'],'영등포구':['영등포역','여의도'],'종로구':['종로3가','광화문']},
-'인천':{'부평구':['부평역','부평시장역'],'남동구':['구월동','논현동'],'미추홀구':['주안역','인하대']},
-'부산':{'부산진구':['서면역','전포동'],'해운대구':['해운대역','센텀시티']},
-'대구':{'중구':['동성로','반월당']},'대전':{'서구':['둔산동','탄방동']},'광주':{'동구':['충장로','금남로']},'울산':{'남구':['삼산동','달동']},'세종':{'세종시':['나성동','도담동']},
-'강원':{'춘천시':['명동','후평동'],'강릉시':['교동','강릉역']},'충북':{'청주시':['성안길','복대동']},'충남':{'천안시':['신부동','두정동']},
-'전북':{'전주시':['한옥마을','객사']},'전남':{'여수시':['여서동','학동']},'경북':{'포항시':['죽도시장','양덕동']},'경남':{'창원시':['상남동','중앙동']},'제주':{'제주시':['연동','노형동']}
-};
+let R={'경기':{'부천시':['역곡역','부천역','송내역']}};
 
 /* 예시 가게 (실제 가게 아님). h=영업, b=쉬는 시간, off=쉬는 요일(0=일), ago=최근 확인 몇 분 전, rp=오늘 닫혀 있었다는 제보 수 */
 const S=[
@@ -280,8 +269,8 @@ function status(x){
 const reps=()=>LS.get('reps',{});
 function closedCount(x){const r=reps()[x.id];const d=new Date().toDateString();return (x.rp||0)+((r&&r.closed||[]).filter(ts=>new Date(ts).toDateString()===d).length)}
 function confAgo(x){const r=reps()[x.id];const mine=r&&r.open&&r.open.length?Math.round((Date.now()-r.open[r.open.length-1])/60000):null;
-  if(mine!=null)return{m:mine,by:'나(손님)'};if(x.ago==null)return null;return{m:x.ago+Math.round((Date.now()-LOAD)/60000),by:x.by}}
-function agoTx(a){if(!a)return'아직 영업 확인 기록이 없어요';const n=a.m;const w=n<1?'방금':n<60?n+'분 전':n<1440?Math.floor(n/60)+'시간 전':Math.floor(n/1440)+'일 전';return w+' '+a.by+'이 영업 확인'}
+  if(mine!=null)return{m:mine,by:'내가'};return null}
+function agoTx(a,x){if(!a)return x&&x.mine?'내가 등록한 정보 · 확인되지 않음':x&&!x.real?'예시 가게 · 영업 확인 기록 없음':'아직 영업 확인 기록이 없어요';const n=a.m;const w=n<1?'방금':n<60?n+'분 전':n<1440?Math.floor(n/60)+'시간 전':Math.floor(n/1440)+'일 전';return w+' '+a.by+' 영업 확인(이 휴대폰 기록)'}
 const adult=()=>LS.get('adult',false);
 const dcNow=x=>x.dc&&inRange(x.dc,nowM());
 let REAL=false,CUR=[],CURU='',MORE=60;const CACHE={};
@@ -308,19 +297,20 @@ function pass(x){
 const order={open:0,break:1,before:2,unknown:3,closed:4,off:5};
 
 function card(x){
-  const s=status(x),a=confAgo(x),cc=closedCount(x),stale=!a||a.m>60*24*7;
+  const s=status(x),a=confAgo(x),cc=closedCount(x),stale=!!a&&a.m>60*24*7;
   const tg=[];
   if(x.dc&&adult())tg.push('<span class="tag dc">'+(dcNow(x)?'지금 할인 시간':'할인 시간 있음')+'</span>');
   if(x.np)tg.push('<span class="tag np">노포 · '+esc(x.np)+'</span>');
   if(x.dl)tg.push('<span class="tag dl">배달 가능</span>');
   if(x.pub)tg.push('<span class="tag dl">'+esc(x.pub)+' 입점</span>');
-  if(cc===1)tg.push('<span class="tag rp">닫혀 있었다는 제보 1건 · 확인 중</span>');
-  if(cc>=2)tg.push('<span class="tag rp">오늘 닫혀 있었다는 제보 '+cc+'건</span>');
+  const ex=x.rp&&!x.real?' (예시)':'';
+  if(cc===1)tg.push('<span class="tag rp">닫혀 있었다는 제보 1건 · 확인 중'+ex+'</span>');
+  if(cc>=2)tg.push('<span class="tag rp">오늘 닫혀 있었다는 제보 '+cc+'건'+ex+'</span>');
   if(x.mine)tg.push('<span class="tag">내가 등록</span>');
   return '<button class="card'+(cc>=2?' warn':'')+(stale?' stale':'')+'" data-id="'+esc(x.id)+'">'+
    '<div class="row"><div><div class="nm">'+esc(x.n)+'</div><div class="cat">'+esc(x.c)+'</div></div></div>'+
    '<div class="st '+s.k+'">'+s.tx+(s.sb?'<small>'+s.sb+'</small>':'')+'</div>'+
-   '<div class="conf">'+agoTx(a)+'</div>'+(tg.length?'<div class="tags">'+tg.join('')+'</div>':'')+'</button>';
+   '<div class="conf">'+agoTx(a,x)+'</div>'+(tg.length?'<div class="tags">'+tg.join('')+'</div>':'')+'</button>';
 }
 
 function render(){
@@ -333,7 +323,7 @@ function render(){
   const lbl=[...st.ch].map(k=>CH.find(c=>c[0]===k)[1]).join(' + ')||'전체';
   $('#sumt').textContent=d+' · '+rs.length+'곳';$('#sums').textContent=lbl;
   let h=rs.slice(0,MORE).map(card).join('')+(rs.length>MORE?'<button class="ghost" id="more">더 보기 ('+(rs.length-MORE)+'곳 남음)</button>':'');
-  if(!all.length)h=REAL?'<div class="empty"><b>아직 이 동네 정보가 적어요</b>첫 제보나 사장님 등록을 해 주시면 이웃에게 큰 도움이 돼요.</div>':'<div class="empty"><b>아직 이 동네 정보가 적어요</b>첫 제보를 해 주시면 이웃에게 큰 도움이 돼요.<br>시제품은 역곡역·부천역·송내역에 예시 가게가 있어요.<button class="ghost" id="goyg">역곡역 보기</button></div>';
+  if(!all.length)h=REAL?'<div class="empty"><b>아직 이 동네 정보가 적어요</b>자료가 준비되는 중이거나 아직 등록된 가게가 없어요.</div>':'<div class="empty"><b>아직 이 동네 정보가 적어요</b>시제품은 역곡역·부천역·송내역에 예시 가게가 있어요.<button class="ghost" id="goyg">역곡역 보기</button></div>';
   else if(!rs.length)h='<div class="empty"><b>조건에 맞는 가게가 없어요</b>위 버튼을 하나 꺼 보세요.</div>';
   if(st.ch.has('dc')&&adult()&&rs.length)h+='<p class="drink">지나친 음주는 건강을 해칩니다. 할인 정보는 가게·손님이 알려준 내용이며 광고가 아닙니다.</p>';
   if(st.ch.has('np')&&rs.length)h+='<p class="drink">노포는 영업시간이 확인되지 않은 곳이 많아요. 가기 전에 전화해 보세요. 백년가게 지정은 맛을 보증하지 않아요.</p>';
@@ -348,13 +338,13 @@ function closeSheet(){$('#shade').classList.remove('on');$('#sheet').classList.r
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>e.classList.remove('on'),2600)}
 
 function regionSheet(lv,p,g){
-  const rec=LS.get('recent',[]),fav=LS.get('fav',[]);
+  const ok=r=>dongsOf(r[0],r[1]).includes(r[2]),rec=LS.get('recent',[]).filter(ok),fav=LS.get('fav',[]).filter(ok);
   const q=(arr,t)=>arr.length?'<div class="sub">'+t+'</div><div class="qr">'+arr.map(r=>'<button data-r="'+esc(r.join('|'))+'">'+esc(r[2])+' <span style="font-weight:400;color:var(--mute)">'+esc(r[1])+'</span></button>').join('')+'</div>':'';
   let body='';
   if(lv===0)body=q(fav,'즐겨찾기')+q(rec,'최근 본 지역')+'<div class="sub">시·도</div><div class="pick">'+Object.keys(R).map(k=>'<button data-p="'+k+'">'+k+'</button>').join('')+'</div>';
   if(lv===1)body='<div class="crumb"><button data-lv="0">처음으로</button><span>'+p+'</span></div><div class="pick">'+Object.keys(R[p]).map(k=>'<button data-g="'+esc(k)+'" data-p="'+esc(p)+'">'+esc(k)+'</button>').join('')+'</div>';
   if(lv===2)body='<div class="crumb"><button data-lv="0">처음으로</button><button data-p="'+p+'">'+p+'</button><span>'+g+'</span></div><div class="pick">'+dongsOf(p,g).map(k=>'<button data-d="'+esc(k)+'" data-g="'+esc(g)+'" data-p="'+esc(p)+'">'+esc(k)+'</button>').join('')+'</div>';
-  openSheet('<div class="shead"><h2>동네 고르기</h2><button class="x" aria-label="닫기">×</button></div>'+body+'<p class="hint">휴대폰 위치는 쓰지 않아요. 눌러서 고르기만 하면 돼요.</p>');
+  openSheet('<div class="shead"><h2>동네 고르기</h2><button class="x" aria-label="닫기">×</button></div>'+body+'<p class="hint">'+(REAL?'자료가 들어온 지역만 보여요. 나머지 지역은 자료를 받는 대로 추가돼요.':'시범 기간엔 예시 가게가 있는 부천 3곳만 고를 수 있어요. 다른 지역은 준비 중이에요.')+' 휴대폰 위치는 쓰지 않아요.</p>');
   $('#sheet').dataset.k='reg';
 }
 async function setReg(r){st.reg=r;MORE=60;if($('#q'))$('#q').value='';LS.set('reg',r);let rec=LS.get('recent',[]).filter(x=>x.join()!==r.join());rec.unshift(r);LS.set('recent',rec.slice(0,5));closeSheet();go('find');await loadGu();render()}
@@ -364,16 +354,17 @@ function detail(id){
   const s=status(x),a=confAgo(x),cc=closedCount(x),q=encodeURIComponent(x.n+' '+x.r);
   const days=['일','월','화','수','목','금','토'];
   let h='<div class="shead"><div><h2>'+esc(x.n)+'</h2><div class="cat">'+esc(x.c)+' · '+esc(x.r)+'</div></div><button class="x" aria-label="닫기">×</button></div>';
-  h+='<div class="st '+s.k+'">'+s.tx+(s.sb?'<small>'+s.sb+'</small>':'')+'</div><div class="conf">'+agoTx(a)+'</div>';
-  if(cc===1)h+='<div class="alert">오늘 "문이 닫혀 있었다"는 제보가 1건 있어요. 아직 확인 중이에요.</div>';
-  if(cc>=2)h+='<div class="alert"><b>헛걸음 주의</b> · 오늘 '+cc+'명이 "닫혀 있었다"고 알려줬어요. 가기 전에 전화해 보세요.</div>';
+  h+='<div class="st '+s.k+'">'+s.tx+(s.sb?'<small>'+s.sb+'</small>':'')+'</div><div class="conf">'+agoTx(a,x)+'</div>';
+  const ex=x.rp&&!x.real?' (예시 화면)':'';
+  if(cc===1)h+='<div class="alert">오늘 "문이 닫혀 있었다"는 제보가 1건 있어요. 아직 확인 중이에요.'+ex+'</div>';
+  if(cc>=2)h+='<div class="alert"><b>헛걸음 주의</b> · 오늘 '+cc+'명이 "닫혀 있었다"고 알려줬어요. 가기 전에 전화해 보세요.'+ex+'</div>';
   h+='<div class="sub">영업시간</div><table class="hrs"><tr><td>영업</td><td>'+(x.h?(x.h==='00:00-24:00'?'24시간':x.h.replace('-',' ~ ')):'정보 없음')+'</td></tr>'+
      '<tr><td>쉬는 시간</td><td>'+(x.h?(x.b?x.b.replace('-',' ~ '):'없음'):'정보 없음')+'</td></tr>'+
      '<tr><td>쉬는 날</td><td>'+(x.h?(x.off.length?x.off.map(i=>days[i]+'요일').join(', '):'없음'):'정보 없음')+'</td></tr></table>';
   if(x.dc){h+=adult()?'<div class="box"><b>할인 시간 있음</b>'+(dcNow(x)?' · 지금이 할인 시간이에요':'')+'<br><span class="drink">시범 기간에는 가격을 표시하지 않아요. 지나친 음주는 건강을 해칩니다.</span></div>':'<div class="box">주류 할인 정보는 만 19세 이상만 볼 수 있어요. <button class="ghost" id="adultbtn">나이 확인하고 보기</button></div>'}
   if(x.np)h+='<div class="box"><b>노포 · '+esc(x.np)+'</b><br>'+(x.real?'정부가 지정한 백년가게 목록에 있는 가게예요.':'오래되고 맛있다는 평이 쌓인 가게예요(예시).')+' 백년가게 지정은 맛을 보증하지 않아요. 영업시간이 바뀌었을 수 있으니 전화해 보세요.</div>';
   if(x.addr)h+='<p class="hint" style="margin:10px 0 0">'+esc(x.addr)+'</p>';
-  h+='<div class="acts">'+(x.tel&&/\d/.test(x.tel)?'<a class="call" href="tel:'+esc(x.tel.replace(/-/g,''))+'">전화하기 '+esc(x.tel)+'</a>':'<a class="call" href="https://m.search.naver.com/search.naver?query='+encodeURIComponent(x.n+' '+(x.addr||x.r))+'" target="_blank" rel="noopener">전화번호·영업시간 찾기(네이버)</a>')+
+  h+='<div class="acts">'+(!x.real&&!x.mine?'<span class="call" style="display:flex;align-items:center;justify-content:center;border-radius:14px;min-height:54px;background:var(--soft);color:var(--mute);font-weight:700">예시 가게라 전화 연결이 없어요</span>':x.tel&&/\d/.test(x.tel)?'<a class="call" href="tel:'+esc(x.tel.replace(/-/g,''))+'">전화하기 '+esc(x.tel)+'</a>':'<a class="call" href="https://m.search.naver.com/search.naver?query='+encodeURIComponent(x.n+' '+(x.addr||x.r))+'" target="_blank" rel="noopener">전화번호·영업시간 찾기(네이버)</a>')+
      '<a href="https://map.naver.com/p/search/'+q+'" target="_blank" rel="noopener">네이버에서 보기</a>'+
      '<a href="https://map.kakao.com/?q='+q+'" target="_blank" rel="noopener">카카오맵에서 보기</a>'+
      '<a href="https://search.naver.com/search.naver?ssc=tab.blog.all&query='+encodeURIComponent(x.n+' 후기')+'" target="_blank" rel="noopener">블로그 후기 보기</a>'+
@@ -403,7 +394,7 @@ function ans(h){const e=$('#ans');e.innerHTML=h;e.classList.add('on');e.scrollIn
 $('#faq').innerHTML=FQ.map((f,i)=>'<button data-q="'+i+'">'+f[0]+'</button>').join('');
 
 const RT=[['open','영업 중이었어요'],['closed','닫혀 있었어요'],['dc','할인 정보'],['time','시간 바뀜']];
-function renderRT(){$('#rtype').innerHTML=RT.map(([k,l])=>'<button class="opt" data-t="'+k+'" aria-pressed="'+(st.rtype===k)+'">'+l+'</button>').join('');$('#rneed').textContent=st.rtype==='closed'?'(닫힌 문 사진 꼭 필요)':'(있으면 좋아요)'}
+function renderRT(){$('#rtype').innerHTML=RT.map(([k,l])=>'<button class="opt" data-t="'+k+'" aria-pressed="'+(st.rtype===k)+'">'+l+'</button>').join('')}
 
 function go(v){st.view=v;document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   document.querySelectorAll('nav button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.v===v)||b.dataset.v===v&&b.setAttribute('aria-current','page'));
@@ -440,18 +431,17 @@ document.addEventListener('click',e=>{
   if(t.id==='rsend'){
     const id=$('#rshop').value;if(!id)return toast('가게를 먼저 골라 주세요');
     if(!st.rtype)return toast('무엇을 알려주실지 골라 주세요');
-    if(st.rtype==='closed'&&!$('#rphoto').files.length)return toast('닫힌 문 사진을 한 장 올려 주세요');
     const dk=new Date().toDateString(),lim=LS.get('lim',{d:dk,n:0});if(lim.d!==dk){lim.d=dk;lim.n=0}
     if(lim.n>=5)return toast('오늘은 제보를 5번 보냈어요. 내일 다시 해 주세요');
     lim.n++;LS.set('lim',lim);
     const r=reps();r[id]=r[id]||{};const k=st.rtype==='closed'?'closed':st.rtype==='open'?'open':'other';(r[id][k]=r[id][k]||[]).push(Date.now());LS.set('reps',r);
-    $('#rphoto').value='';st.rtype=null;renderRT();render();
-    return toast(k==='closed'?'고마워요! 다른 분도 알려주면 경고가 떠요':k==='open'?'고마워요! "방금 영업 확인"으로 바뀌었어요':'고마워요! 확인 후 반영할게요')}
+    st.rtype=null;renderRT();render();
+    return toast('이 휴대폰에만 저장됐어요 (아직 다른 사람에게 전송되지 않아요)')}
   if(t.id==='osave'){
     const n=$('#oname').value.trim(),o=$('#oopen').value,c=$('#oclose').value;
     if(!n)return toast('가게 이름을 적어 주세요');if(!o||!c)return toast('여는 시간·닫는 시간을 적어 주세요');
     const bs=$('#obs').value,be=$('#obe').value,off=$('#ooff').value;
-    const x={id:'m'+Date.now(),mine:true,g:st.reg[1],r:st.reg[2]==='전체'?'':st.reg[2],n,c:$('#ocat').value.trim()||'음식점',tel:$('#otel').value.trim()||'번호 없음',h:o+'-'+(c==='00:00'?'24:00':c),b:bs&&be?bs+'-'+be:null,off:off===''?[]:[+off],t:$('#ohb').checked?['밥반주']:[],dl:$('#odl').checked||/^https:\/\//.test($('#olink').value.trim()),link:/^https:\/\//.test($('#olink').value.trim())?$('#olink').value.trim():null,ago:0,by:'사장님'};
+    const x={id:'m'+Date.now(),mine:true,g:st.reg[1],r:st.reg[2]==='전체'?'':st.reg[2],n,c:$('#ocat').value.trim()||'음식점',tel:$('#otel').value.trim()||'번호 없음',h:o+'-'+(c==='00:00'?'24:00':c),b:bs&&be?bs+'-'+be:null,off:off===''?[]:[+off],t:$('#ohb').checked?['밥반주']:[],dl:$('#odl').checked||/^https:\/\//.test($('#olink').value.trim()),link:/^https:\/\//.test($('#olink').value.trim())?$('#olink').value.trim():null,ago:null};
     if($('#odc').checked)x.dc=o+'-'+(c==='00:00'?'24:00':c);
     const ms=LS.get('mine',[]);ms.push(x);LS.set('mine',ms);
     ['oname','ocat','otel','obs','obe','olink'].forEach(i=>$('#'+i).value='');
@@ -461,6 +451,7 @@ document.addEventListener('click',e=>{
 });
 $('#shade').addEventListener('click',closeSheet);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+if(location.hash==='#test')$('#tsel').hidden=false;
 $('#tsel').addEventListener('change',e=>{st.tm=e.target.value===''?null:+e.target.value;render()});
 setInterval(()=>{if(st.tm==null)render()},60000);
 $('#q').addEventListener('input',()=>{MORE=60;render()});
@@ -468,7 +459,7 @@ $('#q').addEventListener('input',()=>{MORE=60;render()});
   try{const r=await fetch('data/regions.json');if(!r.ok)throw 0;const j=await r.json();if(!Object.keys(j).length)throw 0;R=j;REAL=true;st.ch=new Set();
     const [p,g,d]=st.reg;if(!(R[p]&&R[p][g])){const p0=R['경기']?'경기':Object.keys(R)[0],g0=Object.keys(R[p0]).find(k=>k.includes('부천'))||Object.keys(R[p0])[0];st.reg=[p0,g0,'전체']}
     else if(!dongsOf(p,g).includes(d))st.reg=[p,g,'전체'];
-    await loadGu()}catch(e){REAL=false}
+    await loadGu()}catch(e){REAL=false;if(!dongsOf(st.reg[0],st.reg[1]).includes(st.reg[2]))st.reg=['경기','부천시','역곡역']}
   render();
 })();
 }
