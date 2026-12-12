@@ -38,7 +38,7 @@ h1{font:400 30px/1.05 "Black Han Sans","Noto Sans KR",sans-serif;margin:0;letter
 .timebar{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px}
 .timebar select{background:rgba(0,0,0,.22);color:#fff;border:0;border-radius:10px;padding:6px 8px;font-size:16px;min-height:36px}
 .timebar select option{color:#000}
-.chips{display:flex;flex-direction:column;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg)}.chips .row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.chips .row .chip{margin:0;padding:10px 4px;font-size:15px;white-space:normal;word-break:keep-all;line-height:1.2;border-radius:14px;text-align:center;min-width:0}.chips .row.top{grid-template-columns:repeat(3,1fr)}.chips .row.top .chip{font-size:17px;padding:12px 4px}.adslot{display:flex;flex-direction:column;gap:4px;border:2px dashed #e0b4ae;background:#fff8f6;border-radius:16px;padding:14px 16px;margin:0 0 12px;font-size:15px;color:#555}.adslot b{font-size:17px;color:#222}.adlbl{align-self:flex-start;font-size:12px;font-weight:700;color:#b8271f;border:1px solid #b8271f;border-radius:6px;padding:1px 6px}.chips .lbl{font-size:13px;color:#888;margin:2px 0 -2px}
+.chips{display:flex;flex-direction:column;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg)}.chips .row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.chips .row .chip{margin:0;padding:10px 4px;font-size:15px;white-space:normal;word-break:keep-all;line-height:1.2;border-radius:14px;text-align:center;min-width:0}.chips .row.top,.chips .row.three{grid-template-columns:repeat(3,1fr)}.chips .row.top .chip{font-size:17px;padding:12px 4px}.adslot{display:flex;flex-direction:column;gap:4px;border:2px dashed #e0b4ae;background:#fff8f6;border-radius:16px;padding:14px 16px;margin:0 0 12px;font-size:15px;color:#555}.adslot b{font-size:17px;color:#222}.adlbl{align-self:flex-start;font-size:12px;font-weight:700;color:#b8271f;border:1px solid #b8271f;border-radius:6px;padding:1px 6px}.chips .lbl{font-size:13px;color:#888;margin:2px 0 -2px}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:700;font-size:16px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -253,7 +253,7 @@ const S=[
 const LOAD=Date.now();
 
 const CH=[['open','지금 문 연 곳'],['밥반주','밥+반주'],['혼밥','혼밥'],['단체','단체'],['상견례','상견례'],['데이트','데이트'],['비즈니스','비즈니스 식사'],['nobrk','쉬는 시간 없음'],['dc','할인 시간'],['np','노포'],['dl','배달']];
-const st={reg:LS.get('reg',['경기','부천시','역곡역']),ch:new Set(['open']),view:'find',tm:null,rtype:null};
+const st={reg:LS.get('reg',['경기','부천시','역곡역']),ch:new Set(),view:'find',tm:null,rtype:null};
 
 const m=s=>{const[a,b]=s.split(':').map(Number);return a*60+b};
 const hm=n=>{n=((n%1440)+1440)%1440;const h=Math.floor(n/60),mi=n%60;return (h<12?'오전 ':'오후 ')+((h%12)||12)+(mi?':'+String(mi).padStart(2,'0'):'시')};
@@ -350,7 +350,7 @@ function render(){
   $('#regsub').textContent=p+' '+g;$('#regname').textContent=d;
   const fav=LS.get('fav',[]);$('#fav').setAttribute('aria-pressed',fav.some(f=>f.join()===st.reg.join())?'true':'false');
   const t=nowM();$('#clock').textContent=(st.tm!=null?'시험 시각 ':'지금 ')+hm(t)+' 기준';
-  {const L=Object.fromEntries(CH),b=k=>'<button class="chip" data-c="'+k+'" aria-pressed="'+st.ch.has(k)+'">'+L[k]+'</button>';$('#chips').innerHTML='<div class="row top">'+['open','혼밥','밥반주'].map(b).join('')+'</div><div class="lbl">무엇을 먹을까</div><div class="row">'+KIND.map(([k])=>'<button class="chip" data-kind="'+k+'" aria-pressed="'+(st.kind===k)+'">'+k+'</button>').join('')+'</div><div class="lbl">이럴 때</div><div class="row">'+['단체','상견례','데이트','비즈니스'].map(b).join('')+'</div><div class="lbl">더 고르기</div><div class="row">'+['nobrk','dc','np','dl'].map(b).join('')+'</div>'}
+  {const L=Object.fromEntries(CH),b=k=>'<button class="chip" data-c="'+k+'" aria-pressed="'+st.ch.has(k)+'">'+L[k]+'</button>';$('#chips').innerHTML='<div class="row top">'+['혼밥','단체','상견례','데이트','비즈니스'].map(b).join('')+'</div><div class="lbl">무엇을 먹을까</div><div class="row">'+KIND.map(([k])=>'<button class="chip" data-kind="'+k+'" aria-pressed="'+(st.kind===k)+'">'+k+'</button>').join('')+'</div><div class="lbl">더 고르기</div><div class="row three">'+['밥반주','nobrk','dc','np','dl'].map(b).join('')+'</div>'}
   const all=regionShops(),qq=($('#q')&&$('#q').value||'').trim(),rs=all.filter(pass).filter(x=>!qq||(x.n+' '+x.c).includes(qq)).sort((a,b)=>order[status(a).k]-order[status(b).k]);
   const lbl=[...(st.kind?[st.kind]:[]),...[...st.ch].map(k=>CH.find(c=>c[0]===k)[1])].join(' + ')||'전체';
   $('#sumt').textContent=d+' · '+rs.length+'곳';$('#sums').textContent=lbl;
@@ -416,8 +416,8 @@ function adultSheet(after){
 
 /* 자주 묻는 질문 8개 */
 const FQ=[
-['지금 문 연 곳 어디예요?',()=>{st.ch=new Set(['open']);go('find')}],
-['밥이랑 반주 한잔 할 곳은요?',()=>{st.ch=new Set(['open','밥반주']);go('find')}],
+['지금 문 연 곳 어디예요?',()=>{st.ch=new Set();go('find');toast('문 연 가게가 목록 위쪽에 먼저 나와요')}],
+['밥이랑 반주 한잔 할 곳은요?',()=>{st.ch=new Set(['밥반주']);go('find')}],
 ['지금 술값 할인하는 곳은요?',()=>{const f=()=>{st.ch=new Set(['dc']);go('find')};adult()?f():adultSheet(f)}],
 ['오래된 맛집(노포)은요?',()=>{st.ch=new Set(['np']);go('find');toast('노포는 가기 전에 전화해 보세요')}],
 ['배달되는 곳은요?',()=>{st.ch=new Set(['dl']);go('find')}],
