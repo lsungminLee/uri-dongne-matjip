@@ -1,1 +1,19 @@
-# uri-dongne-matjip
+# 우리동네 맛집 (시제품)
+
+헛걸음 없는 우리 동네 가게 찾기. 휴대폰 위치(GPS)는 쓰지 않고, 시·도 → 시·군·구 → 동을 골라 찾습니다.
+
+## 구성
+- `index.html` : 앱 화면 (한 파일)
+- `scripts/fetch_stores.py` : 소상공인시장진흥공단 상가(상권)정보 API로 전국 음식점을 받아 `data/` 에 시군구별로 저장
+- `.github/workflows/update-data.yml` : 매일 새벽 자동 실행 (하루 호출 한도 안에서 오래된 시도부터 갱신, 30일마다 다시 받음)
+- `data/raw/` : 백년가게 CSV를 넣으면 노포 표시가 붙음
+
+## 처음 설정
+1. Settings → Secrets and variables → Actions → New repository secret
+   - Name: `DATA_GO_KR_KEY`, Secret: 공공데이터포털 일반 인증키
+2. Actions 탭 → "음식점 자료 갱신" → Run workflow
+3. Settings → Pages → Branch: `main` / `(root)` → Save
+
+`data/regions.json` 이 생기기 전에는 예시 가게로 보입니다.
+
+출처: 소상공인시장진흥공단 상가(상권)정보 (공공데이터포털)
