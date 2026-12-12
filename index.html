@@ -56,7 +56,7 @@ h1{font:400 30px/1.05 "Black Han Sans","Noto Sans KR",sans-serif;margin:0;letter
 .note{margin:4px 16px 10px;font-size:13px;color:var(--mute)}
 .list{display:grid;gap:12px;padding:0 16px 16px}
 .card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;text-align:left;width:100%;display:block}
-#list{gap:6px!important;padding:0 0 16px!important;min-width:0}.resgrid{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px;padding:0 10px 0 12px;align-items:start}#sidead{position:sticky;top:76px;display:grid;gap:8px}.sq{width:92px;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px;border:2px solid #e0b4ae;background:#fff8f6;border-radius:14px;font:inherit;font-size:12px;text-align:center;line-height:1.2}.sq b{font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}.sq .adlbl{font-size:10px;padding:0 4px;align-self:center}.chip.nodata{opacity:.45}.sq.hit{border-color:#b8271f;background:#fff1ee}.sv{position:absolute;top:6px;right:8px;font-size:22px;line-height:1;color:#c9a227;padding:4px;cursor:pointer}.sv.big{position:static;display:inline-block;font-size:17px;font-weight:800;border:2px solid #c9a227;border-radius:999px;padding:6px 14px;background:#fffbea}.sv.on{color:#c98a00}.card{position:relative}#list .card .row{padding-right:26px}.sq.empty{border-style:dashed;color:#888}#list .card{padding:9px 14px;border-radius:12px;border-width:1px}#list .card .row>div{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}#list .nm{font-size:17px;font-weight:800}#list .cat{font-size:13px}#list .st{margin-top:1px;font-size:15px;font-weight:800}#list .st small{display:inline;font-size:13px;font-weight:500;margin-left:6px}#list .st.unknown{font-size:14px}#list .conf{display:none}#list .st.unknown small{display:none}#list .addr{font-size:12px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#list .tags{margin-top:4px;gap:4px}#list .tag{font-size:12px;padding:1px 6px}.card.warn{border:2.5px dashed var(--yel)}
+#list{gap:6px!important;padding:0 0 16px!important;min-width:0}.resgrid{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px;padding:0 10px 0 12px;align-items:start}#sidead{position:sticky;top:76px;display:grid;gap:8px}.sq{width:92px;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px;border:2px solid #e0b4ae;background:#fff8f6;border-radius:14px;font:inherit;font-size:12px;text-align:center;line-height:1.2}.sq b{font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}.sq .adlbl{font-size:10px;padding:0 4px;align-self:center}.chip.nodata{opacity:.45}.sq.hit{border-color:#b8271f;background:#fff1ee}.sv{position:absolute;top:6px;right:8px;font-size:22px;line-height:1;color:#c9a227;padding:4px;cursor:pointer}.sv.big{position:static;display:inline-block;font-size:17px;font-weight:800;border:2px solid #c9a227;border-radius:999px;padding:6px 14px;background:#fffbea}.sv.on{color:#c98a00}.sv.big{color:#7a5200!important;flex:none;width:auto;min-height:0}.likeb{width:auto!important;flex:none;min-height:0!important;padding:7px 14px!important;font-size:16px!important;border-radius:999px!important}.likeb.on{background:#fff4d6;border-color:#c9a227}.card{position:relative}#list .card .row{padding-right:26px}.sq.empty{border-style:dashed;color:#888}#list .card{padding:9px 14px;border-radius:12px;border-width:1px}#list .card .row>div{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}#list .nm{font-size:17px;font-weight:800}#list .cat{font-size:13px}#list .st{margin-top:1px;font-size:15px;font-weight:800}#list .st small{display:inline;font-size:13px;font-weight:500;margin-left:6px}#list .st.unknown{font-size:14px}#list .conf{display:none}#list .st.unknown small{display:none}#list .addr{font-size:12px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#list .tags{margin-top:4px;gap:4px}#list .tag{font-size:12px;padding:1px 6px}.card.warn{border:2.5px dashed var(--yel)}
 .card.stale .conf{opacity:.55}
 .row{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
 .nm{font-size:19px;font-weight:900;line-height:1.3}
@@ -247,25 +247,25 @@ let R={'경기':{'부천시':['역곡역','부천역','송내역']}};
 const S0=[
 {id:1,r:'역곡역',n:'역곡 바다회센터',c:'회·해산물',tel:'032-555-0101',h:'10:00-23:00',b:null,off:[],t:['밥반주','단체'],dc:'10:00-17:00',ago:95,by:'손님'},
 {id:2,r:'역곡역',n:'할매 순대국',c:'국밥',tel:'032-555-0102',h:'07:00-21:00',b:null,off:[0],t:['밥반주','혼밥'],ago:40,by:'손님'},
-{id:3,r:'역곡역',n:'골목 김치찌개',c:'한식 백반',tel:'032-555-0103',h:'11:00-21:00',b:'14:30-17:00',off:[],t:['혼밥','밥반주'],ago:300,by:'사장님'},
+{id:3,lk:12,r:'역곡역',n:'골목 김치찌개',c:'한식 백반',tel:'032-555-0103',h:'11:00-21:00',b:'14:30-17:00',off:[],t:['혼밥','밥반주'],ago:300,by:'사장님'},
 {id:4,r:'역곡역',n:'역곡 돼지갈비',c:'고기구이',tel:'032-555-0104',h:'16:00-24:00',b:null,off:[1],t:['밥반주','단체'],dc:'16:00-18:00',ago:1500,by:'손님'},
 {id:5,r:'역곡역',n:'소문난 칼국수',c:'칼국수',tel:'032-555-0105',h:'11:00-20:00',b:'15:00-16:30',off:[],t:['혼밥'],ago:60*24*3,by:'손님',dl:true,pub:'땡겨요'},
-{id:6,r:'역곡역',n:'한우 국밥집',c:'국밥',tel:'032-555-0106',h:'00:00-24:00',b:null,off:[],t:['혼밥','밥반주'],ago:20,by:'손님'},
+{id:6,lk:8,r:'역곡역',n:'한우 국밥집',c:'국밥',tel:'032-555-0106',h:'00:00-24:00',b:null,off:[],t:['혼밥','밥반주'],ago:20,by:'손님'},
 {id:7,r:'역곡역',n:'청년 포차',c:'포차·안주',tel:'032-555-0107',h:'17:00-03:00',b:null,off:[],t:['단체'],dc:'17:00-19:00',ago:60*30,by:'손님'},
 {id:8,r:'역곡역',n:'남도 백반',c:'한식 백반',tel:'032-555-0108',h:'11:00-15:00',b:null,off:[6,0],t:['혼밥'],ago:180,by:'사장님'},
 {id:9,r:'역곡역',n:'역곡 닭한마리',c:'닭요리',tel:'032-555-0109',h:'11:30-22:00',b:'15:00-17:00',off:[],t:['밥반주','단체'],ago:60*10,by:'손님',rp:1},
 {id:10,r:'역곡역',n:'옛날 짜장',c:'중식',tel:'032-555-0110',h:'11:00-21:00',b:null,off:[2],t:['혼밥'],ago:60*2,by:'손님',dl:true},
 {id:11,r:'역곡역',n:'동네 분식',c:'분식',tel:'032-555-0111',h:'09:00-20:00',b:null,off:[0],t:['혼밥'],ago:60*26,by:'손님',dl:true},
 {id:12,r:'역곡역',n:'역곡 막창',c:'고기구이',tel:'032-555-0112',h:null,off:[],t:['밥반주'],ago:null},
-{id:13,r:'역곡역',n:'옛골 추어탕',c:'추어탕',tel:'032-555-0113',h:null,off:[],t:['혼밥','밥반주'],np:'1979년부터',ago:null},
+{id:13,lk:15,r:'역곡역',n:'옛골 추어탕',c:'추어탕',tel:'032-555-0113',h:null,off:[],t:['혼밥','밥반주'],np:'1979년부터',ago:null},
 {id:14,r:'역곡역',n:'삼대 설렁탕',c:'설렁탕',tel:'032-555-0114',h:'07:00-21:00',b:null,off:[],t:['혼밥'],np:'1985년부터',ago:60*24*12,by:'손님'},
 {id:21,r:'부천역',n:'부천 뷔페하우스',c:'뷔페',tel:'032-555-0201',h:'11:30-21:00',b:'15:00-17:00',off:[],t:['단체'],ago:60*24*20,by:'사장님',rp:2},
 {id:22,r:'부천역',n:'역전 곱창',c:'곱창',tel:'032-555-0202',h:'15:00-02:00',b:null,off:[],t:['밥반주','단체'],dc:'15:00-18:00',ago:70,by:'손님'},
 {id:23,r:'부천역',n:'부천 우동집',c:'일식',tel:'032-555-0203',h:'11:00-21:30',b:null,off:[],t:['혼밥'],ago:150,by:'손님',dl:true},
-{id:24,r:'부천역',n:'시장 순댓국',c:'국밥',tel:'032-555-0204',h:'06:00-22:00',b:null,off:[],t:['혼밥','밥반주'],ago:30,by:'손님'},
+{id:24,lk:5,r:'부천역',n:'시장 순댓국',c:'국밥',tel:'032-555-0204',h:'06:00-22:00',b:null,off:[],t:['혼밥','밥반주'],ago:30,by:'손님'},
 {id:25,r:'부천역',n:'북부 해물찜',c:'찜·탕',tel:'032-555-0205',h:'11:00-22:00',b:'15:00-16:30',off:[1],t:['단체','밥반주'],ago:60*5,by:'사장님',dl:true,pub:'지역 공공배달앱'},
 {id:26,r:'부천역',n:'원조 부대찌개',c:'부대찌개',tel:'032-555-0206',h:null,off:[],t:['밥반주','단체'],np:'1982년부터',ago:null},
-{id:31,r:'송내역',n:'송내 생선구이',c:'생선구이',tel:'032-555-0301',h:'10:30-21:00',b:null,off:[0],t:['혼밥','밥반주'],ago:60*3,by:'손님'},
+{id:31,lk:3,r:'송내역',n:'송내 생선구이',c:'생선구이',tel:'032-555-0301',h:'10:30-21:00',b:null,off:[0],t:['혼밥','밥반주'],ago:60*3,by:'손님'},
 {id:32,r:'송내역',n:'송내 호프',c:'호프·치킨',tel:'032-555-0302',h:'16:00-01:00',b:null,off:[],t:['단체'],dc:'16:00-19:00',ago:60*8,by:'손님',dl:true},
 {id:33,r:'송내역',n:'송내 냉면',c:'냉면',tel:'032-555-0303',h:'11:00-21:00',b:null,off:[3],t:['혼밥'],ago:60*24*2,by:'손님'},
 {id:15,r:'역곡역',n:'역곡 한정식 담',c:'한정식',tel:'032-555-0115',h:'11:30-21:30',b:'15:00-17:00',off:[1],t:['상견례','단체','비즈니스'],room:true,ago:null},
@@ -391,6 +391,10 @@ const order={open:0,soon:0.5,break:1,before:2,unknown:3,closed:4,off:5};
 const shortAddr=x=>{const a=(x.addr||'').split(' ');return (x.r&&x.r!=='전체'?x.r:'')+(a.length>2?' · '+a.slice(2).join(' '):'')};
 const mapLinks=(x,lab)=>{const nm=encodeURIComponent((x.n||'').replace(/,/g,' '));if(x.lat&&x.lon)return '<a href="https://map.kakao.com/link/map/'+nm+','+x.lat+','+x.lon+'" target="_blank" rel="noopener">카카오맵 위치</a><a href="https://map.kakao.com/link/to/'+nm+','+x.lat+','+x.lon+'" target="_blank" rel="noopener">카카오맵 길찾기</a><a href="https://map.naver.com/p/search/'+encodeURIComponent(x.addr||x.n)+'" target="_blank" rel="noopener">네이버 지도(주소)</a>';
   const q=encodeURIComponent(x.addr&&!x.ex?x.addr:x.n+' '+(x.r||st.reg[2]));return '<a href="https://map.naver.com/p/search/'+q+'" target="_blank" rel="noopener">네이버 지도·길찾기</a><a href="https://map.kakao.com/?q='+q+'" target="_blank" rel="noopener">카카오맵·길찾기</a>'};
+function likeKey(x){return st.reg.join('|')+'|'+x.id}
+function liked(x){return !!LS.get('likes',{})[likeKey(x)]}
+function likeN(x){return (x.lk||0)+(liked(x)?1:0)}
+function likeBtn(x){const on=liked(x),n=likeN(x);return '<button class="ghost likeb'+(on?' on':'')+'" data-like="'+esc(x.id)+'" aria-pressed="'+on+'" style="margin-top:8px">👍 좋았어요'+(n?' '+n:'')+(on?' · 눌렀어요':'')+'</button>'}
 function isSaved(x){return LS.get('saved',[]).some(z=>String(z.id)===String(x.id)&&z.reg.join()===st.reg.join())}
 function svBtn(x,big){const on=isSaved(x);return '<span class="sv'+(big?' big':'')+(on?' on':'')+'" role="button" tabindex="0" data-sv="'+esc(x.id)+'" aria-pressed="'+on+'" aria-label="'+(on?'저장 취소':'가게 저장')+'">'+(on?'★':'☆')+(big?(on?' 저장됨':' 저장'):'')+'</span>'}
 function toggleSave(id){const x=allShops().find(z=>String(z.id)===String(id));if(!x)return;let a=LS.get('saved',[]);const k=z=>String(z.id)===String(x.id)&&z.reg.join()===st.reg.join();const on=a.some(k);a=on?a.filter(z=>!k(z)):[{id:x.id,n:x.n,c:x.c,reg:st.reg},...a].slice(0,30);LS.set('saved',a);document.querySelectorAll('[data-sv="'+CSS.escape(String(id))+'"]').forEach(e=>{const b=e.classList.contains('big');e.outerHTML=svBtn(x,b)});renderSaved();toast(on?'저장에서 뺐어요':'★ 저장했어요. 첫 화면 \'저장한 가게\'에서 다시 볼 수 있어요')}
@@ -408,6 +412,7 @@ function card(x){
   const ex=x.rp&&!x.real?' (예시)':'';
   if(cc===1)tg.push('<span class="tag rp">닫혀 있었다는 제보 1건 · 확인 중'+ex+'</span>');
   if(cc>=2)tg.push('<span class="tag rp">오늘 닫혀 있었다는 제보 '+cc+'건'+ex+'</span>');
+  if(likeN(x))tg.unshift('<span class="tag" style="background:#fff4d6;color:#7a5200">👍 좋았어요 '+likeN(x)+'</span>');
   if(x.mine)tg.push('<span class="tag">내가 등록</span>');
   return '<button class="card'+(cc>=2?' warn':'')+(stale?' stale':'')+'" data-id="'+esc(x.id)+'">'+svBtn(x)+
    '<div class="row"><div><div class="nm">'+esc(x.n)+'</div><div class="cat">'+esc(x.c)+'</div></div></div>'+'<div class="cat addr">'+(x.nb&&st.near?'<b style="color:var(--blue)">옆 동네 '+esc(x.r)+'</b> · ':'')+esc(shortAddr(x))+'</div>'+
@@ -427,7 +432,7 @@ function render(){
   const t=nowM();$('#clock').textContent=(st.tm!=null?'시험 시각 ':'지금 ')+hm(t)+' 기준';
   {const L=Object.fromEntries(CH),allR=regionShops(),has=k=>{const sv=st.ch,sk=st.kind;st.ch=new Set([k]);st.kind='';const r=allR.some(pass);st.ch=sv;st.kind=sk;return r};NOD=new Set(REAL?Object.keys(L).filter(k=>k!=='open'&&!has(k)):[]);
   const b=k=>'<button class="chip'+(NOD.has(k)&&!st.ch.has(k)?' nodata':'')+'" data-c="'+k+'" aria-pressed="'+st.ch.has(k)+'">'+L[k]+(NOD.has(k)&&!st.ch.has(k)?'<small style="display:block;font-size:10px;font-weight:500">준비 중</small>':'')+'</button>';$('#chips').innerHTML='<div class="row top">'+['술한잔','dl','단체','데이트','상견례','비즈니스'].map(b).join('')+'</div><div class="lbl">무엇을 먹을까</div><div class="row">'+KIND.map(([k])=>'<button class="chip" data-kind="'+k+'" aria-pressed="'+(st.kind===k)+'">'+k+'</button>').join('')+'</div><div class="lbl">더 고르기</div><div class="row">'+['혼밥','밥반주','nobrk','dc','np'].map(b).join('')+'</div>'}
-  const all=regionShops(),qq=($('#q')&&$('#q').value||'').trim(),rs0=all.filter(pass).filter(x=>!qq||(x.n+' '+x.c).includes(qq)),rs=rs0.filter(x=>!st.known||x.h).sort((a,b)=>(st.ch.has('dc')?(dcNow(b)?1:0)-(dcNow(a)?1:0):0)||order[status(a).k]-order[status(b).k]);
+  const all=regionShops(),qq=($('#q')&&$('#q').value||'').trim(),rs0=all.filter(pass).filter(x=>!qq||(x.n+' '+x.c).includes(qq)),rs=rs0.filter(x=>!st.known||x.h).sort((a,b)=>{const sa=status(a).k,sb=status(b).k,shut=k=>k==='closed'||k==='off'?1:0;return (shut(sa)-shut(sb))||(st.ch.has('dc')?(dcNow(b)?1:0)-(dcNow(a)?1:0):0)||(likeN(b)-likeN(a))||((b.np?1:0)-(a.np?1:0))||(order[sa]-order[sb])});
   const lbl=[...(st.kind?[st.kind]:[]),...[...st.ch].map(k=>CH.find(c=>c[0]===k)[1])].join(' + ')||'전체';
   {const op=rs0.filter(x=>['open','soon'].includes(status(x).k)).length,kn=rs0.filter(x=>x.h).length;
   $('#sumt').textContent=d+(LOADING?' · 불러오는 중':' · '+rs.length+'곳');$('#sumk').textContent=lbl;$('#sums').innerHTML=LOADING?'가게 목록을 <b>불러오는 중</b>…':'영업 중 확인 <b style="color:var(--blue)">'+op+'곳</b> · 시간 확인 '+kn+'곳 · <b>정보 없음 '+(rs0.length-kn)+'곳</b>'+(kn?'':'<br><span style="font-size:13px">이 동네는 영업시간 정보를 모으는 중이에요. 가기 전에 확인해 보세요.</span>');$('#known').style.display=kn?'':'none';
@@ -478,7 +483,7 @@ function detail(id){
   const x=allShops().find(s=>String(s.id)===String(id));if(!x)return;
   const s=status(x),a=confAgo(x),cc=closedCount(x),q=encodeURIComponent(x.n+' '+x.r);
   const days=['일','월','화','수','목','금','토'];
-  let h='<div class="shead"><div><h2>'+esc(x.n)+'</h2><div class="cat">'+esc(x.c)+' · '+esc(x.r)+'</div><div style="margin-top:8px">'+svBtn(x,true)+'</div></div><button class="x" aria-label="닫기">×</button></div>';
+  let h='<div class="shead"><div><h2>'+esc(x.n)+'</h2><div class="cat">'+esc(x.c)+' · '+esc(x.r)+'</div><div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">'+svBtn(x,true)+likeBtn(x).replace('margin-top:8px','margin:0')+'</div><div class="hint" style="margin-top:4px;font-size:12px">좋았어요가 많은 가게가 목록 위에 나와요. 시범 중엔 이 휴대폰에만 저장돼요.</div></div><button class="x" aria-label="닫기">×</button></div>';
   h+='<div class="st '+s.k+'">'+s.tx+(s.sb?'<small>'+s.sb+'</small>':'')+'</div><div class="conf">'+agoTx(a,x)+'</div>';
   const ex=x.rp&&!x.real?' (예시 화면)':'';
   if(cc===1)h+='<div class="alert">오늘 "문이 닫혀 있었다"는 제보가 1건 있어요. 아직 확인 중이에요.'+ex+'</div>';
@@ -533,6 +538,7 @@ function renderMine(){const ms=LS.get('mine',[]);$('#mine').innerHTML=ms.length?
 document.addEventListener('click',e=>{
   const sv=e.target.closest('[data-sv]');if(sv){e.preventDefault();e.stopPropagation();return toggleSave(sv.dataset.sv)}
   const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.like!=null){const x=allShops().find(z=>String(z.id)===String(t.dataset.like));if(!x)return;const L=LS.get('likes',{}),k=likeKey(x);if(L[k])delete L[k];else L[k]=1;LS.set('likes',L);t.outerHTML=likeBtn(x);render();return toast(L[k]?'👍 고마워요! 좋았던 가게가 목록 위로 올라가요':'좋았어요를 취소했어요')}
   if(t.dataset.svo!=null){const z=LS.get('saved',[])[+t.dataset.svo];if(!z)return;(async()=>{if(z.reg.join()!==st.reg.join())await setReg(z.reg);detail(z.id)})();return}
   if(t.id==='regbtn')return regionSheet(0);
   if(t.id==='fav'){let f=LS.get('fav',[]);const k=st.reg.join();f=f.some(x=>x.join()===k)?f.filter(x=>x.join()!==k):[st.reg,...f].slice(0,8);LS.set('fav',f);render();return toast(f.some(x=>x.join()===k)?'즐겨찾기에 넣었어요':'즐겨찾기에서 뺐어요')}
