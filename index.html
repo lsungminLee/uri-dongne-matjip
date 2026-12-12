@@ -121,7 +121,7 @@ footer button{border:0;background:none;color:var(--blue);text-decoration:underli
 <body>
 <div class="app">
 <header>
-  <div class="brand"><div><h1>우리동네 맛집</h1><div class="tagl">지금 문 연 동네 가게 찾기 · 시범</div></div><button class="pill" id="pv">시제품</button></div>
+  <div class="brand"><div><h1>우리동네 맛집</h1><div class="tagl">동네 가게 찾기 · 시범</div></div><button class="pill" id="pv">시제품</button></div>
   <div class="reg">
     <button class="regbtn" id="regbtn" aria-label="지역 고르기">
       <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="#d9342b"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>
@@ -146,7 +146,7 @@ footer button{border:0;background:none;color:var(--blue);text-decoration:underli
 <section class="view on" id="v-find">
   <form id="qf" style="padding:0 16px 8px;display:flex;gap:8px" onsubmit="return false"><input class="inp" id="q" type="search" enterkeyhint="search" placeholder="가게 이름·음식으로 찾기 (예: 국밥)" aria-label="가게 이름이나 음식으로 찾기" style="flex:1;min-width:0"><button type="submit" id="qbtn" style="flex:none;padding:0 18px;border:0;border-radius:12px;background:#b8271f;color:#fff;font-weight:700;font-size:16px">확인</button></form>
   <div class="chips" id="chips"></div>
-  <div style="padding:0 16px"><button class="big" id="gores" style="width:100%">가게 보기</button></div>
+  <div style="padding:0 16px"><button class="big" id="gores" style="width:100%">가게 보기</button><div id="gohint"></div></div>
   <div style="padding:16px 16px 0"><b style="font-size:20px;display:block;margin-bottom:8px">우리동네 맛집 소개 영상</b><video id="promo" src="video/promo.mp4" poster="video/poster.jpg" muted autoplay loop playsinline controls preload="metadata" style="width:100%;aspect-ratio:16/9;border-radius:16px;background:#000;display:block"></video><p class="hint" style="margin:6px 0 0">소리를 들으려면 영상의 스피커 버튼을 누르세요.</p></div>
   <div style="padding:16px 16px 0"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><b style="font-size:20px">우리동네 맛집 추천</b><span class="adlbl">광고</span></div><div id="homeads"></div></div>
 </section>
@@ -179,7 +179,7 @@ footer button{border:0;background:none;color:var(--blue);text-decoration:underli
 </div></section>
 
 <section class="view" id="v-own"><div class="pad">
-  <div class="adslot" style="margin:0 0 16px"><span class="adlbl">광고 자리 안내</span><b>목록 맨 위 '우리동네 맛집 추천' · 가게 화면 '사장님 추천 음식'</b><span>동네마다 한 곳만 맨 위에 보여요. 돈을 내고 올리는 자리라 '광고' 표시를 꼭 붙이고, '지금 문 연 곳' 순서는 광고비로 바뀌지 않아요. 술 할인은 광고로 받지 않아요. 광고 문의는 메일로 받아요.</span><button class="ghost" data-mail="1" style="margin-top:8px">광고 문의 메일 보내기</button><span id="admail" class="hint"></span></div>
+  <div class="adslot" style="margin:0 0 16px"><span class="adlbl">광고 자리 안내</span><b>목록 맨 위 '우리동네 맛집 추천' · 가게 화면 '사장님 추천 음식'</b><span>동네마다 첫 화면 '우리동네 맛집 추천'에 최대 4곳, 가게 목록 옆 정사각형 칸에 최대 3곳이 보여요. 돈을 내고 올리는 자리라 '광고' 표시를 꼭 붙이고, '지금 문 연 곳' 순서는 광고비로 바뀌지 않아요. 술 할인은 광고로 받지 않아요. 광고 문의는 메일로 받아요.</span><button class="ghost" data-mail="1" style="margin-top:8px">광고 문의 메일 보내기</button><span id="admail" class="hint"></span></div>
   <h2>사장님 가게 등록</h2>
   <p class="lead">무료예요. 영업시간·쉬는 시간·휴무·할인 시간을 올려 주세요. 시범 기간엔 본인 확인이 없어 이 휴대폰에만 저장되고 "확인되지 않음"으로 보여요.</p>
   <label class="f" for="oname">가게 이름</label><input class="inp" id="oname" placeholder="예) 역곡 바다횟집">
@@ -217,7 +217,7 @@ footer button{border:0;background:none;color:var(--blue);text-decoration:underli
 <nav>
   <button data-v="find" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>찾기</button>
   <button data-v="faq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>자주 묻는 질문</button>
-  <button data-v="rep"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="13.5" r="3.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 7l1.5-3h5L16 7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>제보하기</button>
+  <button data-v="rep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h3l7 4V6L6 10H3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>제보하기</button>
   <button data-v="own"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l2-6h14l2 6M4 10v10h16V10M3 10h18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>사장님</button>
 </nav>
 
@@ -400,6 +400,7 @@ function pickShop(id){const x=allShops().find(z=>String(z.id)===String(id));if(!
 function shopSearch(){const q=$('#rshopq').value.trim();$('#rshop').value='';if(!q){$('#rshoplist').innerHTML='';return}
   const r=regionShops().filter(x=>x.n.includes(q)).slice(0,8);
   $('#rshoplist').innerHTML=r.length?r.map(x=>'<button class="ghost" data-pick="'+esc(x.id)+'" style="margin:0;text-align:left">'+esc(x.n)+' <span class="hint">'+esc(x.c)+' · '+esc(shortAddr(x))+'</span></button>').join(''):'<p class="hint">이 동네에서 \''+esc(q)+'\' 가게를 못 찾았어요. 동네가 맞는지 확인해 주세요.</p>'}
+function faqGo(ks){const ok=ks.filter(k=>!NOD.has(k)),no=ks.filter(k=>NOD.has(k));st.kind='';st.ch=new Set(ok);if($('#q'))$('#q').value='';MORE=60;go('res');if(no.length)toast('이 동네는 아직 \''+no.map(k=>CH.find(c=>c[0]===k)[1]).join('·')+'\' 정보가 있는 가게가 없어서 전체를 보여 드려요')}
 function render(){
   const [p,g,d]=st.reg;
   $('#regsub').textContent=p+' '+g;$('#regname').textContent=d;
@@ -423,6 +424,7 @@ function render(){
   if(st.ch.has('np')&&rs.length)h+='<p class="drink">노포는 영업시간이 확인되지 않은 곳이 많아요. 가기 전에 전화해 보세요. 백년가게 지정은 맛을 보증하지 않아요.</p>';
   $('#list').innerHTML=h;
   {const ads=adsFor().slice(0,4);$('#homeads').innerHTML=ads.map((a,i)=>{const x=adShop(a);return '<button class="adslot adfill" data-ad="'+i+'" style="text-align:left;width:100%;font:inherit;cursor:pointer"><b style="font-size:19px">'+esc(x.n)+'</b><span>'+esc(x.title||x.menu||x.c||'')+'</span>'+((x.deals||[]).some(d=>d.dk!=='drink')?'<span class="tag dc" style="align-self:flex-start;margin-top:4px">할인 있음</span>':'')+'<span style="color:#b8271f;font-weight:700;margin-top:4px">눌러서 추천 음식·할인·위치 보기 ›</span></button>'}).join('')+(ads.length<4?'<div class="adslot"><b>이 자리에 우리 가게를 알려 보세요</b><span>'+esc(d)+' 손님에게 첫 화면에 보여요. (최대 4곳)</span><button class="ghost" data-mail="1" style="margin-top:8px">광고 자리 문의 (메일)</button></div>':'');
+   {const on=[...(st.kind?[st.kind]:[]),...[...st.ch].map(k=>CH.find(c=>c[0]===k)[1])];$('#gohint').innerHTML=!rs0.length&&on.length?'<p class="hint" style="margin:8px 0 0">고른 조건(<b>'+esc(on.join(' + '))+'</b>)'+(qq?'과 검색어 \''+esc(qq)+'\'':'')+'에 맞는 가게가 이 동네에 없어요. 조건을 하나 빼 보세요.</p><button class="ghost" id="clearall" style="margin-top:6px">조건 모두 끄기</button>':''}
    $('#gores').textContent=(qq?'"'+qq+'" ':'')+(lbl==='전체'?'':lbl+' ')+'가게 보기 ('+rs.length+'곳) ›';
    const a0=ads.length?adShop(ads[(Math.floor(Date.now()/60000))%ads.length]):null;
    if(a0){const k=ads.indexOf(ads.find(z=>adShop(z).n===a0.n));$('#adbar').dataset.ad=k;$('#adbar').innerHTML='<span class="adlbl">광고</span><b>'+esc(a0.n)+'</b><span style="color:#b8271f;font-weight:700">'+((a0.deals||[]).some(d=>d.dk!=="drink")?'할인 있음 ›':'추천 ›')+'</span>'}
@@ -485,10 +487,10 @@ function adultSheet(after){
 /* 자주 묻는 질문 8개 */
 const FQ=[
 ['지금 문 연 곳 어디예요?',()=>{st.ch=new Set();go('res');toast('문 연 가게가 목록 위쪽에 먼저 나와요')}],
-['밥이랑 반주 한잔 할 곳은요?',()=>{st.ch=new Set(['밥반주']);go('res')}],
-['지금 할인하는 곳은요?',()=>{st.ch=new Set(['dc']);go('res')}],
-['오래된 맛집(노포)은요?',()=>{st.ch=new Set(['np']);go('res');toast('노포는 가기 전에 전화해 보세요')}],
-['배달되는 곳은요?',()=>{st.ch=new Set(['dl']);go('res')}],
+['밥이랑 반주 한잔 할 곳은요?',()=>{faqGo(['밥반주'])}],
+['지금 할인하는 곳은요?',()=>{faqGo(['dc'])}],
+['오래된 맛집(노포)은요?',()=>{faqGo(['np']);toast('노포는 가기 전에 전화해 보세요')}],
+['배달되는 곳은요?',()=>{faqGo(['dl'])}],
 ['가게가 닫혀 있었어요',()=>{st.rtype='closed';go('rep')}],
 ['영업시간 정보가 없어요',()=>ans('영업시간이 없는 가게는 카드에 "영업시간 정보 없음"과 전화 버튼이 있어요. 전화로 확인하셨다면 <b>제보하기 → 시간 바뀜</b>으로 알려 주세요. 다음 사람이 헛걸음하지 않아요.<button class="ghost" id="a-rep">시간 알려주기(제보)</button>')],
 ['사장님인데 가게 등록은요?',()=>go('own')]
@@ -515,6 +517,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.ad!=null&&t.dataset.ad!=='')return adPage(t.dataset.ad);
   if(t.id==='known'||t.id==='knownoff'){st.known=t.id==='known'?!st.known:false;MORE=60;return render()}
   if(t.dataset.mail){const em=['speedlsk','naver.com'].join('@'),sub=encodeURIComponent('[우리동네 맛집] 광고 문의 - '+st.reg.join(' ')),bd=encodeURIComponent('가게 이름:\n동네:\n연락처:\n올리고 싶은 내용(추천 음식·할인 등):\n');location.href='mailto:'+em+'?subject='+sub+'&body='+bd;return toast('메일 앱이 열려요. 안 열리면 '+em+' 로 보내 주세요')}
+  if(t.id==='clearall'){st.ch=new Set();st.kind='';if($('#q'))$('#q').value='';return render()}
   if(t.id==='dropch'){st.ch=new Set();MORE=60;return render()}
   if(t.id==='gores'){MORE=60;return go('res')}
   if(t.id==='backhome')return go('find');
