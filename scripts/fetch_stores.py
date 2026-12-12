@@ -183,7 +183,9 @@ def baeknyeon():
             names.setdefault(norm(x[1]), []).append(i)
         flagged = []
         for n, nm, ad, tel in lst:
-            if v["n"] and v["n"].split()[0] in ad and n in names:
+            sg = (v["n"] or "").split()[0] if v.get("n") else ""
+            key = sg[:-1] if len(sg) > 2 and sg[-1] in "시군구" else sg
+            if key and key in ad and n in names:
                 flagged += names[n]
         v["np"] = sorted(set(flagged))
         hit += len(v["np"])
