@@ -230,7 +230,7 @@ footer button{border:0;background:none;color:var(--blue);text-decoration:underli
   <button data-v="own"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l2-6h14l2 6M4 10v10h16V10M3 10h18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>사장님</button>
 </nav>
 
-<div class="shade" id="shade"></div>
+<div class="shade" id="shade" aria-hidden="true"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-hidden="true" inert></div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -277,7 +277,7 @@ const S0=[
 {id:41,r:'부천역',n:'역앞 아침 커피',c:'카페',tel:'032-555-0210',h:'07:00-22:00',b:null,off:[],t:['혼밥'],dc:'07:00-10:00',dk:'food',dm:'아침 커피 할인',ago:null},
 {id:42,r:'송내역',n:'송내 김밥천국집',c:'김밥/분식',tel:'032-555-0310',h:'06:00-22:00',b:null,off:[],t:['혼밥'],dc:'20:00-22:00',dk:'food',dm:'마감 전 김밥 할인',ago:null},
 ];
-const S=S0.map(x=>(/고기구이|막창|곱창|호프|치킨|포차|회|해산물|족발|찜·탕|생선구이|와인/.test(x.c)&&!(x.t||[]).includes('술한잔')?{...x,t:[...(x.t||[]),'술한잔']}:x));
+const S=S0.map(x=>(/한식|백반|국밥|찌개|고기구이|막창|곱창|호프|치킨|포차|회|해산물|족발|찜·탕|생선구이|와인/.test(x.c)&&!(x.t||[]).includes('술한잔')?{...x,t:[...(x.t||[]),'술한잔']}:x));
 const LOAD=Date.now();
 
 const CH=[['open','지금 문 연 곳'],['밥반주','밥+반주'],['혼밥','혼밥'],['단체','단체'],['상견례','상견례'],['데이트','데이트'],['술한잔','친구와 같이'],['비즈니스','비즈니스 식사'],['nobrk','쉬는 시간 없음'],['dc','할인되는 곳'],['np','노포'],['dl','배달']];
@@ -324,7 +324,7 @@ async function loadGu(){
   if(!CACHE[v.c]){LOADING=true;CUR=[];try{render()}catch(_){}$('#list').innerHTML='<div class="empty"><b>가게 목록을 불러오는 중이에요</b></div>';
     try{const r=await fetch('data/s/'+v.c+'.json');if(!r.ok)throw 0;CACHE[v.c]=await r.json()}catch(e){CACHE[v.c]={d:[],np:[]};toast('목록을 못 불러왔어요. 잠시 후 다시 해 주세요')}LOADING=false}
   const j=CACHE[v.c],np=new Set(j.np||[]);CURU=j.u||'';
-  const AT=[['혼밥',/김밥|분식|국수|칼국수|국\/탕|찌개|버거|토스트|샌드위치|카레|돈가스|덮밥|일식 면|카페|빵|냉면|마라탕/],['단체',/고기|구이\/찜|곱창|뷔페|횟집|요리 주점|중국집|패밀리|족발/],['밥반주',/백반|국\/탕|찌개|고기|구이\/찜|곱창|횟집|회\/초밥|해산물|족발|전\/부침|복 요리|요리 주점/],['데이트',/파스타|스테이크|경양식|회\/초밥|카페|패밀리/],['술한잔',/치킨|피자|마라탕|훠궈|요리 주점|생맥주|호프|횟집|회\/초밥|곱창|돼지고기 구이|소고기 구이|닭\/오리|족발|전\/부침|해산물 구이|포차/]],DLR=/치킨|피자|중국집|족발|보쌈|김밥|분식|버거|마라탕|횟집|회\/초밥/;
+  const AT=[['혼밥',/김밥|분식|국수|칼국수|국\/탕|찌개|버거|토스트|샌드위치|카레|돈가스|덮밥|일식 면|카페|빵|냉면|마라탕/],['단체',/고기|구이\/찜|곱창|뷔페|횟집|요리 주점|중국집|패밀리|족발/],['밥반주',/백반|국\/탕|찌개|고기|구이\/찜|곱창|횟집|회\/초밥|해산물|족발|전\/부침|복 요리|요리 주점/],['데이트',/파스타|스테이크|경양식|회\/초밥|카페|패밀리/],['술한잔',/백반|한정식|국\/탕|찌개|기타 한식|치킨|피자|마라탕|훠궈|요리 주점|생맥주|호프|횟집|회\/초밥|곱창|돼지고기 구이|소고기 구이|닭\/오리|족발|전\/부침|해산물 구이|포차/]],DLR=/치킨|피자|중국집|족발|보쌈|김밥|분식|버거|마라탕|횟집|회\/초밥/;
   const fm=(n,c)=>(/한정식|코스요리/.test(c)&&!/백반/.test(c))||/한정식|경복궁/.test(n);
   CUR=j.d.map((x,i)=>/유흥/.test(x[2]||'')?null:({id:x[0]||('k'+i),n:x[1],c:x[2]||'음식점',r:x[3],addr:x[4],h:null,off:[],t:(fm(x[1],x[2]||'')?['상견례','비즈니스']:[]).concat(AT.filter(a=>a[1].test(x[2]||'')).map(a=>a[0])),auto:true,dla:DLR.test(x[2]||''),lat:x[5],lon:x[6],real:true,np:np.has(i)?'백년가게':null,ago:null})).filter(Boolean);{const seen=new Set();CUR=CUR.filter(x=>{const k=x.n.replace(/\s/g,'')+'|'+(x.addr||'');if(seen.has(k))return false;seen.add(k);return true})}
 }
@@ -427,15 +427,15 @@ function shopSearch(){const q=$('#rshopq').value.trim();$('#rshop').value='';if(
 function faqGo(ks){const ok=ks.filter(k=>!NOD.has(k)),no=ks.filter(k=>NOD.has(k));st.kind='';st.ch=new Set(ok);if($('#q'))$('#q').value='';MORE=60;go('res');if(no.length)toast('이 동네는 아직 \''+no.map(k=>CH.find(c=>c[0]===k)[1]).join('·')+'\' 정보가 있는 가게가 없어서 전체를 보여 드려요')}
 function render(){
   const [p,g,d]=st.reg;
-  $('#regsub').textContent=(p==='전남광주통합특별시'?'광주·전남':p)+' '+g;$('#regname').textContent=d;
+  $('#regsub').textContent=pName(p,g)+' '+g;$('#regname').textContent=d;
   const fav=LS.get('fav',[]);$('#fav').setAttribute('aria-pressed',fav.some(f=>f.join()===st.reg.join())?'true':'false');
   const t=nowM();$('#clock').textContent=(st.tm!=null?'시험 시각 ':'지금 ')+hm(t)+' 기준';
   {const L=Object.fromEntries(CH),allR=regionShops(),has=k=>{const sv=st.ch,sk=st.kind;st.ch=new Set([k]);st.kind='';const r=allR.some(pass);st.ch=sv;st.kind=sk;return r};NOD=new Set(REAL?Object.keys(L).filter(k=>k!=='open'&&!has(k)):[]);
-  const b=k=>'<button class="chip'+(NOD.has(k)&&!st.ch.has(k)?' nodata':'')+'" data-c="'+k+'" aria-pressed="'+st.ch.has(k)+'">'+L[k]+(NOD.has(k)&&!st.ch.has(k)?'<small style="display:block;font-size:10px;font-weight:500">준비 중</small>':'')+'</button>';$('#chips').innerHTML='<div class="row top">'+['술한잔','dl','단체','데이트','상견례','비즈니스'].map(b).join('')+'</div><div class="lbl">무엇을 먹을까</div><div class="row">'+KIND.map(([k])=>'<button class="chip" data-kind="'+k+'" aria-pressed="'+(st.kind===k)+'">'+k+'</button>').join('')+'</div><div class="lbl">더 고르기</div><div class="row">'+['혼밥','밥반주','nobrk','dc','np'].map(b).join('')+'</div>'}
+  const b=k=>'<button class="chip'+(NOD.has(k)&&!st.ch.has(k)?' nodata':'')+'" data-c="'+k+'" aria-pressed="'+st.ch.has(k)+'">'+L[k]+(NOD.has(k)&&!st.ch.has(k)?'<small style="display:block;font-size:10px;font-weight:500">준비 중</small>':'')+'</button>';$('#chips').innerHTML='<div class="lbl">누구와 · 어떤 상황인가요</div><div class="row top">'+['술한잔','dl','단체','데이트','상견례','비즈니스'].map(b).join('')+'</div><div class="lbl">무엇을 먹을까</div><div class="row">'+KIND.map(([k])=>'<button class="chip" data-kind="'+k+'" aria-pressed="'+(st.kind===k)+'">'+k+'</button>').join('')+'</div><div class="lbl">더 고르기</div><div class="row">'+['혼밥','밥반주','nobrk','dc','np'].map(b).join('')+'</div>'}
   const all=regionShops(),qq=($('#q')&&$('#q').value||'').trim(),rs0=all.filter(pass).filter(x=>!qq||(x.n+' '+x.c).includes(qq)),rs=rs0.filter(x=>!st.known||x.h).sort((a,b)=>{const sa=status(a).k,sb=status(b).k,shut=k=>k==='closed'||k==='off'?1:0;return (shut(sa)-shut(sb))||(st.ch.has('dc')?(dcNow(b)?1:0)-(dcNow(a)?1:0):0)||(likeN(b)-likeN(a))||((b.np?1:0)-(a.np?1:0))||(order[sa]-order[sb])});
   const lbl=[...(st.kind?[st.kind]:[]),...[...st.ch].map(k=>CH.find(c=>c[0]===k)[1])].join(' + ')||'전체';
   {const op=rs0.filter(x=>['open','soon'].includes(status(x).k)).length,kn=rs0.filter(x=>x.h).length;
-  $('#sumt').textContent=d+(LOADING?' · 불러오는 중':' · '+rs.length+'곳');$('#sumk').textContent=lbl;$('#sums').innerHTML=LOADING?'가게 목록을 <b>불러오는 중</b>…':'영업 중 확인 <b style="color:var(--blue)">'+op+'곳</b> · 시간 확인 '+kn+'곳 · <b>정보 없음 '+(rs0.length-kn)+'곳</b>'+(kn?'':'<br><span style="font-size:13px">이 동네는 영업시간 정보를 모으는 중이에요. 가기 전에 확인해 보세요.</span>');$('#known').style.display=kn?'':'none';
+  $('#sumt').textContent=d+(LOADING?' · 불러오는 중':' · '+rs.length+'곳');$('#sumk').textContent=lbl;$('#sums').innerHTML=LOADING?'가게 목록을 <b>불러오는 중</b>…':'영업 중 확인 <b style="color:var(--blue)">'+op+'곳</b> · 시간 확인 '+kn+'곳 · <b>정보 없음 '+(rs0.length-kn)+'곳</b>'+(kn?'':' · <span style="font-size:13px">이 동네는 영업시간 정보를 모으는 중이에요. 가기 전에 확인해 보세요.</span>');$('#known').style.display=kn?'':'none';
   $('#known').setAttribute('aria-pressed',!!st.known);$('#near').style.display=REAL&&st.reg[2]!=='전체'?'':'none';$('#near').setAttribute('aria-pressed',!!st.near);$('#near').textContent=st.near?'✓ 옆 동네도':'옆 동네도';$('#known').textContent=st.known?'✓ 시간 확인된 곳만':'시간 확인된 곳만'}
   const AD='';
 
@@ -445,10 +445,11 @@ function render(){
   else if(!rs.length){const base=all.filter(x=>(!st.kind||kindOf(x.c)===st.kind)&&(!qq||(x.n+' '+x.c).includes(qq))).length,cl=[...st.ch].map(k=>CH.find(c=>c[0]===k)[1]).join('·');
     h='<div class="empty"><b>조건에 맞는 가게가 아직 없어요</b>'+(st.ch.size&&base?'\''+esc(cl)+'\' 정보가 있는 '+esc(st.kind||'')+' 가게가 아직 없어요. 이런 정보는 사장님 등록과 손님 제보로 채워져요.<button class="big" id="dropch" style="margin-top:10px">\''+esc(cl)+'\' 빼고 '+esc(st.kind||qq||'전체')+' '+base+'곳 보기</button>':'‹ 처음으로 가서 조건을 바꿔 보세요.')+'</div>'}
   if(st.ch.has('dc'))h+=(adult()?'<p class="drink">지나친 음주는 건강을 해칩니다. ':'<p class="drink">술 할인 가게는 만 19세 이상 확인 후 같이 보여요. <button class="ghost" id="adultlist" style="margin-top:6px">나이 확인하기</button> ')+'할인 시간은 가게·손님이 알려준 내용이며 광고가 아니에요. 바뀌었을 수 있으니 가기 전에 확인하세요.</p>';
+  if(rs0.length===1&&(st.kind||st.ch.size))h+='<div class="empty" style="padding:14px"><b>1곳만 나왔어요</b>조건을 하나 빼 보세요.<button class="big" id="clearall" style="margin-top:10px">조건 모두 끄기</button></div>';
   if(st.ch.has('np')&&rs.length)h+='<p class="drink">노포는 영업시간이 확인되지 않은 곳이 많아요. 가기 전에 확인해 보세요. 백년가게 지정은 맛을 보증하지 않아요.</p>';
   $('#list').innerHTML=h;
   renderSaved();{const ads=adsFor().slice(0,3);$('#homeads').innerHTML=ads.map((a,i)=>{const x=adShop(a);return '<button class="adslot adfill" data-ad="'+i+'" style="text-align:left;width:100%;font:inherit;cursor:pointer"><b style="font-size:19px">'+esc(x.n)+'</b><span>'+esc(x.title||x.menu||x.c||'')+'</span>'+((x.deals||[]).some(d=>d.dk!=='drink')?'<span class="tag dc" style="align-self:flex-start;margin-top:4px">할인 있음</span>':'')+'<span style="color:#b8271f;font-weight:700;margin-top:4px">눌러서 메뉴·할인·위치 보기 ›</span></button>'}).join('')+(ads.length<3?'<div class="adslot"><b>이 자리에 우리 가게를 알려 보세요</b><span>'+esc(d)+' 손님에게 첫 화면에 보여요. (최대 3곳)</span><button class="ghost" data-mail="1" style="margin-top:8px">광고 자리 문의 · speedlsk@naver.com</button></div>':'');
-   {const on=[...(st.kind?[st.kind]:[]),...[...st.ch].map(k=>CH.find(c=>c[0]===k)[1])];$('#gohint').innerHTML=!rs0.length&&on.length?'<p class="hint" style="margin:8px 0 0">고른 조건(<b>'+esc(on.join(' + '))+'</b>)'+(qq?'과 검색어 \''+esc(qq)+'\'':'')+'에 맞는 가게가 이 동네에 없어요. 조건을 하나 빼 보세요.</p><button class="ghost" id="clearall" style="margin-top:6px">조건 모두 끄기</button>':''}
+   {const on=[...(st.kind?[st.kind]:[]),...[...st.ch].map(k=>CH.find(c=>c[0]===k)[1])];$('#gohint').innerHTML=rs0.length===1&&on.length?'<p class="hint" style="margin:8px 0 0">고른 조건(<b>'+esc(on.join(' + '))+'</b>)에 맞는 가게가 1곳뿐이에요. <b>조건을 하나 빼 보세요.</b></p><button class="ghost" id="clearall" style="margin-top:6px">조건 모두 끄기</button>':!rs0.length&&on.length?'<p class="hint" style="margin:8px 0 0">고른 조건(<b>'+esc(on.join(' + '))+'</b>)'+(qq?'과 검색어 \''+esc(qq)+'\'':'')+'에 맞는 가게가 이 동네에 없어요. 조건을 하나 빼 보세요.</p><button class="ghost" id="clearall" style="margin-top:6px">조건 모두 끄기</button>':''}
    $('#gores').textContent=LOADING?'가게 목록 불러오는 중…':(qq?'"'+qq+'" ':'')+(lbl==='전체'?'':lbl+' ')+'가게 보기 ('+rs.length+'곳) ›';
    const a0=ads.length?adShop(ads[(Math.floor(Date.now()/60000))%ads.length]):null;
    if(a0){const k=ads.indexOf(ads.find(z=>adShop(z).n===a0.n));$('#adbar').dataset.ad=k;$('#adbar').innerHTML='<span class="adlbl">광고</span><b>'+esc(a0.n)+'</b><span style="color:#b8271f;font-weight:700">'+((a0.deals||[]).some(d=>d.dk!=="drink")?'할인 있음 ›':'보기 ›')+'</span>'}
@@ -459,7 +460,7 @@ function render(){
 }
 
 /* 시트 */
-function openSheet(html){try{if(!$('#sheet').classList.contains('on'))history.pushState({v:st.view,sh:1},'')}catch(_){}$('#sheet').innerHTML='<div class="grab"></div>'+html;$('#shade').classList.add('on');$('#sheet').classList.add('on');$('#sheet').removeAttribute('inert');$('#sheet').setAttribute('aria-hidden','false');$('#sheet').scrollTop=0;const b=$('#sheet .x');if(b)b.focus()}
+function openSheet(html){try{if(!$('#sheet').classList.contains('on'))history.pushState({v:st.view,sh:1},'')}catch(_){}$('#sheet').innerHTML='<div class="grab"></div>'+html;$('#shade').classList.add('on');$('#shade').setAttribute('aria-hidden','true');$('#sheet').classList.add('on');$('#sheet').removeAttribute('inert');$('#sheet').setAttribute('aria-hidden','false');$('#sheet').scrollTop=0;const b=$('#sheet .x');if(b)b.focus()}
 function closeSheet(fromPop){const was=$('#sheet').classList.contains('on');$('#shade').classList.remove('on');$('#sheet').classList.remove('on');$('#sheet').setAttribute('aria-hidden','true');$('#sheet').setAttribute('inert','');if(was&&document.activeElement&&$('#sheet').contains(document.activeElement))document.activeElement.blur();if(was&&fromPop!==true&&history.state&&history.state.sh){SKIPPOP=true;history.back()}}
 let SKIPPOP=false;
 function hpush(v){try{if(history.state&&history.state.sh)history.replaceState({v},'');else if(!history.state||history.state.v!==v)history.pushState({v},'')}catch(_){}}
@@ -467,13 +468,14 @@ window.addEventListener('popstate',e=>{if(SKIPPOP){SKIPPOP=false;return}const s=
   if(s.v==='ad')return adPage(null,true);if(s.v!==st.view)go(s.v,true)});
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>e.classList.remove('on'),2600)}
 
-function regionSheet(lv,p,g){
+const MP='전남광주통합특별시',GJ=/^(동구|서구|남구|북구|광산구)$/;function pName(p,g){return p===MP?(GJ.test(g||'')?'광주':'전남'):p}
+function regionSheet(lv,p,g,sub){
   const ok=r=>dongsOf(r[0],r[1]).includes(r[2]),rec=LS.get('recent',[]).filter(ok),fav=LS.get('fav',[]).filter(ok);
   const q=(arr,t)=>arr.length?'<div class="sub">'+t+'</div><div class="qr">'+arr.map(r=>'<button data-r="'+esc(r.join('|'))+'">'+esc(r[2])+' <span style="font-weight:400;color:var(--mute)">'+esc(r[1])+'</span></button>').join('')+'</div>':'';
   let body='';
-  if(lv===0)body='<input class="inp" id="regq" type="search" placeholder="동·역·시군구 이름으로 찾기 (예: 역곡, 광산구)" autocomplete="off" style="margin-bottom:6px"><div id="regres" class="pick"></div>'+q(fav,'즐겨찾기')+q(rec,'최근 본 지역')+'<div class="sub">시·도</div><div class="pick">'+Object.keys(R).map(k=>'<button data-p="'+k+'">'+(k==='전남광주통합특별시'?'광주·전남<br><small style="font-weight:400">통합특별시</small>':k)+'</button>').join('')+'</div>';
-  if(lv===1)body='<div class="crumb"><button data-lv="0">처음으로</button><span>'+(p==='전남광주통합특별시'?'광주·전남 (전남광주통합특별시)':p)+'</span></div>'+(p==='전남광주통합특별시'?'<p class="hint" style="margin:0 0 8px">2026년 7월 광주광역시와 전라남도가 하나로 합쳐졌어요.</p>':'')+'<div class="pick">'+Object.keys(R[p]).map(k=>'<button data-g="'+esc(k)+'" data-p="'+esc(p)+'">'+esc(k)+(p==='전남광주통합특별시'&&/^(동구|서구|남구|북구|광산구)$/.test(k)?' <small style="font-weight:400">(옛 광주)</small>':'')+'</button>').join('')+'</div>';
-  if(lv===2)body='<div class="crumb"><button data-lv="0">처음으로</button><button data-p="'+p+'">'+p+'</button><span>'+g+'</span></div><div class="pick">'+dongsOf(p,g).map(k=>'<button data-d="'+esc(k)+'" data-g="'+esc(g)+'" data-p="'+esc(p)+'">'+esc(k)+'</button>').join('')+'</div>';
+  if(lv===0)body='<input class="inp" id="regq" type="search" placeholder="동·역·시군구 이름으로 찾기 (예: 역곡, 광산구)" autocomplete="off" style="margin-bottom:6px"><div id="regres" class="pick"></div>'+q(fav,'즐겨찾기')+q(rec,'최근 본 지역')+'<div class="sub">시·도</div><div class="pick">'+Object.keys(R).map(k=>k===MP?'<button data-p="'+k+'" data-sub="광주">광주</button><button data-p="'+k+'" data-sub="전남">전남</button>':'<button data-p="'+k+'">'+k+'</button>').join('')+'</div>';
+  if(lv===1)body='<div class="crumb"><button data-lv="0">처음으로</button><span>'+(p===MP?(sub||'광주·전남'):p)+'</span></div>'+(p===MP?'<p class="hint" style="margin:0 0 8px">2026년 7월부터 광주와 전남은 행정구역상 \'전남광주통합특별시\' 하나예요. 찾기 쉽게 나눠서 보여 드려요.</p>':'')+'<div class="pick">'+Object.keys(R[p]).filter(k=>p!==MP||!sub||(sub==='광주')===GJ.test(k)).map(k=>'<button data-g="'+esc(k)+'" data-p="'+esc(p)+'">'+esc(k)+'</button>').join('')+'</div>';
+  if(lv===2)body='<div class="crumb"><button data-lv="0">처음으로</button><button data-p="'+p+'"'+(p===MP?' data-sub="'+pName(p,g)+'"':'')+'>'+pName(p,g)+'</button><span>'+g+'</span></div><div class="pick">'+dongsOf(p,g).map(k=>'<button data-d="'+esc(k)+'" data-g="'+esc(g)+'" data-p="'+esc(p)+'">'+esc(k)+'</button>').join('')+'</div>';
   openSheet('<div class="shead"><h2>동네 고르기</h2><button class="x" aria-label="닫기">×</button></div>'+body+'<p class="hint">'+(REAL?'자료가 들어온 지역만 보여요. 나머지 지역은 자료를 받는 대로 추가돼요.':'시범 기간엔 예시 가게가 있는 부천 3곳만 고를 수 있어요. 다른 지역은 준비 중이에요.')+' 휴대폰 위치는 쓰지 않아요.</p>');
   $('#sheet').dataset.k='reg';
 }
@@ -565,7 +567,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.lv)return regionSheet(0);
   if(t.dataset.d)return setReg([t.dataset.p,t.dataset.g,t.dataset.d]);
   if(t.dataset.g&&$('#sheet').classList.contains('on'))return regionSheet(2,t.dataset.p,t.dataset.g);
-  if(t.dataset.p&&$('#sheet').classList.contains('on'))return regionSheet(1,t.dataset.p);
+  if(t.dataset.p&&$('#sheet').classList.contains('on'))return regionSheet(1,t.dataset.p,null,t.dataset.sub);
   if(t.dataset.v)return go(t.dataset.v);
   if(t.dataset.v2)return go(t.dataset.v2);
   if(t.dataset.q){$('#ans').classList.remove('on');return FQ[+t.dataset.q][1]()}
@@ -607,8 +609,8 @@ setInterval(()=>{if(st.tm==null)render()},60000);
 $('#q').addEventListener('input',()=>{MORE=60;render()});
 $('#rshopq').addEventListener('input',shopSearch);
 document.addEventListener('input',e=>{if(e.target.id!=='regq')return;const w=e.target.value.trim().replace(/\s/g,''),o=$('#regres');if(w.length<2){o.innerHTML='';return}const out=[];
-  for(const p of Object.keys(R))for(const g of Object.keys(R[p])){const pn=p==='전남광주통합특별시'?'광주전남':p;for(const d of dongsOf(p,g)){const full=(pn+g+(d==='전체'?'':d)).replace(/\s/g,'');if((d==='전체'?(pn+g):(d+g)).includes(w)||full.includes(w)){out.push([p,g,d]);if(out.length>=40)break}}}
-  o.innerHTML=out.length?out.map(r=>'<button data-d="'+esc(r[2])+'" data-g="'+esc(r[1])+'" data-p="'+esc(r[0])+'">'+esc(r[2]==='전체'?r[1]+' 전체':r[2])+' <small style="font-weight:400;color:var(--mute)">'+esc(r[2]==='전체'?(r[0]==='전남광주통합특별시'?'광주·전남':r[0]):r[1])+'</small></button>').join(''):'<p class="hint">"'+esc(w)+'"와 맞는 지역이 없어요.</p>'});
+  for(const p of Object.keys(R))for(const g of Object.keys(R[p])){const pn=p===MP?pName(p,g):p;for(const d of dongsOf(p,g)){const full=(pn+g+(d==='전체'?'':d)).replace(/\s/g,'');if((d==='전체'?(pn+g):(d+g)).includes(w)||full.includes(w)){out.push([p,g,d]);if(out.length>=40)break}}}
+  o.innerHTML=out.length?out.map(r=>'<button data-d="'+esc(r[2])+'" data-g="'+esc(r[1])+'" data-p="'+esc(r[0])+'">'+esc(r[2]==='전체'?r[1]+' 전체':r[2])+' <small style="font-weight:400;color:var(--mute)">'+esc(r[2]==='전체'?pName(r[0],r[1]):r[1])+'</small></button>').join(''):'<p class="hint">"'+esc(w)+'"와 맞는 지역이 없어요.</p>'});
 $('#admail').textContent=['speedlsk','naver.com'].join('@');
 $('#qf').addEventListener('submit',e=>{e.preventDefault();MORE=60;go('res');try{navigator.vibrate&&navigator.vibrate(80)}catch(_){}$('#q').blur()});
 (async()=>{
