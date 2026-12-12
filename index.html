@@ -38,7 +38,7 @@ h1{font:400 30px/1.05 "Black Han Sans","Noto Sans KR",sans-serif;margin:0;letter
 .timebar{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px}
 .timebar select{background:rgba(0,0,0,.22);color:#fff;border:0;border-radius:10px;padding:6px 8px;font-size:16px;min-height:36px}
 .timebar select option{color:#000}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;scrollbar-width:none;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.chips{display:flex;flex-direction:column;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg)}.chips .row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.chips .row .chip{margin:0;padding:10px 4px;font-size:15px;white-space:normal;word-break:keep-all;line-height:1.2;border-radius:14px;text-align:center;min-width:0}.chips .row.top{grid-template-columns:repeat(3,1fr)}.chips .row.top .chip{font-size:17px;padding:12px 4px}.chips .lbl{font-size:13px;color:#888;margin:2px 0 -2px}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:700;font-size:16px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -330,7 +330,7 @@ function render(){
   $('#regsub').textContent=p+' '+g;$('#regname').textContent=d;
   const fav=LS.get('fav',[]);$('#fav').setAttribute('aria-pressed',fav.some(f=>f.join()===st.reg.join())?'true':'false');
   const t=nowM();$('#clock').textContent=(st.tm!=null?'시험 시각 ':'지금 ')+hm(t)+' 기준';
-  $('#chips').innerHTML=CH.map(([k,l])=>'<button class="chip" data-c="'+k+'" aria-pressed="'+st.ch.has(k)+'">'+l+'</button>').join('');
+  {const L=Object.fromEntries(CH),b=k=>'<button class="chip" data-c="'+k+'" aria-pressed="'+st.ch.has(k)+'">'+L[k]+'</button>';$('#chips').innerHTML='<div class="row top">'+['open','혼밥','밥반주'].map(b).join('')+'</div><div class="lbl">이럴 때</div><div class="row">'+['단체','상견례','데이트','비즈니스'].map(b).join('')+'</div><div class="lbl">더 고르기</div><div class="row">'+['nobrk','dc','np','dl'].map(b).join('')+'</div>'}
   const all=regionShops(),qq=($('#q')&&$('#q').value||'').trim(),rs=all.filter(pass).filter(x=>!qq||(x.n+' '+x.c).includes(qq)).sort((a,b)=>order[status(a).k]-order[status(b).k]);
   const lbl=[...st.ch].map(k=>CH.find(c=>c[0]===k)[1]).join(' + ')||'전체';
   $('#sumt').textContent=d+' · '+rs.length+'곳';$('#sums').textContent=lbl;
