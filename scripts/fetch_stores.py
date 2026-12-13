@@ -129,8 +129,19 @@ def save_sido(rows):
     for sg, v in by.items():
         v["u"] = today
         v["d"].sort(key=lambda x: (x[3], x[1]))
-        with open(os.path.join(ROOT, "s", sg + ".json"), "w", encoding="utf-8") as f:
+        path = os.path.join(ROOT, "s", sg + ".json")
+        # 보호: 새 자료가 기존의 절반도 안 되면 API 일시 오류로 보고 기존 파일을 그대로 둠
+        try:
+            old = len(json.load(open(path, encoding="utf-8")).get("d", []))
+        except Exception:
+            old = 0
+        if old and len(v["d"]) < old * 0.5:
+            print(f"건너뜀 {sg}: 새 {len(v['d'])}곳 < 기존 {old}곳의 절반 (기존 파일 유지)")
+            continue
+        tmp = path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
             json.dump(v, f, ensure_ascii=False, separators=(",", ":"))
+        os.replace(tmp, path)  # 다 쓴 뒤에 한 번에 바꿈(쓰다 끊겨도 기존 파일 안 깨짐)
     return by
 
 
@@ -213,8 +224,13 @@ def main():
             json.dump(state, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             print("오늘 호출 한도에 도달: 다음 실행에서 이어서 받습니다.")
             break
-        if rows:
-            save_sido(rows)
+        except Exception as e:  # 한 시도가 실패해도 다른 시도와 기존 파일은 그대로
+            print(f"실패 {codes[0]}: {e} (기존 파일 유지, 다음 실행에서 다시 시도)")
+            continue
+        if not rows:
+            print(f"자료 없음 {codes[0]}: 기존 파일 유지, 갱신 날짜도 그대로")
+            continue
+        save_sido(rows)
         state[codes[0]] = today.isoformat()
         json.dump(state, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     baeknyeon()

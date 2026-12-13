@@ -161,9 +161,9 @@ footer button{border:0;background:none;color:var(--blue);text-decoration:underli
   <form id="qf" style="padding:0 16px 8px;display:flex;gap:8px" onsubmit="return false"><input class="inp" id="q" type="search" enterkeyhint="search" placeholder="가게 이름·음식으로 찾기 (예: 국밥)" aria-label="가게 이름이나 음식으로 찾기" style="flex:1;min-width:0"><button type="submit" id="qbtn" style="flex:none;padding:0 18px;border:0;border-radius:12px;background:#b8271f;color:#fff;font-weight:700;font-size:16px">확인</button></form>
   <div class="chips" id="chips"></div>
   <div style="padding:0 16px"><button class="big" id="gores" style="width:100%">가게 보기</button><div id="gohint"></div></div>
-  <div id="promobox" style="padding:16px 16px 0"><b style="font-size:20px;display:block;margin-bottom:8px">골목가게 소개 영상</b><video id="promo" src="video/golmok3.mp4" poster="video/golmok3_first.jpg" muted loop playsinline controls preload="none" style="width:100%;aspect-ratio:16/9;border-radius:16px;background:#000;display:block"></video><p class="hint" style="margin:6px 0 0">▶ 눌러서 재생해요.</p></div>
+  <details id="promobox" style="margin:16px 16px 0;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff"><summary style="font-weight:800;font-size:17px;cursor:pointer">골목가게 소개 영상 (35초)</summary><div style="margin-top:8px"><video id="promo" src="video/golmok3.mp4" poster="video/golmok3_first.jpg" muted loop playsinline controls preload="none" style="width:100%;aspect-ratio:16/9;border-radius:16px;background:#000;display:block"></video><p class="hint" style="margin:6px 0 0">▶ 눌러서 재생해요.</p></div></details>
   <div id="savedbox" hidden style="padding:16px 16px 0"></div>
-  <div style="padding:16px 16px 0"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><b style="font-size:20px">동네 가게 광고</b><span class="adlbl">광고</span><span class="hint" style="margin:0">돈을 받고 싣는 자리예요</span></div><div id="homeads"></div></div>
+  <div style="padding:16px 16px 0"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><b style="font-size:18px;white-space:nowrap">동네 가게 광고</b><span class="adlbl">광고</span></div><div id="homeads"></div></div>
 </section>
 <section class="view" id="v-res">
   <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;position:sticky;top:0;background:var(--bg);z-index:6;border-bottom:1px solid var(--line)"><button class="ghost" id="backhome" style="margin:0;width:auto;padding:8px 14px">‹ 처음으로</button><div style="min-width:0;flex:1"><b id="sumt" style="display:block"></b><span id="sumk" class="cat"></span></div></div>
@@ -190,17 +190,18 @@ footer button{border:0;background:none;color:var(--blue);text-decoration:underli
   <input class="inp" id="rshopq" type="search" placeholder="가게 이름을 쳐 보세요 (예: 순대)" autocomplete="off"><input type="hidden" id="rshop"><div id="rshoplist" style="display:grid;gap:6px;margin-top:6px"></div>
   <label class="f">무엇을 알려주시나요?</label>
   <div class="grid2" id="rtype"></div>
-  <div class="box"><b>시범 기간 안내:</b> 제보는 아직 <b>실제로 전송되지 않고 이 휴대폰에만</b> 저장돼요. 사진 제보와 "여러 명이 알려주면 경고" 기능은 정식 서비스에서 제공할 예정이에요.</div>
+  <div class="alert" style="margin:10px 0"><b>시범 운영 중:</b> 제보는 아직 <b>실제로 전송되지 않고 이 휴대폰에만</b> 저장돼요. 사진 제보와 "여러 명이 알려주면 경고" 기능은 정식 서비스에서 제공할 예정이에요.</div>
   <button class="big" id="rsend">제보 보내기 (이 휴대폰에 저장)</button>
 </div></section>
 
 <section class="view" id="v-own"><div class="pad">
   <div class="adslot" style="margin:0 0 16px"><span class="adlbl">광고 자리 안내</span><b>첫 화면 '동네 가게 광고' · 가게 목록 옆 광고 칸 · 가게 화면 '사장님 소식'</b><span>동네마다 첫 화면에 최대 3곳, 가게 목록 옆 정사각형 칸에 최대 3곳이 보여요. 돈을 내고 올리는 자리라 '광고' 표시를 꼭 붙이고, '지금 문 연 곳' 순서는 광고비로 바뀌지 않아요. 술 할인은 광고로 받지 않아요. 광고 문의는 메일로 받아요.</span><button class="ghost" data-mail="1" style="margin-top:8px">광고 문의 메일 보내기</button><span id="admail" class="hint"></span></div>
   <h2>사장님 가게 등록</h2>
+  <div class="alert" style="margin:0 0 10px"><b>시범 운영 중</b> · 등록한 내용은 <b>이 휴대폰 브라우저에만 임시 저장</b>되고 다른 사람에게는 보이지 않아요. 브라우저 기록을 지우면 함께 지워져요.</div>
   <p class="lead">무료예요. 영업시간·쉬는 시간·휴무·할인 시간을 올려 주세요. 시범 기간엔 본인 확인이 없어 이 휴대폰에만 저장되고 "확인되지 않음"으로 보여요.</p>
   <label class="f" for="oname">가게 이름</label><input class="inp" id="oname" placeholder="예) 역곡 바다횟집">
   <label class="f" for="ocat">어떤 음식</label><input class="inp" id="ocat" placeholder="예) 회·해산물">
-  <label class="f" for="otel">가게 전화</label><input class="inp" id="otel" inputmode="tel" placeholder="예) 032-555-0100">
+  <label class="f" for="otel">가게 전화</label><input class="inp" id="otel" inputmode="tel" placeholder="예) 000-0000-0100">
   <div class="grid2">
     <div><label class="f" for="oopen">여는 시간</label><input class="inp" type="time" id="oopen" value="11:00"></div>
     <div><label class="f" for="oclose">닫는 시간</label><input class="inp" type="time" id="oclose" value="22:00"></div>
@@ -245,6 +246,7 @@ footer button{border:0;background:none;color:var(--blue);text-decoration:underli
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ===== [구역 1] 이 휴대폰 저장(localStorage): 즐겨찾기·저장·제보·등록·좋았어요 — 서버로 보내지 않음 ===== */
 const LS={get(k,d){try{const v=localStorage.getItem('wd_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('wd_'+k,JSON.stringify(v))}catch(e){}}};
 
 /* 지역: 시·도 → 시·군·구 → 동·역 (시제품용 일부) */
@@ -252,37 +254,37 @@ let R={'경기':{'부천시':['역곡역','부천역','송내역']}};
 
 /* 예시 가게 (실제 가게 아님). h=영업, b=쉬는 시간, off=쉬는 요일(0=일), ago=최근 확인 몇 분 전, rp=오늘 닫혀 있었다는 제보 수 */
 const S0=[
-{id:1,r:'역곡역',n:'역곡 바다회센터',c:'회·해산물',tel:'032-555-0101',h:'10:00-23:00',b:null,off:[],t:['밥반주','단체'],dc:'10:00-17:00',ago:95,by:'손님'},
-{id:2,r:'역곡역',n:'할매 순대국',c:'국밥',tel:'032-555-0102',h:'07:00-21:00',b:null,off:[0],t:['밥반주','혼밥'],ago:40,by:'손님'},
-{id:3,lk:12,r:'역곡역',n:'골목 김치찌개',c:'한식 백반',tel:'032-555-0103',h:'11:00-21:00',b:'14:30-17:00',off:[],t:['혼밥','밥반주'],ago:300,by:'사장님'},
-{id:4,r:'역곡역',n:'역곡 돼지갈비',c:'고기구이',tel:'032-555-0104',h:'16:00-24:00',b:null,off:[1],t:['밥반주','단체'],dc:'16:00-18:00',ago:1500,by:'손님'},
-{id:5,r:'역곡역',n:'소문난 칼국수',c:'칼국수',tel:'032-555-0105',h:'11:00-20:00',b:'15:00-16:30',off:[],t:['혼밥'],ago:60*24*3,by:'손님',dl:true,pub:'땡겨요'},
-{id:6,lk:8,r:'역곡역',n:'한우 국밥집',c:'국밥',tel:'032-555-0106',h:'00:00-24:00',b:null,off:[],t:['혼밥','밥반주'],ago:20,by:'손님'},
-{id:7,r:'역곡역',n:'청년 포차',c:'포차·안주',tel:'032-555-0107',h:'17:00-03:00',b:null,off:[],t:['단체'],dc:'17:00-19:00',ago:60*30,by:'손님'},
-{id:8,r:'역곡역',n:'남도 백반',c:'한식 백반',tel:'032-555-0108',h:'11:00-15:00',b:null,off:[6,0],t:['혼밥'],ago:180,by:'사장님'},
-{id:9,r:'역곡역',n:'역곡 닭한마리',c:'닭요리',tel:'032-555-0109',h:'11:30-22:00',b:'15:00-17:00',off:[],t:['밥반주','단체'],ago:60*10,by:'손님',rp:1},
-{id:10,r:'역곡역',n:'옛날 짜장',c:'중식',tel:'032-555-0110',h:'11:00-21:00',b:null,off:[2],t:['혼밥'],ago:60*2,by:'손님',dl:true},
-{id:11,r:'역곡역',n:'동네 분식',c:'분식',tel:'032-555-0111',h:'09:00-20:00',b:null,off:[0],t:['혼밥'],ago:60*26,by:'손님',dl:true},
-{id:12,r:'역곡역',n:'역곡 막창',c:'고기구이',tel:'032-555-0112',h:null,off:[],t:['밥반주'],ago:null},
-{id:13,lk:15,r:'역곡역',n:'옛골 추어탕',c:'추어탕',tel:'032-555-0113',h:null,off:[],t:['혼밥','밥반주'],np:'1979년부터',ago:null},
-{id:14,r:'역곡역',n:'삼대 설렁탕',c:'설렁탕',tel:'032-555-0114',h:'07:00-21:00',b:null,off:[],t:['혼밥'],np:'1985년부터',ago:60*24*12,by:'손님'},
-{id:21,r:'부천역',n:'부천 뷔페하우스',c:'뷔페',tel:'032-555-0201',h:'11:30-21:00',b:'15:00-17:00',off:[],t:['단체'],ago:60*24*20,by:'사장님',rp:2},
-{id:22,r:'부천역',n:'역전 곱창',c:'곱창',tel:'032-555-0202',h:'15:00-02:00',b:null,off:[],t:['밥반주','단체'],dc:'15:00-18:00',ago:70,by:'손님'},
-{id:23,r:'부천역',n:'부천 우동집',c:'일식',tel:'032-555-0203',h:'11:00-21:30',b:null,off:[],t:['혼밥'],ago:150,by:'손님',dl:true},
-{id:24,lk:5,r:'부천역',n:'시장 순댓국',c:'국밥',tel:'032-555-0204',h:'06:00-22:00',b:null,off:[],t:['혼밥','밥반주'],ago:30,by:'손님'},
-{id:25,r:'부천역',n:'북부 해물찜',c:'찜·탕',tel:'032-555-0205',h:'11:00-22:00',b:'15:00-16:30',off:[1],t:['단체','밥반주'],ago:60*5,by:'사장님',dl:true,pub:'지역 공공배달앱'},
-{id:26,r:'부천역',n:'원조 부대찌개',c:'부대찌개',tel:'032-555-0206',h:null,off:[],t:['밥반주','단체'],np:'1982년부터',ago:null},
-{id:31,lk:3,r:'송내역',n:'송내 생선구이',c:'생선구이',tel:'032-555-0301',h:'10:30-21:00',b:null,off:[0],t:['혼밥','밥반주'],ago:60*3,by:'손님'},
-{id:32,r:'송내역',n:'송내 호프',c:'호프·치킨',tel:'032-555-0302',h:'16:00-01:00',b:null,off:[],t:['단체'],dc:'16:00-19:00',ago:60*8,by:'손님',dl:true},
-{id:33,r:'송내역',n:'송내 냉면',c:'냉면',tel:'032-555-0303',h:'11:00-21:00',b:null,off:[3],t:['혼밥'],ago:60*24*2,by:'손님'},
-{id:15,r:'역곡역',n:'역곡 한정식 담',c:'한정식',tel:'032-555-0115',h:'11:30-21:30',b:'15:00-17:00',off:[1],t:['상견례','단체','비즈니스'],room:true,ago:null},
-{id:16,r:'역곡역',n:'골목 파스타',c:'양식·파스타',tel:'032-555-0116',h:'11:30-22:00',b:'15:30-17:00',off:[],t:['데이트'],ago:null},
-{id:27,r:'부천역',n:'부천 한우 정원',c:'한우·한정식',tel:'032-555-0207',h:'11:30-22:00',b:null,off:[],t:['상견례','단체','데이트','비즈니스'],room:true,ago:null},
-{id:28,r:'부천역',n:'루프탑 비스트로',c:'양식·와인',tel:'032-555-0208',h:'17:00-24:00',b:null,off:[0],t:['데이트'],ago:null},
-{id:34,r:'송내역',n:'송내 일식 코스',c:'일식 코스',tel:'032-555-0304',h:'11:30-22:00',b:'15:00-17:30',off:[],t:['상견례','데이트','비즈니스'],room:true,ago:null},
-{id:40,r:'역곡역',n:'역곡 떡볶이',c:'분식',tel:'032-555-0110',h:'11:00-21:00',b:null,off:[0],t:['혼밥'],dc:'14:00-17:00',dk:'food',dm:'오후 한가한 시간 분식 할인',ago:null},
-{id:41,r:'부천역',n:'역앞 아침 커피',c:'카페',tel:'032-555-0210',h:'07:00-22:00',b:null,off:[],t:['혼밥'],dc:'07:00-10:00',dk:'food',dm:'아침 커피 할인',ago:null},
-{id:42,r:'송내역',n:'송내 김밥천국집',c:'김밥/분식',tel:'032-555-0310',h:'06:00-22:00',b:null,off:[],t:['혼밥'],dc:'20:00-22:00',dk:'food',dm:'마감 전 김밥 할인',ago:null},
+{id:1,r:'역곡역',n:'역곡 바다회센터',c:'회·해산물',tel:'000-0000-0101',h:'10:00-23:00',b:null,off:[],t:['밥반주','단체'],dc:'10:00-17:00',ago:95,by:'손님'},
+{id:2,r:'역곡역',n:'할매 순대국',c:'국밥',tel:'000-0000-0102',h:'07:00-21:00',b:null,off:[0],t:['밥반주','혼밥'],ago:40,by:'손님'},
+{id:3,lk:12,r:'역곡역',n:'골목 김치찌개',c:'한식 백반',tel:'000-0000-0103',h:'11:00-21:00',b:'14:30-17:00',off:[],t:['혼밥','밥반주'],ago:300,by:'사장님'},
+{id:4,r:'역곡역',n:'역곡 돼지갈비',c:'고기구이',tel:'000-0000-0104',h:'16:00-24:00',b:null,off:[1],t:['밥반주','단체'],dc:'16:00-18:00',ago:1500,by:'손님'},
+{id:5,r:'역곡역',n:'소문난 칼국수',c:'칼국수',tel:'000-0000-0105',h:'11:00-20:00',b:'15:00-16:30',off:[],t:['혼밥'],ago:60*24*3,by:'손님',dl:true,pub:'땡겨요'},
+{id:6,lk:8,r:'역곡역',n:'한우 국밥집',c:'국밥',tel:'000-0000-0106',h:'00:00-24:00',b:null,off:[],t:['혼밥','밥반주'],ago:20,by:'손님'},
+{id:7,r:'역곡역',n:'청년 포차',c:'포차·안주',tel:'000-0000-0107',h:'17:00-03:00',b:null,off:[],t:['단체'],dc:'17:00-19:00',ago:60*30,by:'손님'},
+{id:8,r:'역곡역',n:'남도 백반',c:'한식 백반',tel:'000-0000-0108',h:'11:00-15:00',b:null,off:[6,0],t:['혼밥'],ago:180,by:'사장님'},
+{id:9,r:'역곡역',n:'역곡 닭한마리',c:'닭요리',tel:'000-0000-0109',h:'11:30-22:00',b:'15:00-17:00',off:[],t:['밥반주','단체'],ago:60*10,by:'손님',rp:1},
+{id:10,r:'역곡역',n:'옛날 짜장',c:'중식',tel:'000-0000-0110',h:'11:00-21:00',b:null,off:[2],t:['혼밥'],ago:60*2,by:'손님',dl:true},
+{id:11,r:'역곡역',n:'동네 분식',c:'분식',tel:'000-0000-0111',h:'09:00-20:00',b:null,off:[0],t:['혼밥'],ago:60*26,by:'손님',dl:true},
+{id:12,r:'역곡역',n:'역곡 막창',c:'고기구이',tel:'000-0000-0112',h:null,off:[],t:['밥반주'],ago:null},
+{id:13,lk:15,r:'역곡역',n:'옛골 추어탕',c:'추어탕',tel:'000-0000-0113',h:null,off:[],t:['혼밥','밥반주'],np:'1979년부터',ago:null},
+{id:14,r:'역곡역',n:'삼대 설렁탕',c:'설렁탕',tel:'000-0000-0114',h:'07:00-21:00',b:null,off:[],t:['혼밥'],np:'1985년부터',ago:60*24*12,by:'손님'},
+{id:21,r:'부천역',n:'부천 뷔페하우스',c:'뷔페',tel:'000-0000-0201',h:'11:30-21:00',b:'15:00-17:00',off:[],t:['단체'],ago:60*24*20,by:'사장님',rp:2},
+{id:22,r:'부천역',n:'역전 곱창',c:'곱창',tel:'000-0000-0202',h:'15:00-02:00',b:null,off:[],t:['밥반주','단체'],dc:'15:00-18:00',ago:70,by:'손님'},
+{id:23,r:'부천역',n:'부천 우동집',c:'일식',tel:'000-0000-0203',h:'11:00-21:30',b:null,off:[],t:['혼밥'],ago:150,by:'손님',dl:true},
+{id:24,lk:5,r:'부천역',n:'시장 순댓국',c:'국밥',tel:'000-0000-0204',h:'06:00-22:00',b:null,off:[],t:['혼밥','밥반주'],ago:30,by:'손님'},
+{id:25,r:'부천역',n:'북부 해물찜',c:'찜·탕',tel:'000-0000-0205',h:'11:00-22:00',b:'15:00-16:30',off:[1],t:['단체','밥반주'],ago:60*5,by:'사장님',dl:true,pub:'지역 공공배달앱'},
+{id:26,r:'부천역',n:'원조 부대찌개',c:'부대찌개',tel:'000-0000-0206',h:null,off:[],t:['밥반주','단체'],np:'1982년부터',ago:null},
+{id:31,lk:3,r:'송내역',n:'송내 생선구이',c:'생선구이',tel:'000-0000-0301',h:'10:30-21:00',b:null,off:[0],t:['혼밥','밥반주'],ago:60*3,by:'손님'},
+{id:32,r:'송내역',n:'송내 호프',c:'호프·치킨',tel:'000-0000-0302',h:'16:00-01:00',b:null,off:[],t:['단체'],dc:'16:00-19:00',ago:60*8,by:'손님',dl:true},
+{id:33,r:'송내역',n:'송내 냉면',c:'냉면',tel:'000-0000-0303',h:'11:00-21:00',b:null,off:[3],t:['혼밥'],ago:60*24*2,by:'손님'},
+{id:15,r:'역곡역',n:'역곡 한정식 담',c:'한정식',tel:'000-0000-0115',h:'11:30-21:30',b:'15:00-17:00',off:[1],t:['상견례','단체','비즈니스'],room:true,ago:null},
+{id:16,r:'역곡역',n:'골목 파스타',c:'양식·파스타',tel:'000-0000-0116',h:'11:30-22:00',b:'15:30-17:00',off:[],t:['데이트'],ago:null},
+{id:27,r:'부천역',n:'부천 한우 정원',c:'한우·한정식',tel:'000-0000-0207',h:'11:30-22:00',b:null,off:[],t:['상견례','단체','데이트','비즈니스'],room:true,ago:null},
+{id:28,r:'부천역',n:'루프탑 비스트로',c:'양식·와인',tel:'000-0000-0208',h:'17:00-24:00',b:null,off:[0],t:['데이트'],ago:null},
+{id:34,r:'송내역',n:'송내 일식 코스',c:'일식 코스',tel:'000-0000-0304',h:'11:30-22:00',b:'15:00-17:30',off:[],t:['상견례','데이트','비즈니스'],room:true,ago:null},
+{id:40,r:'역곡역',n:'역곡 떡볶이',c:'분식',tel:'000-0000-0110',h:'11:00-21:00',b:null,off:[0],t:['혼밥'],dc:'14:00-17:00',dk:'food',dm:'오후 한가한 시간 분식 할인',ago:null},
+{id:41,r:'부천역',n:'역앞 아침 커피',c:'카페',tel:'000-0000-0210',h:'07:00-22:00',b:null,off:[],t:['혼밥'],dc:'07:00-10:00',dk:'food',dm:'아침 커피 할인',ago:null},
+{id:42,r:'송내역',n:'송내 김밥천국집',c:'김밥/분식',tel:'000-0000-0310',h:'06:00-22:00',b:null,off:[],t:['혼밥'],dc:'20:00-22:00',dk:'food',dm:'마감 전 김밥 할인',ago:null},
 ];
 const S=S0.map(x=>(/한식|백반|국밥|찌개|고기구이|막창|곱창|호프|치킨|포차|회|해산물|족발|찜·탕|생선구이|와인/.test(x.c)&&!(x.t||[]).includes('술한잔')?{...x,t:[...(x.t||[]),'술한잔']}:x));
 const LOAD=Date.now();
@@ -296,6 +298,7 @@ const hh=n=>{n=n%1440;return Math.floor(n/60)+'시'+(n%60?' '+(n%60)+'분':'')};
 function nowM(){if(st.tm!=null)return st.tm;const d=new Date();return d.getHours()*60+d.getMinutes()}
 const today=()=>new Date().getDay();
 function inRange(rg,t){const[a,b]=rg.split('-');let s=m(a),e=m(b);if(e<=s)e+=1440;return (t>=s&&t<e)||(t+1440>=s&&t+1440<e)}
+/* ===== [구역 2] 시간·영업 상태 계산 (status, 할인 시간 등) ===== */
 function status(x){
   const t=nowM(),d=today();
   if(!x.h)return{k:'unknown',tx:'영업시간 정보 없음',sb:x.tel&&/\d/.test(x.tel)?'가기 전에 전화해 보세요':'가기 전에 네이버에서 확인해 보세요'};
@@ -327,10 +330,11 @@ function regionShops(){const d=st.reg[2],A=allShops(),base=A.filter(x=>d==='전�
   const la=pts.reduce((a,x)=>a+ +x.lat,0)/pts.length,lo=pts.reduce((a,x)=>a+ +x.lon,0)/pts.length,R0=pts.reduce((m,x)=>Math.max(m,Math.hypot((x.lat-la)*111,(x.lon-lo)*88)),0)+0.3;
   return base.concat(A.filter(x=>x.r!==d&&x.lat&&x.lon&&Math.hypot((x.lat-la)*111,(x.lon-lo)*88)<=Math.min(R0,1.2)).map(x=>(x.nb=1,x)))}
 const dongsOf=(p,g)=>{const v=R[p]&&R[p][g];if(!v)return[];return Array.isArray(v)?v:['전체'].concat(Object.keys(v.k||{}))};
+/* ===== [구역 3] 자료 불러오기: data/regions.json, data/s/<시군구>.json, data/ads.json ===== */
 async function loadGu(){
   if(!REAL)return;const [p,g]=st.reg,v=R[p]&&R[p][g];if(!v){CUR=[];return}
   if(!CACHE[v.c]){LOADING=true;$('#loadbar').hidden=false;CUR=[];try{render()}catch(_){}$('#list').innerHTML='<div class="empty"><b>가게 목록을 불러오는 중이에요</b></div>';
-    try{const r=await fetch('data/s/'+v.c+'.json');if(!r.ok)throw 0;CACHE[v.c]=await r.json()}catch(e){CACHE[v.c]={d:[],np:[]};toast('목록을 못 불러왔어요. 잠시 후 다시 해 주세요')}LOADING=false;$('#loadbar').hidden=true}
+    try{const r=await fetch('data/s/'+v.c+'.json',{cache:'no-cache'});if(!r.ok)throw 0;CACHE[v.c]=await r.json()}catch(e){CACHE[v.c]={d:[],np:[]};toast('목록을 못 불러왔어요. 잠시 후 다시 해 주세요')}LOADING=false;$('#loadbar').hidden=true}
   const j=CACHE[v.c],np=new Set(j.np||[]);CURU=j.u||'';
   const AT=[['혼밥',/김밥|분식|국수|칼국수|국\/탕|찌개|버거|토스트|샌드위치|카레|돈가스|덮밥|일식 면|카페|빵|냉면|마라탕/],['단체',/고기|구이\/찜|곱창|뷔페|횟집|요리 주점|중국집|패밀리|족발/],['밥반주',/백반|국\/탕|찌개|고기|구이\/찜|곱창|횟집|회\/초밥|해산물|족발|전\/부침|복 요리|요리 주점/],['데이트',/파스타|스테이크|경양식|회\/초밥|카페|패밀리/],['술한잔',/백반|한정식|국\/탕|찌개|기타 한식|치킨|피자|마라탕|훠궈|요리 주점|생맥주|호프|횟집|회\/초밥|곱창|돼지고기 구이|소고기 구이|닭\/오리|족발|전\/부침|해산물 구이|포차/]],DLR=/치킨|피자|중국집|족발|보쌈|김밥|분식|버거|마라탕|횟집|회\/초밥/;
   const fm=(n,c)=>(/한정식|코스요리/.test(c)&&!/백반/.test(c))||/한정식|경복궁/.test(n);
@@ -407,6 +411,7 @@ function isSaved(x){return LS.get('saved',[]).some(z=>String(z.id)===String(x.id
 function svBtn(x,big){const on=isSaved(x);return '<span class="sv'+(big?' big':'')+(on?' on':'')+'" role="button" tabindex="0" data-sv="'+esc(x.id)+'" aria-pressed="'+on+'" aria-label="'+(on?'저장 취소':'가게 저장')+'">'+(on?'★':'☆')+(big?(on?' 가게 저장됨':' 가게 저장'):'<small style="display:block;font-size:9px;line-height:1;font-weight:700;margin-top:1px">저장</small>')+'</span>'}
 function toggleSave(id){const x=allShops().find(z=>String(z.id)===String(id));if(!x)return;let a=LS.get('saved',[]);const k=z=>String(z.id)===String(x.id)&&z.reg.join()===st.reg.join();const on=a.some(k);a=on?a.filter(z=>!k(z)):[{id:x.id,n:x.n,c:x.c,reg:st.reg},...a].slice(0,30);LS.set('saved',a);document.querySelectorAll('[data-sv="'+CSS.escape(String(id))+'"]').forEach(e=>{const b=e.classList.contains('big');e.outerHTML=svBtn(x,b)});renderSaved();toast(on?'저장에서 뺐어요':'★ 저장했어요. 첫 화면 \'저장한 가게\'에서 다시 볼 수 있어요')}
 function renderSaved(){const a=LS.get('saved',[]),b=$('#savedbox');if(!b)return;b.hidden=false;b.innerHTML=!a.length?'<div class="box" style="margin:0"><b>☆ 저장한 가게</b> · 아직 없어요<br><span class="hint">가게 카드 오른쪽 위 ☆(가게 저장)을 누르면 여기 모여요. 위쪽 ★은 \'이 동네 저장\'이에요.</span></div>':'<b style="font-size:20px;display:block;margin-bottom:8px">★ 저장한 가게 ('+a.length+')</b><div class="qr">'+a.map((z,i)=>'<button data-svo="'+i+'">'+esc(z.n)+' <span style="font-weight:400;color:var(--mute)">'+esc(z.reg[2]||z.reg[1])+'</span></button>').join('')+'</div>'}
+/* ===== [구역 4] 화면 그리기: 카드·목록·첫 화면(render) ===== */
 function card(x){
   const s=status(x),a=confAgo(x),cc=closedCount(x),stale=!!a&&a.m>60*24*7;
   const tg=[];
@@ -545,6 +550,7 @@ function go(v,fromPop){if(!fromPop&&v!==st.view)hpush(v);st.view=v;document.body
 
 function renderMine(){const ms=LS.get('mine',[]);$('#mine').innerHTML=ms.length?'<div class="sub">내가 등록한 가게</div>'+ms.map(x=>'<div class="box"><b>'+esc(x.n)+'</b> · '+esc(x.r)+' <button class="pill" style="background:var(--red);margin-left:6px" data-del="'+esc(x.id)+'">지우기</button></div>').join(''):''}
 
+/* ===== [구역 5] 버튼·입력 이벤트 ===== */
 /* 이벤트 */
 document.addEventListener('click',e=>{
   const sv=e.target.closest('[data-sv]');if(sv){e.preventDefault();e.stopPropagation();return toggleSave(sv.dataset.sv)}
@@ -597,7 +603,7 @@ document.addEventListener('click',e=>{
     lim.n++;LS.set('lim',lim);
     const r=reps();r[id]=r[id]||{};const k=st.rtype==='closed'?'closed':st.rtype==='open'?'open':'other';(r[id][k]=r[id][k]||[]).push(Date.now());LS.set('reps',r);
     st.rtype=null;renderRT();render();
-    return toast('이 휴대폰에만 저장됐어요 (아직 다른 사람에게 전송되지 않아요)')}
+    return openSheet('<div class="shead"><h2>제보를 저장했어요</h2><button class="x" aria-label="닫기">×</button></div><div class="alert">시범 운영 중이라 <b>이 휴대폰 브라우저에만 임시 저장</b>됐어요. 다른 사람에게는 아직 보이지 않아요. 브라우저 기록을 지우면 함께 지워져요.</div>')}
   if(t.id==='osave'){
     const n=$('#oname').value.trim(),o=$('#oopen').value,c=$('#oclose').value;
     if(!n)return toast('가게 이름을 적어 주세요');if(!o||!c)return toast('여는 시간·닫는 시간을 적어 주세요');
@@ -606,13 +612,13 @@ document.addEventListener('click',e=>{
     if($('#odc').checked){const ds=$('#ods').value,de=$('#ode').value;if(!ds||!de)return toast('할인 시작·끝 시간을 적어 주세요');x.dc=ds+'-'+(de==='00:00'?'24:00':de);x.dk=$('#odk').value;x.dm=$('#odm').value.trim().replace(/\d[\d,]*\s*원/g,'')}
     const ms=LS.get('mine',[]);ms.push(x);LS.set('mine',ms);
     ['oname','ocat','otel','obs','obe','olink'].forEach(i=>$('#'+i).value='');
-    renderMine();render();return toast(st.reg[2]+'에 등록했어요')}
+    renderMine();render();return openSheet('<div class="shead"><h2>'+esc(st.reg[2])+'에 등록했어요</h2><button class="x" aria-label="닫기">×</button></div><div class="alert">시범 운영 중이라 <b>이 휴대폰 브라우저에만 임시 저장</b>됐어요. 다른 사람에게는 보이지 않아요. 브라우저 기록을 지우면 함께 지워져요.</div>')}
   if(t.dataset.del){LS.set('mine',LS.get('mine',[]).filter(x=>x.id!==t.dataset.del));renderMine();return render()}
   if(t.id==='priv')return openSheet('<div class="shead"><h2>개인정보처리방침 (시제품)</h2><button class="x" aria-label="닫기">×</button></div><p>이 시제품은 회원가입·로그인이 없고, 손님의 이름·전화번호·휴대폰 위치를 받지 않아요.</p><div class="box">사장님 등록 양식의 <b>가게 전화번호</b>는 손님이 가게에 연락하라고 적는 가게 정보예요. 시범 기간엔 이 휴대폰에만 저장되고 운영자에게 전송되지 않아요.</div><div class="box">제보·등록·즐겨찾기·나이 확인은 이 휴대폰 브라우저에만 저장되고 운영자에게 전송되지 않아요. 브라우저 기록을 지우면 함께 지워져요.</div><p class="hint">정식 출시 전 개인정보처리방침과 이용약관을 따로 작성해요.</p>');
 });
 $('#shade').addEventListener('click',closeSheet);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();const sv=e.target.closest&&e.target.closest('[data-sv]');if(sv&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();toggleSave(sv.dataset.sv)}});
-if(location.hash==='#test')$('#tsel').hidden=false;
+if(location.hash==='#test'||/[?&]test=1/.test(location.search))$('#tsel').hidden=false;
 $('#tsel').addEventListener('change',e=>{st.tm=e.target.value===''?null:+e.target.value;render()});
 setInterval(()=>{if(st.tm==null)render()},60000);
 $('#q').addEventListener('input',()=>{MORE=60;render()});
@@ -624,7 +630,7 @@ document.addEventListener('input',e=>{if(e.target.id!=='regq')return;const w=e.t
 $('#admail').textContent=['speedlsk','naver.com'].join('@');
 $('#qf').addEventListener('submit',e=>{e.preventDefault();MORE=60;go('res');try{navigator.vibrate&&navigator.vibrate(80)}catch(_){}$('#q').blur()});
 (async()=>{
-  try{const r=await fetch('data/regions.json');if(!r.ok)throw 0;const j=await r.json();if(!Object.keys(j).length)throw 0;R=j;REAL=true;st.ch=new Set();ADS={};try{const ra=await fetch('data/ads.json');if(ra.ok)ADS=await ra.json()}catch(_){}
+  try{const r=await fetch('data/regions.json',{cache:'no-cache'});if(!r.ok)throw 0;const j=await r.json();if(!Object.keys(j).length)throw 0;R=j;REAL=true;st.ch=new Set();ADS={};try{const ra=await fetch('data/ads.json',{cache:'no-cache'});if(ra.ok){const aj=await ra.json();ADS={};if(aj&&typeof aj==='object')for(const k in aj){const L=(Array.isArray(aj[k])?aj[k]:[]).filter(a=>a&&typeof a.n==='string'&&a.n&&(!a.until||/^\d{4}-\d{2}-\d{2}$/.test(a.until)));if(L.length)ADS[k]=L}}}catch(_){}
     const [p,g,d]=st.reg;if(!(R[p]&&R[p][g])){const p0=R['경기']?'경기':Object.keys(R)[0],g0=Object.keys(R[p0]).find(k=>k.includes('부천'))||Object.keys(R[p0])[0];st.reg=[p0,g0,'전체']}
     else if(!dongsOf(p,g).includes(d))st.reg=[p,g,'전체'];
     await loadGu()}catch(e){REAL=false;if(!dongsOf(st.reg[0],st.reg[1]).includes(st.reg[2]))st.reg=['경기','부천시','역곡역']}
@@ -634,7 +640,7 @@ $('#qf').addEventListener('submit',e=>{e.preventDefault();MORE=60;go('res');try{
 </script>
 <script>
 let DIP=null;const STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update().catch(()=>{});setInterval(()=>r.update().catch(()=>{}),30*60*1000)}).catch(()=>{});let had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)toast('새 버전으로 바뀌었어요. 화면을 새로 열면 적용돼요');had=true})}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();DIP=e});
 addEventListener('appinstalled',()=>{DIP=null;toast('골목가게가 홈 화면에 설치됐어요')});
 if(STANDALONE){['instbar'].forEach(i=>{const b=document.getElementById(i);if(b)b.hidden=true})}

@@ -21,6 +21,8 @@ jobs:
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
         run: python scripts/fetch_stores.py
+      - name: 자료 검사 (틀리면 저장 안 함)
+        run: python scripts/validate_data.py
       - name: 바뀐 자료 저장
         run: |
           git config user.name "matjip-data-bot"
