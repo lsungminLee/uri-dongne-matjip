@@ -213,6 +213,7 @@ def main():
         sys.exit(1)
     today = date.today()
     pend = (state.get("partial") or {}).get("sido")
+    errors = []
     todo = sorted(SIDO, key=lambda c: (c[0] != pend, state.get(c[0], "0000-00-00")))
     for codes in todo:
         last = state.get(codes[0])
@@ -226,6 +227,7 @@ def main():
             break
         except Exception as e:  # 한 시도가 실패해도 다른 시도와 기존 파일은 그대로
             print(f"실패 {codes[0]}: {e} (기존 파일 유지, 다음 실행에서 다시 시도)")
+            errors.append(f"{codes[0]}: {str(e)[:200]}")
             continue
         if not rows:
             print(f"자료 없음 {codes[0]}: 기존 파일 유지, 갱신 날짜도 그대로")
@@ -235,6 +237,12 @@ def main():
         json.dump(state, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     baeknyeon()
     build_regions()
+    try:
+        sys.path.insert(0, os.path.dirname(__file__))
+        import build_metadata
+        build_metadata.build(errors=errors, api_calls=calls)
+    except Exception as e:
+        print("metadata.json 만들기 실패:", e)
     print("API 호출:", calls, datetime.now(timezone.utc).isoformat())
 
 

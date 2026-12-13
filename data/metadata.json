@@ -1,0 +1,146 @@
+{
+ "source": "소상공인시장진흥공단 상가(상권)정보",
+ "generated": "2026-12-13T20:36:49+09:00",
+ "total": 815570,
+ "sido": {
+  "11": {
+   "name": "서울",
+   "count": 137173,
+   "files": 25,
+   "data_date": "2026-12-12",
+   "last_ok": "2026-12-12",
+   "prev_count": 137173
+  },
+  "12": {
+   "name": "전남광주통합특별시",
+   "count": 55943,
+   "files": 27,
+   "data_date": "2026-12-12",
+   "last_ok": "2026-12-12",
+   "prev_count": 55943
+  },
+  "26": {
+   "name": "부산",
+   "count": 51676,
+   "files": 16,
+   "data_date": "2026-12-12",
+   "last_ok": "2026-12-12",
+   "prev_count": 51676
+  },
+  "27": {
+   "name": "대구",
+   "count": 36775,
+   "files": 9,
+   "data_date": "2026-12-12",
+   "last_ok": "2026-12-12",
+   "prev_count": 36775
+  },
+  "28": {
+   "name": "인천",
+   "count": 39863,
+   "files": 11,
+   "data_date": "2026-12-12",
+   "last_ok": "2026-12-12",
+   "prev_count": 39863
+  },
+  "30": {
+   "name": "대전",
+   "count": 23052,
+   "files": 5,
+   "data_date": "2026-12-12",
+   "last_ok": "2026-12-12",
+   "prev_count": 23052
+  },
+  "31": {
+   "name": "울산",
+   "count": 18972,
+   "files": 5,
+   "data_date": "2026-12-12",
+   "last_ok": "2026-12-12",
+   "prev_count": 18972
+  },
+  "36": {
+   "name": "세종",
+   "count": 4859,
+   "files": 1,
+   "data_date": "2026-12-12",
+   "last_ok": "2026-12-12",
+   "prev_count": 4859
+  },
+  "41": {
+   "name": "경기",
+   "count": 179020,
+   "files": 47,
+   "data_date": "2026-12-12",
+   "last_ok": "2026-12-12",
+   "prev_count": 179020
+  },
+  "43": {
+   "name": "충북",
+   "count": 30345,
+   "files": 14,
+   "data_date": "2026-12-12",
+   "last_ok": "2026-12-12",
+   "prev_count": 30345
+  },
+  "44": {
+   "name": "충남",
+   "count": 39365,
+   "files": 16,
+   "data_date": "2026-12-12",
+   "last_ok": "2026-12-12",
+   "prev_count": 39365
+  },
+  "47": {
+   "name": "경북",
+   "count": 50913,
+   "files": 23,
+   "data_date": "2026-12-12",
+   "last_ok": "2026-12-12",
+   "prev_count": 50913
+  },
+  "48": {
+   "name": "경남",
+   "count": 61266,
+   "files": 22,
+   "data_date": "2026-12-12",
+   "last_ok": "2026-12-12",
+   "prev_count": 61266
+  },
+  "50": {
+   "name": "제주",
+   "count": 19368,
+   "files": 2,
+   "data_date": "2026-12-12",
+   "last_ok": "2026-12-12",
+   "prev_count": 19368
+  },
+  "51": {
+   "name": "강원",
+   "count": 36893,
+   "files": 18,
+   "data_date": "2026-12-12",
+   "last_ok": "2026-12-12",
+   "prev_count": 36893
+  },
+  "52": {
+   "name": "전북",
+   "count": 30087,
+   "files": 15,
+   "data_date": "2026-12-12",
+   "last_ok": "2026-12-12",
+   "prev_count": 30087
+  }
+ },
+ "last_run": {
+  "at": "2026-12-13T20:36:49+09:00",
+  "errors": [],
+  "api_calls": null
+ },
+ "history": [
+  {
+   "date": "2026-12-13",
+   "total": 815570
+  }
+ ]
+}

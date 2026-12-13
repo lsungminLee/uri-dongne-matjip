@@ -1,9 +1,9 @@
 name: 자료 검사
 on:
   push:
-    paths: ["data/**", "scripts/validate_data.py"]
+    paths: ["data/**", "scripts/**", "index.html"]
   pull_request:
-    paths: ["data/**", "scripts/validate_data.py"]
+    paths: ["data/**", "scripts/**", "index.html"]
   workflow_dispatch: {}
 permissions:
   contents: read
@@ -18,3 +18,5 @@ jobs:
           python-version: "3.12"
       - name: data/*.json 문법·필수 칸 검사
         run: python scripts/validate_data.py
+      - name: 영업시간 계산 시험 (자정 넘김·휴무·브레이크타임·한국 시간)
+        run: node scripts/test_hours.js

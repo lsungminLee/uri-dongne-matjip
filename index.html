@@ -159,6 +159,7 @@ footer button{border:0;background:none;color:var(--blue);text-decoration:underli
 <section class="view on" id="v-find">
   <div id="instbar" style="padding:0 16px 10px"><button class="big" id="inst2" style="width:100%;min-height:40px;padding:6px 12px;font-size:15px;font-weight:700;background:#fff6d6;border:1px solid #e8cf7a;color:#5a4300;display:flex;align-items:center;justify-content:center;gap:8px"><img src="icons/icon-192.png" alt="" style="width:24px;height:24px;border-radius:6px;flex:none">홈 화면에 골목가게 설치하기 (무료)</button></div>
   <form id="qf" style="padding:0 16px 8px;display:flex;gap:8px" onsubmit="return false"><input class="inp" id="q" type="search" enterkeyhint="search" placeholder="가게 이름·음식으로 찾기 (예: 국밥)" aria-label="가게 이름이나 음식으로 찾기" style="flex:1;min-width:0"><button type="submit" id="qbtn" style="flex:none;padding:0 18px;border:0;border-radius:12px;background:#b8271f;color:#fff;font-weight:700;font-size:16px">확인</button></form>
+  <div id="rqs" hidden style="padding:0 16px 6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center"></div>
   <div class="chips" id="chips"></div>
   <div style="padding:0 16px"><button class="big" id="gores" style="width:100%">가게 보기</button><div id="gohint"></div></div>
   <details id="promobox" style="margin:16px 16px 0;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff"><summary style="font-weight:800;font-size:17px;cursor:pointer">골목가게 소개 영상 (35초)</summary><div style="margin-top:8px"><video id="promo" src="video/golmok3.mp4" poster="video/golmok3_first.jpg" muted loop playsinline controls preload="none" style="width:100%;aspect-ratio:16/9;border-radius:16px;background:#000;display:block"></video><p class="hint" style="margin:6px 0 0">▶ 눌러서 재생해요.</p></div></details>
@@ -166,7 +167,7 @@ footer button{border:0;background:none;color:var(--blue);text-decoration:underli
   <div style="padding:16px 16px 0"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><b style="font-size:18px;white-space:nowrap">동네 가게 광고</b><span class="adlbl">광고</span></div><div id="homeads"></div></div>
 </section>
 <section class="view" id="v-res">
-  <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;position:sticky;top:0;background:var(--bg);z-index:6;border-bottom:1px solid var(--line)"><button class="ghost" id="backhome" style="margin:0;width:auto;padding:8px 14px">‹ 처음으로</button><div style="min-width:0;flex:1"><b id="sumt" style="display:block"></b><span id="sumk" class="cat"></span></div></div>
+  <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;position:sticky;top:0;background:var(--bg);z-index:6;border-bottom:1px solid var(--line)"><button class="ghost" id="backhome" style="margin:0;width:auto;padding:8px 14px">‹ 처음으로</button><div style="min-width:0;flex:1"><b id="sumt" style="display:block"></b><span id="sumk" class="cat"></span></div><button class="ghost" id="shareres" aria-label="이 목록 공유하기" style="margin:0;width:auto;flex:none;padding:8px 12px">공유</button></div>
   <div style="display:flex;align-items:center;gap:8px;padding:8px 16px 0"><span id="sums" class="cat" style="flex:1;line-height:1.35;font-size:14px"></span><button class="chip" id="known" style="flex:none;font-size:13px;padding:6px 10px;margin:0" aria-pressed="false">시간 확인된 곳만</button><button class="chip" id="near" style="flex:none;font-size:13px;padding:6px 10px;margin:0" aria-pressed="false">옆 동네도</button></div>
   <div style="display:flex;gap:8px;padding:8px 16px 0"><button class="ghost" id="regbtn2" style="margin:0;width:auto;flex:none;padding:8px 12px;font-size:15px">📍 <span id="regname2"></span> ▾</button><input class="inp" id="q2" type="search" enterkeyhint="search" placeholder="이 목록에서 검색" autocomplete="off" style="flex:1;min-width:0;padding:8px 12px;min-height:44px"></div>
   <p class="note" id="note" style="padding:8px 16px 0">예시 가게입니다. 실제 가게·전화번호가 아니에요.</p>
@@ -210,6 +211,7 @@ footer button{border:0;background:none;color:var(--blue);text-decoration:underli
   </div>
   <label class="f" for="ooff">쉬는 날</label>
   <select class="inp" id="ooff"><option value="">없음</option><option value="1">월요일</option><option value="2">화요일</option><option value="3">수요일</option><option value="4">목요일</option><option value="5">금요일</option><option value="6">토요일</option><option value="0">일요일</option></select>
+  <label class="f" for="ooffd">임시 휴무일 (있으면)</label><input class="inp" type="date" id="ooffd">
   <label class="chk"><input type="checkbox" id="odc"> 할인 시간이 있어요</label>
   <div id="odcbox" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
     <div><label class="f" for="ods">할인 시작</label><input class="inp" type="time" id="ods" value="14:00"></div>
@@ -244,6 +246,7 @@ footer button{border:0;background:none;color:var(--blue);text-decoration:underli
 
 <script>
 {
+var BOOTED=false;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ===== [구역 1] 이 휴대폰 저장(localStorage): 즐겨찾기·저장·제보·등록·좋았어요 — 서버로 보내지 않음 ===== */
@@ -295,26 +298,32 @@ const st={reg:LS.get('reg',['경기','부천시','역곡역']),ch:new Set(),view
 const m=s=>{const[a,b]=s.split(':').map(Number);return a*60+b};
 const hm=n=>{n=((n%1440)+1440)%1440;const h=Math.floor(n/60),mi=n%60;return (h<12?'오전 ':'오후 ')+((h%12)||12)+(mi?':'+String(mi).padStart(2,'0'):'시')};
 const hh=n=>{n=n%1440;return Math.floor(n/60)+'시'+(n%60?' '+(n%60)+'분':'')};
-function nowM(){if(st.tm!=null)return st.tm;const d=new Date();return d.getHours()*60+d.getMinutes()}
-const today=()=>new Date().getDay();
+// 한국 시간(KST, UTC+9) 기준. 휴대폰 시간대 설정이 달라도 한국 시간으로 계산해요.
+function kst(ts){const d=new Date((ts==null?Date.now():ts)+324e5);return{date:d.toISOString().slice(0,10),min:d.getUTCHours()*60+d.getUTCMinutes(),day:d.getUTCDay()}}
+function nowM(){if(st.tm!=null)return st.tm;return kst().min}
+const today=()=>kst().day;
 function inRange(rg,t){const[a,b]=rg.split('-');let s=m(a),e=m(b);if(e<=s)e+=1440;return (t>=s&&t<e)||(t+1440>=s&&t+1440<e)}
 /* ===== [구역 2] 시간·영업 상태 계산 (status, 할인 시간 등) ===== */
 function status(x){
-  const t=nowM(),d=today();
-  if(!x.h)return{k:'unknown',tx:'영업시간 정보 없음',sb:x.tel&&/\d/.test(x.tel)?'가기 전에 전화해 보세요':'가기 전에 네이버에서 확인해 보세요'};
-  if(x.off.includes(d))return{k:'off',tx:'오늘 쉬는 날',sb:''};
-  const[a,b]=x.h.split('-');const s=m(a);let e=m(b);if(e<=s)e+=1440;
-  if(x.b&&inRange(x.b,t))return{k:'break',tx:'지금 쉬는 시간',sb:hh(m(x.b.split('-')[1]))+'에 다시 열어요'};
-  if(inRange(x.h,t)){
-    if(a==='00:00'&&b==='24:00')return{k:'open',tx:'영업 중 · 24시간',sb:''};
-    const tt=t<s?t+1440:t,left=e-tt;
-    return left<=30?{k:'soon',tx:'곧 마감 · '+hh(e)+'까지',sb:left+'분 남음, 주문 마감이 더 빠를 수 있어요'}:{k:'open',tx:'영업 중 · '+hh(e)+'까지',sb:''};
+  const t=nowM(),d=today(),yd=(d+6)%7,off=x.off||[],od=x.offd||[];
+  if(!x.h)return{k:'unknown',tx:'영업 여부 확인 불가',sb:'영업시간 정보가 없어요 · '+(x.tel&&/\d/.test(x.tel)?'가기 전에 전화해 보세요':'가기 전에 네이버에서 확인해 보세요')};
+  const[a,b]=x.h.split('-');const s=m(a);let e=m(b);if(e<=s)e+=1440;const h24=a==='00:00'&&b==='24:00';
+  // 어제 시작한 영업이 자정을 넘겨 이어지는 시간 (어제가 쉬는 날이면 아님)
+  if(!h24&&e>1440&&t<e-1440&&!off.includes(yd)&&!od.includes(kst(Date.now()-864e5).date)){const left=e-1440-t;
+    return left<=30?{k:'soon',tx:'곧 마감 · '+hh(e)+'까지',sb:left+'분 남음'}:{k:'open',tx:'영업시간상 영업 중 · '+hh(e)+'까지',sb:''}}
+  if(od.includes(kst().date))return{k:'off',tx:'오늘 임시 휴무',sb:'사장님이 알린 쉬는 날이에요'};
+  if(off.includes(d))return{k:'off',tx:'오늘 정기 휴무',sb:''};
+  if(x.b&&t>=s&&inRange(x.b,t))return{k:'break',tx:'브레이크타임 (쉬는 시간)',sb:hh(m(x.b.split('-')[1]))+'에 다시 열어요'};
+  if(t>=s&&t<e){
+    if(h24)return{k:'open',tx:'영업시간상 영업 중 · 24시간',sb:''};
+    const left=e-t;
+    return left<=30?{k:'soon',tx:'곧 마감 · '+hh(e)+'까지',sb:left+'분 남음'}:{k:'open',tx:'영업시간상 영업 중 · '+hh(e)+'까지',sb:''};
   }
-  if(t<s)return{k:'before',tx:'아직 안 열었어요',sb:hh(s)+'에 열어요'};
-  return{k:'closed',tx:'영업 끝',sb:''};
+  if(t<s)return{k:'before',tx:'영업 전',sb:hh(s)+'에 열어요'};
+  return{k:'closed',tx:'오늘 영업 종료',sb:''};
 }
 const reps=()=>LS.get('reps',{});
-function closedCount(x){const r=reps()[x.id];const d=new Date().toDateString();return (x.rp||0)+((r&&r.closed||[]).filter(ts=>new Date(ts).toDateString()===d).length)}
+function closedCount(x){const r=reps()[x.id];const d=kst().date;return (x.rp||0)+((r&&r.closed||[]).filter(ts=>kst(ts).date===d).length)}
 function confAgo(x){const r=reps()[x.id];const mine=r&&r.open&&r.open.length?Math.round((Date.now()-r.open[r.open.length-1])/60000):null;
   if(mine!=null)return{m:mine,by:'내가'};return null}
 function agoTx(a,x){if(!a)return x&&x.mine?'내가 등록한 정보 · 확인되지 않음':x&&!x.real?'예시 가게 · 영업 확인 기록 없음':'아직 영업 확인 기록이 없어요';const n=a.m;const w=n<1?'방금':n<60?n+'분 전':n<1440?Math.floor(n/60)+'시간 전':Math.floor(n/1440)+'일 전';return w+' '+a.by+' 영업 확인(이 휴대폰 기록)'}
@@ -351,7 +360,7 @@ let ADS={'경기|부천시|역곡역':[{sid:2,menu:'순대국 · 아침 7시부�
  {sid:40,title:'오후 2~5시 떡볶이 할인, 혼밥 환영',msg:'1인 세트가 있어요. 학생·직장인 간식으로 좋아요.',menus:[{name:'국물 떡볶이',desc:'달지 않고 칼칼한 맛',price:'5,000원'},{name:'1인 세트',desc:'떡볶이+순대+튀김 조금씩',price:'8,000원'}],deals:[{what:'오후 한가한 시간 떡볶이 할인',time:'14:00-17:00',dk:'food'}],extra:['혼밥석 있어요','포장 돼요'],addr:'경기 부천시 역곡동 (예시 주소)',ex:true},
  {sid:4,title:'참숯에 굽는 돼지갈비, 오후 4~6시 할인',msg:'직접 양념한 생갈비예요. 단체 회식 자리 넓어요.',menus:[{name:'양념 돼지갈비',desc:'1인분 250g',price:'16,000원'},{name:'된장찌개',desc:'고기 드시면 공기밥과 함께',price:'3,000원'}],deals:[{what:'이른 저녁 고기 1인분 할인',time:'16:00-18:00',dk:'food'}],extra:['단체 40명까지','주차 가능'],addr:'경기 부천시 역곡동 (예시 주소)',ex:true},
  {sid:1,title:'오늘 들어온 활어로 바로 떠 드려요',msg:'단체 모임 방 있어요. 예약하면 자리 잡아 드려요.',menus:[{name:'모둠회 (중)',desc:'광어·우럭·연어 등 3~4인',price:'50,000원'},{name:'매운탕',desc:'회 드시면 서비스',price:''}],deals:[{what:'낮 시간 술 할인',time:'10:00-17:00',dk:'drink'}],extra:['단체 30명까지','주차 가능'],addr:'경기 부천시 역곡동 (예시 주소)',ex:true}]};
-function adsFor(){const[p,g,d]=st.reg,td=new Date().toISOString().slice(0,10);return (ADS[p+'|'+g+'|'+d]||[]).concat(ADS[p+'|'+g]||[]).filter(a=>!a.until||a.until>=td)}
+function adsFor(){const[p,g,d]=st.reg,td=kst().date;return (ADS[p+'|'+g+'|'+d]||[]).concat(ADS[p+'|'+g]||[]).filter(a=>!a.until||a.until>=td)}
 function adsMatched(qq){const l=adsFor().map((a,i)=>({a,i,x:adShop(a)}));const sc=o=>{const x=o.x,t=(x.n+' '+(x.c||'')+' '+(x.title||'')+' '+(x.menus||[]).map(m=>m.name).join(' '));let v=0;if(st.kind&&kindOf(x.c)===st.kind)v+=10;if(qq&&t.includes(qq))v+=10;for(const c of st.ch){if(c==='dc'&&(x.deals||[]).length)v+=5;else if((x.t||[]).includes(c))v+=4;else if(c==='dl'&&x.dl)v+=4}if((x.deals||[]).some(d=>d.dk!=='drink'))v+=1;return v};return l.map(o=>Object.assign(o,{v:sc(o)})).sort((p,q)=>q.v-p.v||p.i-q.i)}
 let NOD=new Set(),ADI=0,ADFROM='find';function adFor(){const l=adsFor();return l[ADI]||l[0]||null}
 function adShop(a){const b=a.sid!=null?allShops().find(x=>String(x.id)===String(a.sid))||{}:{};return Object.assign({off:[]},b,a)}
@@ -438,8 +447,19 @@ function shopSearch(){const q=$('#rshopq').value.trim();$('#rshop').value='';if(
   const r=regionShops().filter(x=>x.n.includes(q)).slice(0,8);
   $('#rshoplist').innerHTML=r.length?r.map(x=>'<button class="ghost" data-pick="'+esc(x.id)+'" style="margin:0;text-align:left">'+esc(x.n)+' <span class="hint">'+esc(x.c)+' · '+esc(shortAddr(x))+'</span></button>').join(''):'<p class="hint">이 동네에서 \''+esc(q)+'\' 가게를 못 찾았어요. 동네가 맞는지 확인해 주세요.</p>'}
 function faqGo(ks){const ok=ks.filter(k=>!NOD.has(k)),no=ks.filter(k=>NOD.has(k));st.kind='';st.ch=new Set(ok);if($('#q'))$('#q').value='';MORE=60;go('res');if(no.length)toast('이 동네는 아직 \''+no.map(k=>CH.find(c=>c[0]===k)[1]).join('·')+'\' 정보가 있는 가게가 없어서 전체를 보여 드려요')}
+/* 지역 주소(URL): ?r=시도|시군구|동&q=검색어 — 공유·즐겨찾기한 주소로 바로 그 동네가 열려요 */
+function shareURL(){const u=new URL(location.href);u.search='';u.hash='';const q=($('#q')&&$('#q').value||'').trim();u.searchParams.set('r',st.reg.join('|'));if(q)u.searchParams.set('q',q);return u.toString()}
+function syncURL(){const [p,g,d]=st.reg,q=($('#q')&&$('#q').value||'').trim();try{document.title=(q?q+' · ':'')+(d==='전체'?g:d+' ('+g+')')+' 가게 찾기 · 골목가게'}catch(_){}
+  if(!BOOTED||!/^https?:/.test(location.protocol))return;try{const u=new URL(location.href);u.searchParams.set('r',st.reg.join('|'));if(q)u.searchParams.set('q',q);else u.searchParams.delete('q');const nu=u.pathname+u.search+u.hash;if(nu!==location.pathname+location.search+location.hash)history.replaceState(history.state,'',nu)}catch(_){}}
+function urlReg(){try{const u=new URL(location.href),r=(u.searchParams.get('r')||'').split('|');if(r.length<2)return null;const p=r[0],g=r[1],d=r[2]||'전체';if(!(R[p]&&R[p][g]))return null;return [p,g,dongsOf(p,g).includes(d)?d:'전체']}catch(_){return null}}
+/* 최근 검색어 (이 휴대폰에만, 최대 6개) */
+function addRQ(q){q=(q||'').trim().slice(0,20);if(!q)return;LS.set('rq',[q].concat(LS.get('rq',[]).filter(x=>x!==q)).slice(0,6))}
+function renderRQ(){const o=$('#rqs');if(!o)return;const l=LS.get('rq',[]);o.hidden=!l.length;o.innerHTML=l.length?'<span class="cat" style="font-size:13px">최근 검색</span>'+l.map(w=>'<button class="chip" data-rq="'+esc(w)+'" style="margin:0;font-size:13px;padding:5px 10px">'+esc(w)+'</button>').join('')+'<button class="chip" id="rqclr" style="margin:0;font-size:12px;padding:5px 8px;color:var(--mute)" aria-label="최근 검색어 지우기">지우기</button>':''}
+async function shareRes(){const url=shareURL(),[p,g,d]=st.reg,q=($('#q').value||'').trim(),title='골목가게 · '+(d==='전체'?g:d)+(q?' '+q:'')+' 가게';
+  try{if(navigator.share){await navigator.share({title,text:title,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(url);toast('주소를 복사했어요. 카톡 등에 붙여넣어 보내세요')}catch(_){openSheet('<div class="shead"><h2>이 목록 주소</h2><button class="x" aria-label="닫기">×</button></div><p class="hint">아래 주소를 길게 눌러 복사하세요.</p><textarea class="inp" readonly style="width:100%;min-height:90px">'+esc(url)+'</textarea>')}}
 function render(){
-  const [p,g,d]=st.reg;
+  const [p,g,d]=st.reg;syncURL();renderRQ();
   $('#regsub').textContent=pName(p,g)+' '+g;if($('#regname2'))$('#regname2').textContent=d==='전체'?g:d;if($('#q2')&&document.activeElement!==$('#q2'))$('#q2').value=$('#q').value;$('#regname').textContent=d;
   const fav=LS.get('fav',[]);$('#fav').setAttribute('aria-pressed',fav.some(f=>f.join()===st.reg.join())?'true':'false');
   const t=nowM();$('#clock').textContent=(st.tm!=null?'시험 시각 ':'지금 ')+hm(t)+' 기준';
@@ -505,7 +525,7 @@ function detail(id){
   if(cc>=2)h+='<div class="alert"><b>헛걸음 주의</b> · 오늘 '+cc+'명이 "닫혀 있었다"고 알려줬어요. 가기 전에 꼭 확인해 보세요.'+ex+'</div>';
   h+='<div class="sub">영업시간</div><table class="hrs"><tr><td>영업</td><td>'+(x.h?(x.h==='00:00-24:00'?'24시간':x.h.replace('-',' ~ ')):'정보 없음')+'</td></tr>'+
      '<tr><td>쉬는 시간</td><td>'+(x.h?(x.b?x.b.replace('-',' ~ '):'없음'):'정보 없음')+'</td></tr>'+
-     '<tr><td>쉬는 날</td><td>'+(x.h?(x.off.length?x.off.map(i=>days[i]+'요일').join(', '):'없음'):'정보 없음')+'</td></tr></table>';
+     '<tr><td>쉬는 날</td><td>'+(x.h?(x.off.length?x.off.map(i=>days[i]+'요일').join(', '):'없음'):'정보 없음')+'</td></tr>'+((x.offd||[]).length?'<tr><td>임시 휴무</td><td>'+x.offd.map(esc).join(', ')+'</td></tr>':'')+'</table><p class="hint" style="margin:4px 0 0;font-size:12px">영업 상태는 적힌 영업시간으로 계산한 거예요(한국 시간 기준). 실제와 다를 수 있어요.</p>';
   if(x.dc&&dcShow(x))h+='<div class="box"><b>'+dcTx(x)+'</b>'+(dcNow(x)?' · <b style="color:#b8271f">지금 할인 중</b>':'')+(x.dm?'<br>'+esc(x.dm):'')+(x.dk==='food'?'':'<br><span class="drink">시범 기간에는 술 가격은 표시하지 않아요. 지나친 음주는 건강을 해칩니다.</span>')+'</div>';
   else if(x.dc)h+='<div class="box">주류 할인 정보는 만 19세 이상만 볼 수 있어요. <button class="ghost" id="adultbtn">나이 확인하고 보기</button></div>';
   if(x.np)h+='<div class="box"><b>노포 · '+esc(x.np)+'</b><br>'+(x.real?'정부가 지정한 백년가게 목록에 있는 가게예요.':'오래되고 맛있다는 평이 쌓인 가게예요(예시).')+' 백년가게 지정은 맛을 보증하지 않아요. 영업시간이 바뀌었을 수 있으니 가기 전에 확인해 보세요.</div>';
@@ -516,9 +536,12 @@ function detail(id){
      '<button data-rep="'+esc(x.id)+'">제보하기</button></div>';
   if(!x.dl&&x.dla)h+='<div class="sub">배달</div><p class="hint" style="margin:0">배달이 많은 업종이에요. 배달 여부는 아직 확인되지 않았어요. 전화로 물어보거나 배달앱에서 가게 이름으로 찾아보세요.</p>';
   if(x.dl)h+='<div class="sub">배달</div><p class="hint" style="margin:0">전화 주문이 가장 확실해요(가게에 수수료가 없어요). 배달앱은 가게 이름을 복사해 두고 열어서 검색하세요.</p>'+(x.pub?'<div class="box">'+esc(x.pub)+'에도 있어요. 수수료가 낮은 배달앱이라 사장님께 도움이 돼요.</div>':'')+'<div class="acts">'+(x.link?'<a class="call" href="'+esc(x.link)+'" target="_blank" rel="noopener">배달앱에서 이 가게 보기</a>':'')+'<button id="cpy" data-n="'+esc(x.n)+'">가게 이름 복사</button><a href="https://www.baemin.com" target="_blank" rel="noopener">배달의민족 열기</a><a href="https://www.coupangeats.com" target="_blank" rel="noopener">쿠팡이츠 열기</a><a href="https://www.yogiyo.co.kr" target="_blank" rel="noopener">요기요 열기</a></div>';
+  {const ex0=!x.real&&!x.mine,src=x.real?'공공데이터 (소상공인시장진흥공단 상가정보)':x.mine?'사장님 직접 등록 (이 휴대폰에만 저장)':'예시 가게 (실제 가게 아님)',
+    hs=!x.h?'없음 (정보 확인 필요)':x.vf?'운영자 확인 완료':x.mine?'사장님 직접 등록 (확인 안 됨)':ex0?'예시':(x.hs||'정보 확인 필요'),
+    tr=ex0?'예시':x.vf?'높음 (운영자 확인)':x.h?'보통 (확인 안 된 정보)':'낮음 (영업시간 모름)';
+  h+='<div class="sub">정보 출처 · 믿을 만한 정도</div><table class="hrs"><tr><td>가게 정보</td><td>'+src+'</td></tr>'+(x.real?'<tr><td>자료 기준일</td><td>'+(CURU?esc(CURU)+' 갱신':'알 수 없음')+'</td></tr>':'')+'<tr><td>영업시간</td><td>'+hs+'</td></tr><tr><td>마지막 영업 확인</td><td>'+(a?agoTx(a,x):'기록 없음')+'</td></tr><tr><td>믿을 만한 정도</td><td>'+tr+'</td></tr></table><p class="hint" style="margin:4px 0 0;font-size:12px">'+(ex0?'예시 가게입니다. 실제 가게·전화번호가 아니에요.':'실제 영업 여부는 다를 수 있어요. 틀린 곳은 제보하거나 고쳐 달라고 알려 주세요.')+'</p>'}
   h+='<button class="adband" data-mail="1" style="margin-top:14px"><span><span class="adlbl">광고</span> 사장님 소식 자리 (시범 중 비어 있음)</span><b style="color:#b8271f;white-space:nowrap">문의 ›</b></button>';
   h+='<div class="sub">사장님이세요?</div><p class="hint" style="margin:0">잘못된 정보나 제보는 고치거나 가려 달라고 요청할 수 있어요. 요청은 메일로 보내 주세요: <b>speedlsk@naver.com</b></p><button class="ghost" data-fix="1">고쳐 달라고 메일 보내기</button><button class="ghost" data-v2="own">영업시간 직접 올리기</button>';
-  h+='<p class="note" style="margin:14px 0 0">'+(x.real?'출처: 소상공인시장진흥공단 상가(상권)정보'+(CURU?' ('+esc(CURU)+' 갱신)':'')+'. 실제 영업 여부는 다를 수 있어요.':x.mine?'내가 등록한 가게예요(이 휴대폰에만 저장).':'예시 가게입니다. 실제 가게·전화번호가 아니에요.')+'</p>';
   openSheet(h);$('#sheet').dataset.k='det';$('#sheet').dataset.id=x.id;
 }
 function adultSheet(after){
@@ -534,7 +557,7 @@ const FQ=[
 ['오래된 맛집(노포)은요?',()=>{faqGo(['np']);toast('노포는 가기 전에 확인해 보세요')}],
 ['배달되는 곳은요?',()=>{faqGo(['dl'])}],
 ['가게가 닫혀 있었어요',()=>{st.rtype='closed';go('rep')}],
-['영업시간 정보가 없어요',()=>ans('영업시간이 없는 가게는 카드에 "영업시간 정보 없음"이라고 나와요. 가게 화면의 <b>네이버에서 전화번호·영업시간 확인</b> 버튼으로 찾아보세요. 확인하셨다면 <b>제보하기 → 시간 바뀜</b>으로 알려 주세요. 다음 사람이 헛걸음하지 않아요.<button class="ghost" id="a-rep">시간 알려주기(제보)</button>')],
+['영업시간 정보가 없어요',()=>ans('영업시간이 없는 가게는 카드에 "영업 여부 확인 불가"라고 나와요. 가게 화면의 <b>네이버에서 전화번호·영업시간 확인</b> 버튼으로 찾아보세요. 확인하셨다면 <b>제보하기 → 시간 바뀜</b>으로 알려 주세요. 다음 사람이 헛걸음하지 않아요.<button class="ghost" id="a-rep">시간 알려주기(제보)</button>')],
 ['사장님인데 가게 등록은요?',()=>go('own')]
 ];
 function ans(h){const e=$('#ans');e.innerHTML=h;e.classList.add('on');e.scrollIntoView({block:'nearest'})}
@@ -569,6 +592,9 @@ document.addEventListener('click',e=>{
   if(t.id==='clearall'){st.ctx='';st.ch=new Set();st.kind='';if($('#q'))$('#q').value='';return render()}
   if(t.id==='dropch'){st.ch=new Set();MORE=60;return render()}
   if(t.id==='gores'){st.ctx='';MORE=60;return go('res')}
+  if(t.id==='shareres')return shareRes();
+  if(t.dataset.rq!=null){$('#q').value=t.dataset.rq;addRQ(t.dataset.rq);st.ctx='';MORE=60;return go('res')}
+  if(t.id==='rqclr'){LS.set('rq',[]);return renderRQ()}
   if(t.id==='backhome')return go('find');
   if(t.id==='adback')return go(ADFROM==='ad'?'find':ADFROM);
   if(t.id==='adultad')return adultSheet(()=>{closeSheet();adPage()});
@@ -608,10 +634,10 @@ document.addEventListener('click',e=>{
     const n=$('#oname').value.trim(),o=$('#oopen').value,c=$('#oclose').value;
     if(!n)return toast('가게 이름을 적어 주세요');if(!o||!c)return toast('여는 시간·닫는 시간을 적어 주세요');
     const bs=$('#obs').value,be=$('#obe').value,off=$('#ooff').value;
-    const x={id:'m'+Date.now(),mine:true,g:st.reg[1],r:st.reg[2]==='전체'?'':st.reg[2],n,c:$('#ocat').value.trim()||'음식점',tel:$('#otel').value.trim()||'번호 없음',h:o+'-'+(c==='00:00'?'24:00':c),b:bs&&be?bs+'-'+be:null,off:off===''?[]:[+off],t:[['ohb','밥반주'],['osg','상견례'],['odt','데이트'],['obz','비즈니스']].filter(([i])=>$('#'+i).checked).map(([,v])=>v),dl:$('#odl').checked||/^https:\/\//.test($('#olink').value.trim()),link:/^https:\/\//.test($('#olink').value.trim())?$('#olink').value.trim():null,ago:null};
+    const x={id:'m'+Date.now(),mine:true,g:st.reg[1],r:st.reg[2]==='전체'?'':st.reg[2],n,c:$('#ocat').value.trim()||'음식점',tel:$('#otel').value.trim()||'번호 없음',h:o+'-'+(c==='00:00'?'24:00':c),b:bs&&be?bs+'-'+be:null,off:off===''?[]:[+off],offd:/^\d{4}-\d\d-\d\d$/.test($('#ooffd').value)?[$('#ooffd').value]:[],t:[['ohb','밥반주'],['osg','상견례'],['odt','데이트'],['obz','비즈니스']].filter(([i])=>$('#'+i).checked).map(([,v])=>v),dl:$('#odl').checked||/^https:\/\//.test($('#olink').value.trim()),link:/^https:\/\//.test($('#olink').value.trim())?$('#olink').value.trim():null,ago:null};
     if($('#odc').checked){const ds=$('#ods').value,de=$('#ode').value;if(!ds||!de)return toast('할인 시작·끝 시간을 적어 주세요');x.dc=ds+'-'+(de==='00:00'?'24:00':de);x.dk=$('#odk').value;x.dm=$('#odm').value.trim().replace(/\d[\d,]*\s*원/g,'')}
     const ms=LS.get('mine',[]);ms.push(x);LS.set('mine',ms);
-    ['oname','ocat','otel','obs','obe','olink'].forEach(i=>$('#'+i).value='');
+    ['oname','ocat','otel','obs','obe','olink','ooffd'].forEach(i=>$('#'+i).value='');
     renderMine();render();return openSheet('<div class="shead"><h2>'+esc(st.reg[2])+'에 등록했어요</h2><button class="x" aria-label="닫기">×</button></div><div class="alert">시범 운영 중이라 <b>이 휴대폰 브라우저에만 임시 저장</b>됐어요. 다른 사람에게는 보이지 않아요. 브라우저 기록을 지우면 함께 지워져요.</div>')}
   if(t.dataset.del){LS.set('mine',LS.get('mine',[]).filter(x=>x.id!==t.dataset.del));renderMine();return render()}
   if(t.id==='priv')return openSheet('<div class="shead"><h2>개인정보처리방침 (시제품)</h2><button class="x" aria-label="닫기">×</button></div><p>이 시제품은 회원가입·로그인이 없고, 손님의 이름·전화번호·휴대폰 위치를 받지 않아요.</p><div class="box">사장님 등록 양식의 <b>가게 전화번호</b>는 손님이 가게에 연락하라고 적는 가게 정보예요. 시범 기간엔 이 휴대폰에만 저장되고 운영자에게 전송되지 않아요.</div><div class="box">제보·등록·즐겨찾기·나이 확인은 이 휴대폰 브라우저에만 저장되고 운영자에게 전송되지 않아요. 브라우저 기록을 지우면 함께 지워져요.</div><p class="hint">정식 출시 전 개인정보처리방침과 이용약관을 따로 작성해요.</p>');
@@ -628,13 +654,15 @@ document.addEventListener('input',e=>{if(e.target.id!=='regq')return;const w=e.t
   for(const p of Object.keys(R))for(const g of Object.keys(R[p])){const pn=p===MP?pName(p,g):p;for(const d of dongsOf(p,g)){const full=(pn+g+(d==='전체'?'':d)).replace(/\s/g,'');if((d==='전체'?(pn+g):(d+g)).includes(w)||full.includes(w)){out.push([p,g,d]);if(out.length>=40)break}}}
   o.innerHTML=out.length?out.map(r=>'<button data-d="'+esc(r[2])+'" data-g="'+esc(r[1])+'" data-p="'+esc(r[0])+'">'+esc(r[2]==='전체'?r[1]+' 전체':r[2])+' <small style="font-weight:400;color:var(--mute)">'+esc(r[2]==='전체'?pName(r[0],r[1]):r[1])+'</small></button>').join(''):'<p class="hint">"'+esc(w)+'"와 맞는 지역이 없어요.</p>'});
 $('#admail').textContent=['speedlsk','naver.com'].join('@');
-$('#qf').addEventListener('submit',e=>{e.preventDefault();MORE=60;go('res');try{navigator.vibrate&&navigator.vibrate(80)}catch(_){}$('#q').blur()});
+$('#qf').addEventListener('submit',e=>{e.preventDefault();addRQ($('#q').value);MORE=60;go('res');try{navigator.vibrate&&navigator.vibrate(80)}catch(_){}$('#q').blur()});
 (async()=>{
   try{const r=await fetch('data/regions.json',{cache:'no-cache'});if(!r.ok)throw 0;const j=await r.json();if(!Object.keys(j).length)throw 0;R=j;REAL=true;st.ch=new Set();ADS={};try{const ra=await fetch('data/ads.json',{cache:'no-cache'});if(ra.ok){const aj=await ra.json();ADS={};if(aj&&typeof aj==='object')for(const k in aj){const L=(Array.isArray(aj[k])?aj[k]:[]).filter(a=>a&&typeof a.n==='string'&&a.n&&(!a.until||/^\d{4}-\d{2}-\d{2}$/.test(a.until)));if(L.length)ADS[k]=L}}}catch(_){}
     const [p,g,d]=st.reg;if(!(R[p]&&R[p][g])){const p0=R['경기']?'경기':Object.keys(R)[0],g0=Object.keys(R[p0]).find(k=>k.includes('부천'))||Object.keys(R[p0])[0];st.reg=[p0,g0,'전체']}
     else if(!dongsOf(p,g).includes(d))st.reg=[p,g,'전체'];
+    {const ur=urlReg();if(ur)st.reg=ur}
     await loadGu()}catch(e){REAL=false;if(!dongsOf(st.reg[0],st.reg[1]).includes(st.reg[2]))st.reg=['경기','부천시','역곡역']}
-  render();
+  {let uq='';try{uq=(new URL(location.href).searchParams.get('q')||'').trim().slice(0,30)}catch(_){}if(uq){$('#q').value=uq;go('res')}}
+  BOOTED=true;render();
 })();
 }
 </script>
