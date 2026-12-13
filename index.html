@@ -11,6 +11,11 @@
 <meta property="og:image" content="https://lsungminlee.github.io/uri-dongne-matjip/video/og2.jpg">
 <meta property="og:url" content="https://lsungminlee.github.io/uri-dongne-matjip/">
 <meta name="theme-color" content="#b8271f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="골목가게">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b8271f'/%3E%3Cpath d='M32 10c-9 0-16 7-16 16 0 12 16 28 16 28s16-16 16-28c0-9-7-16-16-16z' fill='%23fff'/%3E%3Ccircle cx='32' cy='26' r='6' fill='%23b8271f'/%3E%3C/svg%3E">
 <meta name="claude:search" content="휴대폰 화면용 동네 맛집 찾기 웹 시제품입니다. 지역을 골라 지금 문 연 가게, 영업 확인 기록, 닫힘 제보, 할인 시간 있는 가게, 노포, 배달 가능 가게를 버튼으로 걸러 봅니다. 먹음직스러운 한식 사진을 깐 상단과 큰 글씨 목록 카드, 아래 메뉴 4개로 된 앱 화면입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -129,7 +134,7 @@ footer button{border:0;background:none;color:var(--blue);text-decoration:underli
 <body>
 <div class="app">
 <header>
-  <div class="brand"><div><h1>골목가게</h1><div class="tagl">동네 가게 찾기 · 시범</div></div><button class="pill" id="pv">시제품</button></div>
+  <div class="brand"><div><h1>골목가게</h1><div class="tagl">동네 가게 찾기 · 시범</div></div><div style="display:flex;gap:6px"><button class="pill" id="inst" style="background:#ffd34d;color:#1a1614;font-weight:800">📲 앱 설치</button><button class="pill" id="pv">시제품</button></div></div>
   <div class="reg">
     <button class="regbtn" id="regbtn" aria-label="지역 고르기">
       <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="#d9342b"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>
@@ -624,6 +629,27 @@ $('#qf').addEventListener('submit',e=>{e.preventDefault();MORE=60;go('res');try{
   render();
 })();
 }
+</script>
+<script>
+let DIP=null;const STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();DIP=e});
+addEventListener('appinstalled',()=>{DIP=null;toast('골목가게가 홈 화면에 설치됐어요')});
+if(STANDALONE){const b=document.getElementById('inst');if(b)b.hidden=true}
+function installSheet(){const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua),sam=/SamsungBrowser/.test(ua),kakao=/KAKAOTALK/i.test(ua),naver=/NAVER\(/.test(ua);
+ let h='<div class="shead"><h2>📲 골목가게 앱 설치</h2><button class="x" aria-label="닫기">×</button></div><div style="display:flex;gap:12px;align-items:center;margin-bottom:10px"><img src="icons/icon-192.png" alt="" width="64" height="64" style="border-radius:14px;flex:none;width:64px;height:64px"><p style="margin:0">홈 화면에 아이콘이 생기고, 앱처럼 바로 열려요. <b>무료</b>이고 로그인도 필요 없어요.</p></div>';
+ if(STANDALONE)h+='<div class="box">이미 앱으로 열려 있어요. 설치가 끝났어요 👍</div>';
+ else if(kakao||naver)h+='<div class="alert">카카오톡·네이버 앱 안에서는 설치가 안 돼요. 오른쪽 위(또는 아래) <b>⋮ 메뉴 → 다른 브라우저로 열기</b>를 누른 뒤, 크롬(아이폰은 사파리)에서 다시 설치해 주세요.</div>';
+ else if(DIP)h+='<button class="big" id="instgo">지금 설치하기</button>';
+ h+='<div class="sub">안드로이드 (크롬)</div><p class="hint" style="margin:0">오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b> 또는 <b>앱 설치</b> → <b>설치</b></p>';
+ h+='<div class="sub">삼성 인터넷</div><p class="hint" style="margin:0">아래 <b>≡</b> → <b>현재 페이지 추가</b> → <b>홈 화면</b></p>';
+ h+='<div class="sub">아이폰 (사파리)</div><p class="hint" style="margin:0">아래 가운데 <b>공유 버튼(□↑)</b> → <b>홈 화면에 추가</b> → <b>추가</b></p>';
+ h+='<p class="note" style="margin-top:12px">플레이스토어 앱은 준비 중이에요. 지금은 웹앱으로 설치돼요.</p>';
+ openSheet(h)}
+document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.id==='inst'){if(DIP&&!STANDALONE){DIP.prompt();const r=await DIP.userChoice.catch(()=>null);DIP=null;if(r&&r.outcome==='accepted')return;}return installSheet()}
+ if(t.id==='instgo'&&DIP){DIP.prompt();await DIP.userChoice.catch(()=>null);DIP=null;closeSheet()}});
+if(/[?&]install=1/.test(location.search))setTimeout(installSheet,800);
 </script>
 </body>
 </html>
