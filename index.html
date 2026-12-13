@@ -46,7 +46,7 @@ header .pill{white-space:nowrap;font-size:13px;padding:6px 10px}.brand h1{white-
 .regbtn{flex:1;display:flex;align-items:center;gap:8px;background:#fff;color:#1a1614;border:0;border-radius:14px;padding:10px 14px;min-height:52px;text-align:left;font-weight:700;font-size:18px}
 .regbtn small{display:block;font-weight:500;font-size:13px;color:#6b625c}
 .regbtn svg{flex:none}
-.starl{display:block;background:rgba(0,0,0,.55);border-radius:6px;padding:1px 3px;font-size:10px;line-height:1.15;font-weight:700;margin-top:2px}.star{width:58px;padding:4px 0;background:rgba(0,0,0,.5)!important;border:0;border-radius:14px;background:rgba(0,0,0,.22);color:#fff;display:grid;place-items:center}
+.starl{display:block;color:#fff;text-shadow:0 1px 2px #000;background:rgba(0,0,0,.8);border-radius:6px;padding:1px 3px;font-size:10px;line-height:1.15;font-weight:700;margin-top:2px}.star{width:58px;padding:4px 0;background:rgba(0,0,0,.72)!important;border:0;border-radius:14px;background:rgba(0,0,0,.22);color:#fff;display:grid;place-items:center}
 .star[aria-pressed=true]{background:var(--yel);color:#1a1614}
 .timebar{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px}
 .timebar select{background:rgba(0,0,0,.22);color:#fff;border:0;border-radius:10px;padding:6px 8px;font-size:16px;min-height:36px}
@@ -134,7 +134,7 @@ footer button{border:0;background:none;color:var(--blue);text-decoration:underli
 <body>
 <div class="app">
 <header>
-  <div class="brand"><div><h1>골목가게</h1><div class="tagl">동네 가게 찾기 · 시범</div></div><div style="display:flex;gap:6px"><button class="pill" id="inst" style="background:#ffd34d;color:#1a1614;font-weight:800">📲 앱 설치</button><button class="pill" id="pv">시제품</button></div></div>
+  <div class="brand"><div><h1>골목가게</h1><div class="tagl">동네 가게 찾기 · 시범</div></div><div style="display:flex;gap:6px"><button class="pill" id="pv">시제품</button></div></div>
   <div class="reg">
     <button class="regbtn" id="regbtn" aria-label="지역 고르기">
       <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="#d9342b"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>
@@ -157,7 +157,7 @@ footer button{border:0;background:none;color:var(--blue);text-decoration:underli
 </header>
 
 <section class="view on" id="v-find">
-  <div id="instbar" style="padding:0 16px 10px"><button class="big" id="inst2" style="width:100%;min-height:50px;font-size:17px;background:#ffd34d;color:#1a1614;display:flex;align-items:center;justify-content:center;gap:10px"><img src="icons/icon-192.png" alt="" style="width:34px;height:34px;border-radius:8px;flex:none">골목가게 앱 설치하기 (무료)</button></div>
+  <div id="instbar" style="padding:0 16px 10px"><button class="big" id="inst2" style="width:100%;min-height:40px;padding:6px 12px;font-size:15px;font-weight:700;background:#fff6d6;border:1px solid #e8cf7a;color:#5a4300;display:flex;align-items:center;justify-content:center;gap:8px"><img src="icons/icon-192.png" alt="" style="width:24px;height:24px;border-radius:6px;flex:none">홈 화면에 골목가게 설치하기 (무료)</button></div>
   <form id="qf" style="padding:0 16px 8px;display:flex;gap:8px" onsubmit="return false"><input class="inp" id="q" type="search" enterkeyhint="search" placeholder="가게 이름·음식으로 찾기 (예: 국밥)" aria-label="가게 이름이나 음식으로 찾기" style="flex:1;min-width:0"><button type="submit" id="qbtn" style="flex:none;padding:0 18px;border:0;border-radius:12px;background:#b8271f;color:#fff;font-weight:700;font-size:16px">확인</button></form>
   <div class="chips" id="chips"></div>
   <div style="padding:0 16px"><button class="big" id="gores" style="width:100%">가게 보기</button><div id="gohint"></div></div>
@@ -443,7 +443,7 @@ function render(){
   const all=regionShops(),qq=($('#q')&&$('#q').value||'').trim(),rs0=all.filter(pass).filter(x=>!qq||(x.n+' '+x.c).includes(qq)),rs=rs0.filter(x=>!st.known||x.h).sort((a,b)=>{const sa=status(a).k,sb=status(b).k,shut=k=>k==='closed'||k==='off'?1:0;return (shut(sa)-shut(sb))||(st.ch.has('dc')?(dcNow(b)?1:0)-(dcNow(a)?1:0):0)||(likeN(b)-likeN(a))||((b.np?1:0)-(a.np?1:0))||(order[sa]-order[sb])});
   const lbl=[...(st.kind?[st.kind]:[]),...[...st.ch].map(k=>CH.find(c=>c[0]===k)[1])].join(' + ')||'전체';
   {const op=rs0.filter(x=>['open','soon'].includes(status(x).k)).length,kn=rs0.filter(x=>x.h).length;
-  $('#sumt').textContent=d+(NEARON()?' + 옆 동네':'')+(qq?' · "'+qq+'"':'')+(LOADING?' · 불러오는 중':' · '+rs.length+'곳');$('#sumk').textContent=(st.ctx&&st.view==='res'?'상황별 찾기 › '+st.ctx.replace(/\?$/,'')+' · ':'')+(qq?'검색어 "'+qq+'"'+(lbl==='전체'?'':' + '):'')+(qq&&lbl==='전체'?'':lbl);$('#sums').innerHTML=LOADING?'가게 목록을 <b>불러오는 중</b>…':'영업 중 확인 <b style="color:var(--blue)">'+op+'곳</b> · 시간 확인 '+kn+'곳 · <b>정보 없음 '+(rs0.length-kn)+'곳</b>'+(kn?'':' · <span style="font-size:13px">이 동네는 영업시간 정보를 모으는 중이에요. 가기 전에 확인해 보세요.</span>');$('#known').style.display=kn?'':'none';
+  $('#sumt').textContent=(!LOADING&&REAL&&!kn&&lbl==='전체'&&!qq?'전체 가게 (시간 정보 없음) · ':'')+(d==='전체'?st.reg[1]+' 전체':d)+(NEARON()?' + 옆 동네':'')+(qq?' · "'+qq+'"':'')+(LOADING?' · 불러오는 중':' · '+rs.length+'곳');$('#sumk').textContent=(st.ctx&&st.view==='res'?'상황별 찾기 › '+st.ctx.replace(/\?$/,'')+' · ':'')+(qq?'검색어 "'+qq+'"'+(lbl==='전체'?'':' + '):'')+(qq&&lbl==='전체'?'':lbl);$('#sums').innerHTML=LOADING?'가게 목록을 <b>불러오는 중</b>…':'영업 중 확인 <b style="color:var(--blue)">'+op+'곳</b> · 시간 확인 '+kn+'곳 · <b>정보 없음 '+(rs0.length-kn)+'곳</b>'+(kn?'':' · <span style="font-size:13px">이 동네는 영업시간 정보를 모으는 중이에요. 가기 전에 확인해 보세요.</span>');$('#known').style.display=kn?'':'none';
   $('#known').setAttribute('aria-pressed',!!st.known);$('#near').style.display=REAL&&st.reg[2]!=='전체'?'':'none';$('#near').setAttribute('aria-pressed',!!st.near);$('#near').textContent=st.near?'✓ 옆 동네도':'옆 동네도';$('#known').textContent=st.known?'✓ 시간 확인된 곳만':'시간 확인된 곳만'}
   const AD='';
 
@@ -456,7 +456,7 @@ function render(){
   if(rs0.length===1&&(st.kind||st.ch.size))h+='<div class="empty" style="padding:14px"><b>1곳만 나왔어요</b>조건을 하나 빼 보세요.<button class="big" id="clearall" style="margin-top:10px">조건 모두 끄기</button></div>';
   if(st.ch.has('np')&&rs.length)h+='<p class="drink">노포는 영업시간이 확인되지 않은 곳이 많아요. 가기 전에 확인해 보세요. 백년가게 지정은 맛을 보증하지 않아요.</p>';
   $('#list').innerHTML=h;
-  renderSaved();{const ads=adsFor().slice(0,3);$('#homeads').innerHTML=ads.map((a,i)=>{const x=adShop(a);return '<button class="adslot adfill" data-ad="'+i+'" style="text-align:left;width:100%;font:inherit;cursor:pointer"><b style="font-size:19px">'+esc(x.n)+'</b><span>'+esc(x.title||x.menu||x.c||'')+'</span>'+((x.deals||[]).some(d=>d.dk!=='drink')?'<span class="tag dc" style="align-self:flex-start;margin-top:4px">할인 있음</span>':'')+'<span style="color:#b8271f;font-weight:700;margin-top:4px">눌러서 메뉴·할인·위치 보기 ›</span></button>'}).join('')+(ads.length<3?'<div class="adslot"><b>이 자리에 우리 가게를 알려 보세요</b><span>'+esc(d)+' 손님에게 첫 화면에 보여요. (최대 3곳)</span><button class="ghost" data-mail="1" style="margin-top:8px">광고 자리 문의 · speedlsk@naver.com</button></div>':'');
+  try{renderFaq()}catch(_){}renderSaved();{const ads=adsFor().slice(0,3);$('#homeads').innerHTML=ads.map((a,i)=>{const x=adShop(a);return '<button class="adslot adfill" data-ad="'+i+'" style="text-align:left;width:100%;font:inherit;cursor:pointer"><b style="font-size:19px">'+esc(x.n)+'</b><span>'+esc(x.title||x.menu||x.c||'')+'</span>'+((x.deals||[]).some(d=>d.dk!=='drink')?'<span class="tag dc" style="align-self:flex-start;margin-top:4px">할인 있음</span>':'')+'<span style="color:#b8271f;font-weight:700;margin-top:4px">눌러서 메뉴·할인·위치 보기 ›</span></button>'}).join('')+(ads.length<3?'<button class="adband" data-mail="1" style="margin-top:6px"><span><span class="adlbl">광고</span> 이 자리 비어 있음 (시범)</span><b style="color:#b8271f;white-space:nowrap">문의 ›</b></button>':'');
    {const on=[...(st.kind?[st.kind]:[]),...[...st.ch].map(k=>CH.find(c=>c[0]===k)[1])];$('#gohint').innerHTML=rs0.length===1&&on.length?'<p class="hint" style="margin:8px 0 0">고른 조건(<b>'+esc(on.join(' + '))+'</b>)에 맞는 가게가 1곳뿐이에요. <b>조건을 하나 빼 보세요.</b></p><button class="ghost" id="clearall" style="margin-top:6px">조건 모두 끄기</button>':!rs0.length&&on.length?'<p class="hint" style="margin:8px 0 0">고른 조건(<b>'+esc(on.join(' + '))+'</b>)'+(qq?'과 검색어 \''+esc(qq)+'\'':'')+'에 맞는 가게가 이 동네에 없어요. 조건을 하나 빼 보세요.</p><button class="ghost" id="clearall" style="margin-top:6px">조건 모두 끄기</button>':''}
    $('#gores').textContent=LOADING?'가게 목록 불러오는 중…':(qq?'"'+qq+'" ':'')+(lbl==='전체'?'':lbl+' ')+'가게 보기 ('+rs.length+'곳'+(NEARON()?' · 옆 동네 포함':'')+') ›';
    const a0=ads.length?adShop(ads[(Math.floor(Date.now()/60000))%ads.length]):null;
@@ -511,7 +511,7 @@ function detail(id){
      '<button data-rep="'+esc(x.id)+'">제보하기</button></div>';
   if(!x.dl&&x.dla)h+='<div class="sub">배달</div><p class="hint" style="margin:0">배달이 많은 업종이에요. 배달 여부는 아직 확인되지 않았어요. 전화로 물어보거나 배달앱에서 가게 이름으로 찾아보세요.</p>';
   if(x.dl)h+='<div class="sub">배달</div><p class="hint" style="margin:0">전화 주문이 가장 확실해요(가게에 수수료가 없어요). 배달앱은 가게 이름을 복사해 두고 열어서 검색하세요.</p>'+(x.pub?'<div class="box">'+esc(x.pub)+'에도 있어요. 수수료가 낮은 배달앱이라 사장님께 도움이 돼요.</div>':'')+'<div class="acts">'+(x.link?'<a class="call" href="'+esc(x.link)+'" target="_blank" rel="noopener">배달앱에서 이 가게 보기</a>':'')+'<button id="cpy" data-n="'+esc(x.n)+'">가게 이름 복사</button><a href="https://www.baemin.com" target="_blank" rel="noopener">배달의민족 열기</a><a href="https://www.coupangeats.com" target="_blank" rel="noopener">쿠팡이츠 열기</a><a href="https://www.yogiyo.co.kr" target="_blank" rel="noopener">요기요 열기</a></div>';
-  h+='<div class="adslot" style="margin-top:14px"><div style="display:flex;align-items:center;gap:8px"><b>사장님 소식</b><span class="adlbl">광고</span></div><span>사장님이 돈을 내고 메뉴·오늘의 행사를 올리는 광고 자리예요. 아직 비어 있어요.</span><button class="ghost" data-mail="1" style="margin-top:8px">광고 자리 문의 · speedlsk@naver.com</button></div>';
+  h+='<button class="adband" data-mail="1" style="margin-top:14px"><span><span class="adlbl">광고</span> 사장님 소식 자리 (시범 중 비어 있음)</span><b style="color:#b8271f;white-space:nowrap">문의 ›</b></button>';
   h+='<div class="sub">사장님이세요?</div><p class="hint" style="margin:0">잘못된 정보나 제보는 고치거나 가려 달라고 요청할 수 있어요. 요청은 메일로 보내 주세요: <b>speedlsk@naver.com</b></p><button class="ghost" data-fix="1">고쳐 달라고 메일 보내기</button><button class="ghost" data-v2="own">영업시간 직접 올리기</button>';
   h+='<p class="note" style="margin:14px 0 0">'+(x.real?'출처: 소상공인시장진흥공단 상가(상권)정보'+(CURU?' ('+esc(CURU)+' 갱신)':'')+'. 실제 영업 여부는 다를 수 있어요.':x.mine?'내가 등록한 가게예요(이 휴대폰에만 저장).':'예시 가게입니다. 실제 가게·전화번호가 아니에요.')+'</p>';
   openSheet(h);$('#sheet').dataset.k='det';$('#sheet').dataset.id=x.id;
@@ -533,13 +533,14 @@ const FQ=[
 ['사장님인데 가게 등록은요?',()=>go('own')]
 ];
 function ans(h){const e=$('#ans');e.innerHTML=h;e.classList.add('on');e.scrollIntoView({block:'nearest'})}
-$('#faq').innerHTML=FQ.map((f,i)=>'<button data-q="'+i+'">'+f[0]+'</button>').join('');
+function faqLabel(f,i){if(i===0&&REAL&&!regionShops().some(x=>x.h))return '영업시간 확인 현황은요? (확인 중)';return f[0]}
+function renderFaq(){$('#faq').innerHTML=FQ.map((f,i)=>'<button data-q="'+i+'">'+faqLabel(f,i)+'</button>').join('')}renderFaq();
 
 const RT=[['open','영업 중이었어요'],['closed','닫혀 있었어요'],['dc','할인 정보'],['time','시간 바뀜']];
 function renderRT(){$('#rtype').innerHTML=RT.map(([k,l])=>'<button class="opt" data-t="'+k+'" aria-pressed="'+(st.rtype===k)+'">'+l+'</button>').join('')}
 
 function go(v,fromPop){if(!fromPop&&v!==st.view)hpush(v);st.view=v;document.body.classList.toggle('res-on',v==='res');document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
-  {const nv=v==='res'?'find':v;document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.v===nv)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
+  {const nv=v==='res'?(st.ctx?'faq':'find'):v;document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.v===nv)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
   closeSheet(true);if(v==='rep')renderRT();if(v==='own')renderMine();render();window.scrollTo(0,0)}
 
 function renderMine(){const ms=LS.get('mine',[]);$('#mine').innerHTML=ms.length?'<div class="sub">내가 등록한 가게</div>'+ms.map(x=>'<div class="box"><b>'+esc(x.n)+'</b> · '+esc(x.r)+' <button class="pill" style="background:var(--red);margin-left:6px" data-del="'+esc(x.id)+'">지우기</button></div>').join(''):''}
@@ -578,7 +579,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.p&&$('#sheet').classList.contains('on'))return regionSheet(1,t.dataset.p,null,t.dataset.sub);
   if(t.dataset.v)return go(t.dataset.v);
   if(t.dataset.v2)return go(t.dataset.v2);
-  if(t.dataset.q){$('#ans').classList.remove('on');const f=FQ[+t.dataset.q];const r=f[1]();if(st.view==='res'){st.ctx=f[0];render()}return r}
+  if(t.dataset.q){$('#ans').classList.remove('on');const qi=+t.dataset.q,f=FQ[qi];st.ctx=faqLabel(f,qi);const r=f[1]();if(st.view!=='res')st.ctx='';else render();return r}
   if(t.id==='a-rep'){st.rtype='time';return go('rep')}
   if(t.id==='adultbtn'){const id=$('#sheet').dataset.id;return adultSheet(()=>detail(id))}
   if(t.id==='adultlist')return adultSheet(()=>{closeSheet();render()});
@@ -636,9 +637,9 @@ let DIP=null;const STANDALONE=matchMedia('(display-mode: standalone)').matches||
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();DIP=e});
 addEventListener('appinstalled',()=>{DIP=null;toast('골목가게가 홈 화면에 설치됐어요')});
-if(STANDALONE){['inst','instbar'].forEach(i=>{const b=document.getElementById(i);if(b)b.hidden=true})}
+if(STANDALONE){['instbar'].forEach(i=>{const b=document.getElementById(i);if(b)b.hidden=true})}
 function installSheet(){const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua),sam=/SamsungBrowser/.test(ua),kakao=/KAKAOTALK/i.test(ua),naver=/NAVER\(/.test(ua);
- let h='<div class="shead"><h2>📲 골목가게 앱 설치</h2><button class="x" aria-label="닫기">×</button></div><div style="display:flex;gap:12px;align-items:center;margin-bottom:10px"><img src="icons/icon-192.png" alt="" width="64" height="64" style="border-radius:14px;flex:none;width:64px;height:64px"><p style="margin:0">홈 화면에 아이콘이 생기고, 앱처럼 바로 열려요. <b>무료</b>이고 로그인도 필요 없어요.</p></div>';
+ let h='<div class="shead"><h2>📲 골목가게 설치하기</h2><button class="x" aria-label="닫기">×</button></div><div style="display:flex;gap:12px;align-items:center;margin-bottom:10px"><img src="icons/icon-192.png" alt="" width="64" height="64" style="border-radius:14px;flex:none;width:64px;height:64px"><p style="margin:0">홈 화면에 아이콘이 생기고, 앱처럼 바로 열려요. <b>무료</b>이고 로그인도 필요 없어요.</p></div>';
  if(STANDALONE)h+='<div class="box">이미 앱으로 열려 있어요. 설치가 끝났어요 👍</div>';
  else if(kakao||naver)h+='<div class="alert">카카오톡·네이버 앱 안에서는 설치가 안 돼요. 오른쪽 위(또는 아래) <b>⋮ 메뉴 → 다른 브라우저로 열기</b>를 누른 뒤, 크롬(아이폰은 사파리)에서 다시 설치해 주세요.</div>';
  else if(DIP)h+='<button class="big" id="instgo">지금 설치하기</button>';
