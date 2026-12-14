@@ -166,7 +166,7 @@ footer button{border:0;background:none;color:var(--blue);text-decoration:underli
       <video id="promo" src="video/golmok3.mp4" poster="video/golmok3_first.jpg" muted playsinline preload="none" style="width:100%;aspect-ratio:16/9;display:block;background:#000"></video>
       <span style="position:absolute;left:8px;top:8px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px">골목가게 소개 영상</span>
       <button id="pclose" aria-label="영상 접기" style="position:absolute;right:6px;top:6px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:22px;line-height:1">×</button>
-      <button id="pplay" aria-label="영상 재생" style="position:absolute;inset:0;margin:auto;width:76px;height:76px;border:0;border-radius:50%;background:rgba(184,39,31,.92);color:#fff;font-size:34px;padding-left:6px">▶</button>
+      <button id="pplay" hidden aria-label="영상 재생" style="position:absolute;inset:0;margin:auto;width:150px;height:96px;border:0;border-radius:18px;background:rgba(184,39,31,.94);color:#fff;font-size:30px;font-weight:800;line-height:1.1;box-shadow:0 2px 12px rgba(0,0,0,.4)">▶<br><span style="font-size:16px">눌러서 보기</span></button>
       <button id="psound" style="position:absolute;right:8px;bottom:8px;border:0;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;font-weight:700;padding:6px 10px">🔇 소리 켜기</button>
       <div id="pprog" style="position:absolute;left:0;bottom:0;height:4px;width:0;background:#ffd34d"></div>
     </div>
@@ -732,23 +732,25 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
 if(/[?&]install=1/.test(location.search))setTimeout(installSheet,800);
 </script>
 <script>
-/* 맨 위 소개 영상 띠: 소리 끄고 자동 재생(브라우저가 허락할 때) → 끝나면 작은 띠로 접힘. 하루 한 번만 자동으로 펼침. */
+/* 맨 위 소개 영상 띠: 열 때마다 소리 끄고 자동 재생(브라우저가 허락할 때) → 끝나거나 × 누르면 작은 띠로 접힘.
+   자동 재생이 막히면(절전·데이터 절약 등) 큰 ▶ '눌러서 보기'를 보여 주고, 화면을 처음 만지면 한 번 더 재생을 시도함. */
 (function(){const v=document.getElementById('promo'),big=document.getElementById('pbig'),mini=document.getElementById('pmini'),play=document.getElementById('pplay'),snd=document.getElementById('psound'),prog=document.getElementById('pprog');if(!v)return;
- const day=()=>new Date(Date.now()+324e5).toISOString().slice(0,10),K='golmok_promo_seen';
- const get=()=>{try{return localStorage.getItem(K)}catch(_){return null}},set=()=>{try{localStorage.setItem(K,day())}catch(_){}};
- const setSnd=()=>{snd.textContent=v.muted?'🔇 소리 켜기':'🔊 소리 끄기'};
- function fold(){v.pause();big.hidden=true;mini.hidden=false;set()}
- function start(){play.hidden=true;const p=v.play();if(p&&p.catch)p.catch(()=>{play.hidden=false})}
- function open(){mini.hidden=true;big.hidden=false;v.currentTime=0;start()}
- v.addEventListener('ended',fold);v.addEventListener('pause',()=>{if(!v.ended&&!big.hidden)play.hidden=false});v.addEventListener('play',()=>{play.hidden=true});
+ const setSnd=()=>{snd.textContent=v.muted?'🔇 소리 켜기':'🔊 소리 끄기'};let folded=false;
+ function fold(){folded=true;v.pause();big.hidden=true;mini.hidden=false}
+ function start(){if(folded)return;play.hidden=true;const p=v.play();if(p&&p.catch)p.catch(()=>{play.hidden=false})}
+ function open(){folded=false;mini.hidden=true;big.hidden=false;try{v.currentTime=0}catch(_){}start()}
+ v.addEventListener('ended',fold);v.addEventListener('pause',()=>{if(!v.ended&&!folded)play.hidden=false});v.addEventListener('playing',()=>{play.hidden=true});
  v.addEventListener('timeupdate',()=>{if(v.duration)prog.style.width=(v.currentTime/v.duration*100)+'%'});
  v.addEventListener('click',()=>{if(v.paused)start();else v.pause()});
  play.addEventListener('click',start);document.getElementById('pclose').addEventListener('click',fold);mini.addEventListener('click',open);
  snd.addEventListener('click',()=>{v.muted=!v.muted;setSnd();if(v.paused)start()});setSnd();
- const save=navigator.connection&&navigator.connection.saveData,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(get()===day()){big.hidden=true;mini.hidden=false}
- else if(save||calm){play.hidden=false}
- else{v.preload='auto';start()}
+ const save=navigator.connection&&navigator.connection.saveData;
+ v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.autoplay=!save;
+ if(save){play.hidden=false}else{v.preload='auto';start();
+  // 자동 재생이 막혔으면, 화면을 처음 만질 때 한 번 더 시도
+  const once=e=>{if(e.target.closest&&e.target.closest('#pbanner'))return;removeEventListener('pointerdown',once,true);if(v.paused&&!folded)start()};addEventListener('pointerdown',once,true);
+  // 앱을 다른 화면에 갔다가 돌아왔을 때 멈춰 있으면 다시 재생
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&v.paused&&!folded&&!v.ended&&v.currentTime>0)start()})}
 })();
 </script>
 </body>
