@@ -129,6 +129,9 @@ label.f{display:block;font-weight:700;margin:14px 0 6px}
 .toast.on{display:block}
 footer{padding:8px 16px 20px;font-size:13px;color:var(--mute)}
 footer button{border:0;background:none;color:var(--blue);text-decoration:underline;padding:0;font-size:13px;min-height:32px}
+.rec{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid #f0c9a8;background:#fff8f0;border-radius:14px;padding:10px 12px;margin:6px 0 0;font:inherit;color:inherit;cursor:pointer}
+.rec .em{font-size:26px;flex:none}.rec b{display:block;font-size:16px}.rec span.tx{font-size:14px;color:#5a4636;line-height:1.35}.rec .go{flex:none;color:#b8271f;font-weight:800;white-space:nowrap}
+.recg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.recg .rec{flex-direction:column;align-items:flex-start;margin:0;gap:2px}.recg .rec .em{font-size:22px}.recg .rec b{font-size:15px}.recg .rec span.tx{font-size:13px}
 </style>
 </head>
 <body>
@@ -161,6 +164,7 @@ footer button{border:0;background:none;color:var(--blue);text-decoration:underli
   <form id="qf" style="padding:0 16px 8px;display:flex;gap:8px" onsubmit="return false"><input class="inp" id="q" type="search" enterkeyhint="search" placeholder="가게 이름·음식으로 찾기 (예: 국밥)" aria-label="가게 이름이나 음식으로 찾기" style="flex:1;min-width:0"><button type="submit" id="qbtn" style="flex:none;padding:0 18px;border:0;border-radius:12px;background:#b8271f;color:#fff;font-weight:700;font-size:16px">확인</button></form>
   <div id="rqs" hidden style="padding:0 16px 6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center"></div>
   <div class="chips" id="chips"></div>
+  <div id="recbox" style="padding:0 16px 10px"></div>
   <div style="padding:0 16px"><button class="big" id="gores" style="width:100%">가게 보기</button><div id="gohint"></div></div>
   <details id="promobox" style="margin:16px 16px 0;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff"><summary style="font-weight:800;font-size:17px;cursor:pointer">골목가게 소개 영상 (35초)</summary><div style="margin-top:8px"><video id="promo" src="video/golmok3.mp4" poster="video/golmok3_first.jpg" muted loop playsinline controls preload="none" style="width:100%;aspect-ratio:16/9;border-radius:16px;background:#000;display:block"></video><p class="hint" style="margin:6px 0 0">▶ 눌러서 재생해요.</p></div></details>
   <div id="savedbox" hidden style="padding:16px 16px 0"></div>
@@ -180,6 +184,7 @@ footer button{border:0;background:none;color:var(--blue);text-decoration:underli
 <section class="view" id="v-faq"><div class="pad">
   <h2>상황별 바로 찾기</h2>
   <p class="lead">궁금한 상황을 누르면 맞는 가게 목록이나 안내로 바로 가요.</p>
+  <div id="recfaq" style="margin-bottom:14px"></div>
   <div class="faq" id="faq"></div>
   <div class="ans" id="ans"></div>
 </div></section>
@@ -397,8 +402,35 @@ function adPage(i,fromPop){if(i!=null)ADI=+i;if(!fromPop)hpush('ad');const a=adF
    (a.sid!=null?'<button data-id2="'+esc(a.sid)+'">손님 제보·영업 정보</button>':'')+'</div>';
   h+='<p class="note" style="margin:16px 0 0">이 화면은 사장님이 돈을 내고 올린 광고예요. 내용은 사장님이 직접 적었고, 맛이나 가격을 앱이 보증하지 않아요.'+(x.ex?' (예시 광고 · 실제 가게가 아니에요)':'')+'</p>';
   ADFROM=st.view==='ad'?ADFROM:st.view;$('#adpage').innerHTML=h;st.view='ad';document.body.classList.remove('res-on','adbar-on');document.querySelectorAll('section.view').forEach(v=>v.classList.toggle('on',v.id==='v-ad'));closeSheet(true);window.scrollTo(0,0)}
+/* ===== 상황별 추천 메뉴 (휴대폰 위치 없이, 고른 동네 자료 안에서만 찾음) =====
+   re: 가게 이름·업종에서 찾을 낱말, fb: 없을 때 대신 보여 줄 업종(차례대로), on: 이 상황·업종을 고르면 이 추천이 뜸 */
+const RECS=[
+ {id:'gamja',em:'🍲',t:'감자탕·해장국',tx:'친구끼리 배 채우면서 가볍게 한잔! 감자탕 어때요?',re:/감자탕|해장|뼈다귀|국\/탕|국밥/,fb:['한식'],on:[['술한잔','밥반주'],['술한잔','한식'],['술한잔']]},
+ {id:'sundae',em:'🥣',t:'순대국·김치찌개',tx:'퇴근길 혼밥에 반주 한 잔, 순대국이나 김치찌개 어때요?',re:/순대|국밥|찌개|백반/,fb:['한식'],on:[['혼밥','밥반주'],['혼밥'],['밥반주']]},
+ {id:'hoe',em:'🐟',t:'모둠회·파전',tx:'오늘 저녁 가볍게 한잔, 모둠회나 파전에 막걸리 어때요?',re:/횟집|회\/초밥|해산물|전\/부침|파전|막걸리/,fb:['회·해산물','술집'],on:[['회·해산물'],['술집']]},
+ {id:'gogi',em:'🥩',t:'삼겹살·갈비구이',tx:'여럿이 배부르게! 삼겹살이나 갈비구이 어때요?',re:/돼지고기 구이|소고기 구이|갈비|삼겹|구이\/찜|고기/,fb:['고기'],on:[['단체','고기'],['단체'],['고기']]},
+ {id:'pasta',em:'🍝',t:'파스타·스테이크',tx:'둘이서 분위기 있게, 파스타나 스테이크 어때요?',re:/파스타|스테이크|경양식|이탈리/,fb:['양식'],on:[['데이트'],['양식']]},
+ {id:'hanjeong',em:'🍱',t:'한정식',tx:'어른 모시는 자리엔 조용한 한정식 어때요?',re:/한정식|코스요리/,ex:/백반/,fb:['한식'],on:[['상견례'],['비즈니스']]},
+ {id:'chicken',em:'🍗',t:'치킨·족발 배달',tx:'집에서 편하게, 치킨이나 족발 배달 어때요?',re:/치킨|통닭|족발|보쌈/,fb:['치킨'],on:[['dl'],['치킨']]},
+ {id:'baekban',em:'🍚',t:'백반·국수',tx:'점심은 든든하게, 백반이나 칼국수 어때요?',re:/백반|칼국수|국수|냉면|찌개/,fb:['한식','분식'],on:[['한식']]},
+ {id:'bunsik',em:'🍢',t:'떡볶이·김밥',tx:'출출한 오후엔 떡볶이·김밥 한 접시 어때요?',re:/분식|김밥|떡볶이/,fb:['분식'],on:[['분식']]},
+ {id:'cafe',em:'☕',t:'카페·빵',tx:'식사 뒤엔 커피 한 잔과 빵 어때요?',re:/카페|커피|빵|베이커리|디저트/,fb:['카페·빵'],on:[['카페·빵']]}];
+const recById=id=>RECS.find(r=>r.id===id);
+function recPick(){const sel=new Set([...st.ch].concat(st.kind?[st.kind]:[]));if(!sel.size)return null;let best=null,bs=0;
+  for(const r of RECS)for(const combo of r.on){if(combo.every(k=>sel.has(k))&&combo.length>bs){bs=combo.length;best=r}}return best}
+function recToday(){const t=nowM();const ids=t<600?['gamja','sundae','chicken','cafe']:t<840?['baekban','bunsik','pasta','cafe']:t<1020?['bunsik','cafe','pasta','gogi']:t<1320?['gamja','gogi','hoe','chicken']:['chicken','gamja','hoe','sundae'];return ids.map(recById)}
+const recMatch=r=>x=>r.re.test(x.n||'')||(r.re.test(x.c||'')&&!(r.ex&&r.ex.test(x.c||'')));
+function recBtn(r,grid){return '<button class="rec" data-rec="'+r.id+'"><span class="em" aria-hidden="true">'+r.em+'</span><span style="flex:1;min-width:0"><b>'+r.t+'</b><span class="tx">'+r.tx+'</span></span>'+(grid?'':'<span class="go">가게 보기 ›</span>')+'</button>'}
+function renderRec(){const pk=recPick(),td=recToday(),note='<p class="hint" style="margin:6px 0 0;font-size:12px">지금 고른 동네 가게 중에서 찾아요. 지나친 음주는 건강을 해쳐요.</p>';
+  if($('#recbox'))$('#recbox').innerHTML=pk?'<div class="lbl" style="margin:0">이런 메뉴 어때요?</div>'+recBtn(pk)+note:'<div class="lbl" style="margin:0">오늘의 추천 메뉴</div><div class="recg">'+td.map(r=>recBtn(r,1)).join('')+'</div>'+note;
+  if($('#recfaq'))$('#recfaq').innerHTML='<div class="sub" style="margin-top:0">오늘의 추천 메뉴</div><div class="recg">'+td.map(r=>recBtn(r,1)).join('')+'</div>'+note}
+function recGo(id){const r=recById(id);if(!r)return;const A=regionShops(),fromFaq=st.view==='faq';st.ch=new Set();st.kind='';st.menu='';if($('#q'))$('#q').value='';MORE=60;
+  let msg='';if(A.some(recMatch(r))){st.menu=r.id}
+  else{const k=r.fb.find(k=>A.some(x=>kindOf(x.c)===k));if(k){st.kind=k;msg='이 동네엔 \''+r.t+'\' 가게가 없어서 비슷한 \''+k+'\' 가게를 보여 드려요'}else msg='이 동네엔 \''+r.t+'\' 비슷한 가게도 없어서 전체 가게를 보여 드려요'}
+  st.ctx=fromFaq?'추천 메뉴':'';go('res');render();if(msg)toast(msg)}
 function pass(x){
   if(st.kind&&kindOf(x.c)!==st.kind)return false;
+  if(st.menu){const r=recById(st.menu);if(r&&!recMatch(r)(x))return false}
   for(const c of st.ch){
     if(c==='open'&&!['open','soon'].includes(status(x).k))return false;
     if(c==='nobrk'&&(x.b||!x.h))return false;
@@ -446,7 +478,7 @@ function pickShop(id){const x=allShops().find(z=>String(z.id)===String(id));if(!
 function shopSearch(){const q=$('#rshopq').value.trim();$('#rshop').value='';if(!q){$('#rshoplist').innerHTML='';return}
   const r=regionShops().filter(x=>x.n.includes(q)).slice(0,8);
   $('#rshoplist').innerHTML=r.length?r.map(x=>'<button class="ghost" data-pick="'+esc(x.id)+'" style="margin:0;text-align:left">'+esc(x.n)+' <span class="hint">'+esc(x.c)+' · '+esc(shortAddr(x))+'</span></button>').join(''):'<p class="hint">이 동네에서 \''+esc(q)+'\' 가게를 못 찾았어요. 동네가 맞는지 확인해 주세요.</p>'}
-function faqGo(ks){const ok=ks.filter(k=>!NOD.has(k)),no=ks.filter(k=>NOD.has(k));st.kind='';st.ch=new Set(ok);if($('#q'))$('#q').value='';MORE=60;go('res');if(no.length)toast('이 동네는 아직 \''+no.map(k=>CH.find(c=>c[0]===k)[1]).join('·')+'\' 정보가 있는 가게가 없어서 전체를 보여 드려요')}
+function faqGo(ks){st.menu='';const ok=ks.filter(k=>!NOD.has(k)),no=ks.filter(k=>NOD.has(k));st.kind='';st.ch=new Set(ok);if($('#q'))$('#q').value='';MORE=60;go('res');if(no.length)toast('이 동네는 아직 \''+no.map(k=>CH.find(c=>c[0]===k)[1]).join('·')+'\' 정보가 있는 가게가 없어서 전체를 보여 드려요')}
 /* 지역 주소(URL): ?r=시도|시군구|동&q=검색어 — 공유·즐겨찾기한 주소로 바로 그 동네가 열려요 */
 function shareURL(){const u=new URL(location.href);u.search='';u.hash='';const q=($('#q')&&$('#q').value||'').trim();u.searchParams.set('r',st.reg.join('|'));if(q)u.searchParams.set('q',q);return u.toString()}
 function syncURL(){const [p,g,d]=st.reg,q=($('#q')&&$('#q').value||'').trim();try{document.title=(q?q+' · ':'')+(d==='전체'?g:d+' ('+g+')')+' 가게 찾기 · 골목가게'}catch(_){}
@@ -459,14 +491,14 @@ async function shareRes(){const url=shareURL(),[p,g,d]=st.reg,q=($('#q').value||
   try{if(navigator.share){await navigator.share({title,text:title,url});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(url);toast('주소를 복사했어요. 카톡 등에 붙여넣어 보내세요')}catch(_){openSheet('<div class="shead"><h2>이 목록 주소</h2><button class="x" aria-label="닫기">×</button></div><p class="hint">아래 주소를 길게 눌러 복사하세요.</p><textarea class="inp" readonly style="width:100%;min-height:90px">'+esc(url)+'</textarea>')}}
 function render(){
-  const [p,g,d]=st.reg;syncURL();renderRQ();
+  const [p,g,d]=st.reg;syncURL();renderRQ();try{renderRec()}catch(_){}
   $('#regsub').textContent=pName(p,g)+' '+g;if($('#regname2'))$('#regname2').textContent=d==='전체'?g:d;if($('#q2')&&document.activeElement!==$('#q2'))$('#q2').value=$('#q').value;$('#regname').textContent=d;
   const fav=LS.get('fav',[]);$('#fav').setAttribute('aria-pressed',fav.some(f=>f.join()===st.reg.join())?'true':'false');
   const t=nowM();$('#clock').textContent=(st.tm!=null?'시험 시각 ':'지금 ')+hm(t)+' 기준';
   {const L=Object.fromEntries(CH),allR=regionShops(),has=k=>{const sv=st.ch,sk=st.kind;st.ch=new Set([k]);st.kind='';const r=allR.some(pass);st.ch=sv;st.kind=sk;return r};NOD=new Set(REAL?Object.keys(L).filter(k=>k!=='open'&&!has(k)):[]);
   const b=k=>'<button class="chip'+(NOD.has(k)&&!st.ch.has(k)?' nodata':'')+'" data-c="'+k+'" aria-pressed="'+st.ch.has(k)+'">'+L[k]+(NOD.has(k)&&!st.ch.has(k)?'<small style="display:block;font-size:10px;font-weight:500">준비 중</small>':'')+'</button>';$('#chips').innerHTML='<div class="lbl">누구와 · 어떤 상황인가요</div><div class="row top">'+['술한잔','dl','단체','데이트','상견례','비즈니스'].map(b).join('')+'</div><div class="lbl">무엇을 먹을까</div><div class="row">'+KIND.map(([k])=>'<button class="chip" data-kind="'+k+'" aria-pressed="'+(st.kind===k)+'">'+k+'</button>').join('')+'</div><div class="lbl">더 고르기</div><div class="row">'+['혼밥','밥반주','nobrk','dc','np'].map(b).join('')+'</div>'}
   const all=regionShops(),qq=($('#q')&&$('#q').value||'').trim(),rs0=all.filter(pass).filter(x=>!qq||(x.n+' '+x.c).includes(qq)),rs=rs0.filter(x=>!st.known||x.h).sort((a,b)=>{const sa=status(a).k,sb=status(b).k,shut=k=>k==='closed'||k==='off'?1:0;return (shut(sa)-shut(sb))||(st.ch.has('dc')?(dcNow(b)?1:0)-(dcNow(a)?1:0):0)||(likeN(b)-likeN(a))||((b.np?1:0)-(a.np?1:0))||(order[sa]-order[sb])});
-  const lbl=[...(st.kind?[st.kind]:[]),...[...st.ch].map(k=>CH.find(c=>c[0]===k)[1])].join(' + ')||'전체';
+  const lbl=[...(st.menu&&recById(st.menu)?[recById(st.menu).t]:[]),...(st.kind?[st.kind]:[]),...[...st.ch].map(k=>CH.find(c=>c[0]===k)[1])].join(' + ')||'전체';
   {const op=rs0.filter(x=>['open','soon'].includes(status(x).k)).length,kn=rs0.filter(x=>x.h).length;
   $('#sumt').textContent=(!LOADING&&REAL&&!kn&&lbl==='전체'&&!qq?'전체 가게 (시간 정보 없음) · ':'')+(d==='전체'?st.reg[1]+' 전체':d)+(NEARON()?' + 옆 동네':'')+(qq?' · "'+qq+'"':'')+(LOADING?' · 불러오는 중':' · '+rs.length+'곳');$('#sumk').textContent=(st.ctx&&st.view==='res'?'상황별 찾기 › '+st.ctx.replace(/\?$/,'')+' · ':'')+(qq?'검색어 "'+qq+'"'+(lbl==='전체'?'':' + '):'')+(qq&&lbl==='전체'?'':lbl);$('#sums').innerHTML=LOADING?'가게 목록을 <b>불러오는 중</b>…':'영업 중 확인 <b style="color:var(--blue)">'+op+'곳</b> · 시간 확인 '+kn+'곳 · <b>정보 없음 '+(rs0.length-kn)+'곳</b>'+(kn?'':' · <span style="font-size:13px">이 동네는 영업시간 정보를 모으는 중이에요. 가기 전에 확인해 보세요.</span>');$('#known').style.display=kn?'':'none';
   $('#known').setAttribute('aria-pressed',!!st.known);$('#near').style.display=REAL&&st.reg[2]!=='전체'?'':'none';$('#near').setAttribute('aria-pressed',!!st.near);$('#near').textContent=st.near?'✓ 옆 동네도':'옆 동네도';$('#known').textContent=st.known?'✓ 시간 확인된 곳만':'시간 확인된 곳만'}
@@ -589,18 +621,19 @@ document.addEventListener('click',e=>{
   if(t.id==='known'||t.id==='knownoff'){st.known=t.id==='known'?!st.known:false;MORE=60;return render()}
   if(t.dataset.fix){const em=['speedlsk','naver.com'].join('@'),sub=encodeURIComponent('[골목가게] 정보 수정 요청 - '+st.reg.join(' ')),bd=encodeURIComponent('가게 이름:\n동네:\n고칠 내용:\n연락처(선택):\n');location.href='mailto:'+em+'?subject='+sub+'&body='+bd;return toast('메일 앱이 열려요. 안 열리면 '+em+' 로 보내 주세요')}
   if(t.dataset.mail){const em=['speedlsk','naver.com'].join('@'),sub=encodeURIComponent('[골목가게] 광고 문의 - '+st.reg.join(' ')),bd=encodeURIComponent('가게 이름:\n동네:\n연락처:\n올리고 싶은 내용(추천 음식·할인 등):\n');location.href='mailto:'+em+'?subject='+sub+'&body='+bd;return toast('메일 앱이 열려요. 안 열리면 '+em+' 로 보내 주세요')}
-  if(t.id==='clearall'){st.ctx='';st.ch=new Set();st.kind='';if($('#q'))$('#q').value='';return render()}
+  if(t.id==='clearall'){st.menu='';st.ctx='';st.ch=new Set();st.kind='';if($('#q'))$('#q').value='';return render()}
   if(t.id==='dropch'){st.ch=new Set();MORE=60;return render()}
-  if(t.id==='gores'){st.ctx='';MORE=60;return go('res')}
+  if(t.id==='gores'){st.ctx='';st.menu='';MORE=60;return go('res')}
   if(t.id==='shareres')return shareRes();
-  if(t.dataset.rq!=null){$('#q').value=t.dataset.rq;addRQ(t.dataset.rq);st.ctx='';MORE=60;return go('res')}
+  if(t.dataset.rec)return recGo(t.dataset.rec);
+  if(t.dataset.rq!=null){st.menu='';$('#q').value=t.dataset.rq;addRQ(t.dataset.rq);st.ctx='';MORE=60;return go('res')}
   if(t.id==='rqclr'){LS.set('rq',[]);return renderRQ()}
   if(t.id==='backhome')return go('find');
   if(t.id==='adback')return go(ADFROM==='ad'?'find':ADFROM);
   if(t.id==='adultad')return adultSheet(()=>{closeSheet();adPage()});
   if(t.dataset.id2){closeSheet();return detail(t.dataset.id2)}
-  if(t.dataset.kind){st.ctx='';st.kind=st.kind===t.dataset.kind?'':t.dataset.kind;MORE=60;return render()}
-  if(t.dataset.c){st.ctx='';const c=t.dataset.c;if(NOD.has(c)&&!st.ch.has(c))return openSheet('<div class="shead"><h2>'+CH.find(z=>z[0]===c)[1]+'</h2><button class="x" aria-label="닫기">×</button></div><p>이 동네는 아직 <b>\''+CH.find(z=>z[0]===c)[1]+'\'</b> 정보가 있는 가게가 없어요.</p><p class="hint">공공데이터에는 이 정보가 없어서, 사장님 등록과 손님 제보로 채워 가요. 아시는 가게가 있으면 제보해 주세요.</p><button class="big" data-v2="rep">제보하러 가기</button><button class="ghost" data-v2="own">사장님 가게 등록</button>');st.ch.has(c)?st.ch.delete(c):st.ch.add(c);return render()}
+  if(t.dataset.kind){st.ctx='';st.menu='';st.kind=st.kind===t.dataset.kind?'':t.dataset.kind;MORE=60;return render()}
+  if(t.dataset.c){st.ctx='';st.menu='';const c=t.dataset.c;if(NOD.has(c)&&!st.ch.has(c))return openSheet('<div class="shead"><h2>'+CH.find(z=>z[0]===c)[1]+'</h2><button class="x" aria-label="닫기">×</button></div><p>이 동네는 아직 <b>\''+CH.find(z=>z[0]===c)[1]+'\'</b> 정보가 있는 가게가 없어요.</p><p class="hint">공공데이터에는 이 정보가 없어서, 사장님 등록과 손님 제보로 채워 가요. 아시는 가게가 있으면 제보해 주세요.</p><button class="big" data-v2="rep">제보하러 가기</button><button class="ghost" data-v2="own">사장님 가게 등록</button>');st.ch.has(c)?st.ch.delete(c):st.ch.add(c);return render()}
   if(t.classList.contains('card'))return detail(t.dataset.id);
   if(t.id==='goyg')return setReg(['경기','부천시','역곡역']);
   if(t.id==='more'){MORE+=60;return render()}
@@ -654,7 +687,7 @@ document.addEventListener('input',e=>{if(e.target.id!=='regq')return;const w=e.t
   for(const p of Object.keys(R))for(const g of Object.keys(R[p])){const pn=p===MP?pName(p,g):p;for(const d of dongsOf(p,g)){const full=(pn+g+(d==='전체'?'':d)).replace(/\s/g,'');if((d==='전체'?(pn+g):(d+g)).includes(w)||full.includes(w)){out.push([p,g,d]);if(out.length>=40)break}}}
   o.innerHTML=out.length?out.map(r=>'<button data-d="'+esc(r[2])+'" data-g="'+esc(r[1])+'" data-p="'+esc(r[0])+'">'+esc(r[2]==='전체'?r[1]+' 전체':r[2])+' <small style="font-weight:400;color:var(--mute)">'+esc(r[2]==='전체'?pName(r[0],r[1]):r[1])+'</small></button>').join(''):'<p class="hint">"'+esc(w)+'"와 맞는 지역이 없어요.</p>'});
 $('#admail').textContent=['speedlsk','naver.com'].join('@');
-$('#qf').addEventListener('submit',e=>{e.preventDefault();addRQ($('#q').value);MORE=60;go('res');try{navigator.vibrate&&navigator.vibrate(80)}catch(_){}$('#q').blur()});
+$('#qf').addEventListener('submit',e=>{e.preventDefault();st.menu='';addRQ($('#q').value);MORE=60;go('res');try{navigator.vibrate&&navigator.vibrate(80)}catch(_){}$('#q').blur()});
 (async()=>{
   try{const r=await fetch('data/regions.json',{cache:'no-cache'});if(!r.ok)throw 0;const j=await r.json();if(!Object.keys(j).length)throw 0;R=j;REAL=true;st.ch=new Set();ADS={};try{const ra=await fetch('data/ads.json',{cache:'no-cache'});if(ra.ok){const aj=await ra.json();ADS={};if(aj&&typeof aj==='object')for(const k in aj){const L=(Array.isArray(aj[k])?aj[k]:[]).filter(a=>a&&typeof a.n==='string'&&a.n&&(!a.until||/^\d{4}-\d{2}-\d{2}$/.test(a.until)));if(L.length)ADS[k]=L}}}catch(_){}
     const [p,g,d]=st.reg;if(!(R[p]&&R[p][g])){const p0=R['경기']?'경기':Object.keys(R)[0],g0=Object.keys(R[p0]).find(k=>k.includes('부천'))||Object.keys(R[p0])[0];st.reg=[p0,g0,'전체']}
